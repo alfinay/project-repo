@@ -1,17 +1,17 @@
-# Индивидуальная часть SLGWM_P03
+# Individual report for SLGWM_P03
 
-## Статья и утверждения
+## Paper and claims
 
-Yuejiang Yu, Langwen Huang, Alexandru Calotoiu, Torsten Hoefler. *Scaling Laws of Global Weather Models*, arXiv:2602.22962v2. [PDF](https://arxiv.org/pdf/2602.22962v2) · [Лицензия CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Yuejiang Yu, Langwen Huang, Alexandru Calotoiu, Torsten Hoefler. *Scaling Laws of Global Weather Models*, arXiv:2602.22962v2. [PDF](https://arxiv.org/pdf/2602.22962v2) · [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
 
-В `data/papers/SLGWM_P03.json` сохранены 354 блока из 21 страницы, включая основной текст, приложения, библиографию, подписи и десять таблиц. Строки таблиц извлечены из отдельных областей страницы. Кривые графиков и часть математического оформления требуют сверки с PDF.
+`data/papers/SLGWM_P03.json` contains 354 blocks from 21 pages, covering the main text, appendices, references, captions, and ten tables. Table rows were extracted from separate page regions. Use the original PDF to check the plotted curves and mathematical notation that did not transfer fully into the text.
 
-Шесть английских утверждений в `data/submission/inputs.jsonl` охватывают масштабирование по количеству данных, эффективность параметров, форму модели, распределение вычислений, RMSE температуры на высоте 2 м и загрузку GPU. Для каждого указаны страница и раздел исходной формулировки.
+The six English claims in `data/submission/inputs.jsonl` cover data scaling, parameter efficiency, model shape, compute allocation, 2 m temperature RMSE, and GPU utilization. Each claim identifies the page and section containing the original wording.
 
-## Подготовленные входы для проверки устойчивости
+## Robustness inputs
 
-Для каждого из шести утверждений подготовлены английское перефразирование и нейтральное изменение пробелов в тексте статьи. Изменённая версия сохраняет слова, числа и `bid`. Манифест связывает двенадцать вариантов с исходными утверждениями. Смысловая эквивалентность ожидает проверки коллегой.
+Each of the six claims has an English paraphrase and a variant with whitespace changes in the paper. The reformatted paper preserves the words, numbers, and block IDs (`bid`). The manifest links the twelve variants to the original claims. A teammate still needs to confirm that the variants preserve the original meaning.
 
-## Ручная сверка
+## Manual verification
 
-В `data/submission/manual.jsonl` оставлены шесть рабочих записей из LLM-эксперимента. Их доказательства и вердикты можно сверить с оригиналом, пользуясь карточками и идентификаторами блоков. Значения `human_minutes` в черновике заданы для эксперимента. Фактическое время измеряется при ручной сверке.
+`data/submission/manual.jsonl` contains six drafts from the LLM experiment. The claim cards and block IDs can be used to check the evidence and verdicts against the original paper. The draft `human_minutes` values were set for the experiment. Record the actual elapsed time during manual verification.

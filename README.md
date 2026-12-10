@@ -1,6 +1,6 @@
 # SciAudit — индивидуальная часть SLGWM_P03
 
-Материалы Никиты по статье *Scaling Laws of Global Weather Models*, arXiv:2602.22962v2. Исходная версия файлов взята из ветки `nikita`, коммит `90ed496`.
+Материалы `nikita` по статье *Scaling Laws of Global Weather Models*, arXiv:2602.22962v2. Исходная версия файлов взята из ветки `nikita`, коммит `90ed496`.
 
 | Путь | Содержимое |
 | --- | --- |

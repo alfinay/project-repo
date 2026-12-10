@@ -1,40 +1,40 @@
-Scaling Laws of Global Weather Models — шесть разобранных карточек
-Источник: https://arxiv.org/pdf/2602.22962v2
+Scaling Laws of Global Weather Models — six claim cards
+Source: https://arxiv.org/pdf/2602.22962v2
 
-Согласованные записи LLM-эксперимента и ссылки на блоки находятся в data/submission/final_annotations.jsonl.
+Working cards for manual verification. Draft annotations are in data/submission/manual.jsonl.
 
 slgwm_01
-Утверждение: У Aurora самый высокий оценённый показатель масштабирования по объёму тренировочных данных среди протестированных моделей (около 0,51).
-Место: § 3.1, сравнение масштабирования по данным, стр. 4.
-Доказательство: Таблица 1, стр. 2 (b023), и § 3.1, стр. 4 (b069). Показатель β составляет 0,51 для Aurora, 0,46 для AIFS, 0,43 для Pangu, 0,36 для GraphCast и 0,34 для SFNO.
-Вердикт: warranted. 0,51 — наибольшее из опубликованных значений β для протестированных моделей.
+Claim: Aurora had the steepest fitted data-scaling exponent among the tested models (approximately 0.51).
+Location: Section 3.1, data-scaling comparison, p. 4.
+Paper blocks: b023, b069.
+Draft verdict: warranted. I checked the β column in Table 1 and the discussion of Figure 2. Aurora’s exponent of about 0.51 is higher than that of the other four models in the comparison.
 
 slgwm_02
-Утверждение: При сопоставимом или меньшем числе параметров у GraphCast потери на валидации ниже, чем у других протестированных моделей.
-Место: § 3.1, разбор рисунка 3, стр. 4.
-Доказательство: Рисунок 3 и § 3.1, стр. 4 (b081, b083). Авторы сравнивают потери на валидации в зависимости от числа параметров при объёмах обучения 15 и 30 ТБ.
-Вердикт: warranted. В этом сравнении GraphCast достигал меньших потерь при сопоставимом или меньшем числе параметров.
+Claim: At comparable or smaller parameter counts, GraphCast achieved lower validation loss than the other tested models.
+Location: Section 3.1, discussion of Figure 3, p. 4.
+Paper blocks: b083.
+Draft verdict: warranted. In Section 3.1, the authors compare validation loss at 15 and 30 TB. For the configurations tested, GraphCast achieves lower loss with a comparable or smaller number of parameters.
 
 slgwm_03
-Утверждение: При примерно 1,6 млн параметров вариант GraphCast шириной 256 и с меньшим числом шагов передачи сообщений показал лучший результат, чем вариант шириной 128 с большим числом шагов.
-Место: § 3.2, разбор рисунка 4, стр. 5.
-Доказательство: Рисунок 4 и его разбор, стр. 5 (b096, b098). Таблица 7, стр. 19 (b351), приводит параметры пары: ширина 256, глубина 1 и 1,6 млн параметров против ширины 128, глубины 12 и 1,7 млн параметров.
-Вердикт: warranted. Более широкий вариант показал меньшие потери на валидации при близком числе параметров.
+Claim: At roughly 1.6 million parameters, the GraphCast configuration with width 256 and fewer message-passing steps outperformed the width-128 configuration with more steps.
+Location: Section 3.2, discussion of Figure 4, p. 5.
+Paper blocks: b096, b098, b351.
+Draft verdict: warranted. In Figure 4, the wider GraphCast configuration achieves lower validation loss. Table 7 confirms that the configurations with width 256 and depth 1 and with width 128 and depth 12 have similar parameter counts of 1.6 million and 1.7 million, respectively.
 
 slgwm_04
-Утверждение: С ростом вычислительного бюджета анализ авторов даёт основания отдавать приоритет увеличению объёма обработанных тренировочных данных.
-Место: § 3.3, заключительный абзац, стр. 6.
-Доказательство: Рисунок 5 и его разбор, стр. 6 (b106, b110, b111). Каждая кривая построена для фиксированного бюджета. Авторы отмечают, что доступный диапазон размеров моделей ограничен.
-Вердикт: warranted. Авторы делают практический вывод в пользу увеличения объёма данных. Оптимальное соотношение данных и параметров зависит от модели.
+Claim: The compute-optimal analysis favors increasing the amount of training data processed over increasing model size as compute budgets grow.
+Location: Section 3.3, concluding paragraph, p. 6.
+Paper blocks: b105, b110, b111.
+Draft verdict: warranted. In Section 3.3, the authors recommend prioritizing increases in D as C grows. The location of the minimum remains uncertain for some models because the range of tested configurations was limited.
 
 slgwm_05
-Утверждение: У GraphCast самая низкая валидационная RMSE для температуры воздуха на высоте 2 м среди протестированных моделей.
-Место: § 3.4, разбор рисунка 6(b), стр. 7.
-Доказательство: § 3.4, стр. 6–7, и правая панель рисунка 6, стр. 7 (b113, b115, b118). В сравнении участвовали пять моделей, валидация проводилась на данных за 2021 год.
-Вердикт: warranted. В этом эксперименте GraphCast показал лучшую RMSE по температуре на высоте 2 м.
+Claim: GraphCast achieved the best 2 m temperature validation RMSE among the tested models.
+Location: Section 3.4, discussion of Figure 6(b), p. 7.
+Paper blocks: b113, b115.
+Draft verdict: warranted. The comparison in Section 3.4 uses 2021 validation data. The caption of Figure 6 confirms GraphCast’s advantage in RMSE for 2 m temperature.
 
 slgwm_06
-Утверждение: На H100 GraphCast достиг 1,03%, а Aurora — 37,2% от пиковой производительности в одинарной точности.
-Место: § 4, обсуждение вычислительной эффективности, стр. 7.
-Доказательство: Таблица 2, стр. 8 (b126). У GraphCast указано 1,03%, у Aurora — 37,2%. Для обеих моделей пик в одинарной точности составляет 989 Тфлопс.
-Вердикт: warranted. Оба процента совпадают с таблицей и рассчитаны относительно одного пика.
+Claim: On H100 GPUs, GraphCast reached 1.03% of its single-precision peak throughput, compared with 37.2% for Aurora.
+Location: Section 4, discussion of computational efficiency, p. 7.
+Paper blocks: b126.
+Draft verdict: warranted. Table 2 reports 1.03% for GraphCast and 37.2% for Aurora. Both values are relative to the same 32-bit peak throughput of 989 Tflop/s on H100 GPUs.

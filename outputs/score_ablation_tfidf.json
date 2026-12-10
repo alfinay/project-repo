@@ -83,6 +83,7 @@
         "gold_verdict": "warranted",
         "pred_verdict": "insufficient",
         "gold_eids": [
+          "b044",
           "b045",
           "b046"
         ],
@@ -99,6 +100,7 @@
         "gold_verdict": "warranted",
         "pred_verdict": "insufficient",
         "gold_eids": [
+          "b044",
           "b045",
           "b046"
         ],
@@ -326,7 +328,7 @@
       }
     ],
     "retrieval_recall_at_5": 0.6037,
-    "retrieval_recall_at_12": 0.7102,
+    "retrieval_recall_at_12": 0.7009,
     "self_check_stats": {
       "changed_total": "7/18",
       "verdicts_fixed": 0,
@@ -351,7 +353,7 @@
       "evidence_f1": 0.1439,
       "evidence_exact_match": "0/6",
       "retrieval_recall_at_5": 0.6667,
-      "retrieval_recall_at_12": 0.75,
+      "retrieval_recall_at_12": 0.7222,
       "self_check_stats": {
         "changed_total": "2/6",
         "verdicts_fixed": 0,

@@ -37,9 +37,9 @@
         "insufficient": 1
       }
     },
-    "evidence_precision": 0.3212,
-    "evidence_recall": 0.6019,
-    "evidence_f1": 0.3874,
+    "evidence_precision": 0.3351,
+    "evidence_recall": 0.6204,
+    "evidence_f1": 0.4033,
     "evidence_exact_match": "1/18",
     "mismatches": [
       {
@@ -87,6 +87,7 @@
         "gold_verdict": "warranted",
         "pred_verdict": "insufficient",
         "gold_eids": [
+          "b044",
           "b045",
           "b046"
         ],
@@ -96,13 +97,14 @@
           "b043",
           "b044"
         ],
-        "evidence_f1": 0.0
+        "evidence_f1": 0.2857
       },
       {
         "instance_id": "HAWK-04",
         "gold_verdict": "warranted",
         "pred_verdict": "insufficient",
         "gold_eids": [
+          "b044",
           "b045",
           "b046"
         ],
@@ -367,8 +369,8 @@
         "evidence_f1": 0.6667
       }
     ],
-    "retrieval_recall_at_5": 0.7454,
-    "retrieval_recall_at_12": 0.8056,
+    "retrieval_recall_at_5": 0.7269,
+    "retrieval_recall_at_12": 0.8241,
     "self_check_stats": {
       "changed_total": "0/18",
       "verdicts_fixed": 0,
@@ -386,12 +388,12 @@
         "warranted->contradicted": 1,
         "warranted->insufficient": 2
       },
-      "evidence_precision": 0.1389,
-      "evidence_recall": 0.5,
-      "evidence_f1": 0.2063,
+      "evidence_precision": 0.1806,
+      "evidence_recall": 0.5556,
+      "evidence_f1": 0.254,
       "evidence_exact_match": "0/6",
-      "retrieval_recall_at_5": 0.8333,
-      "retrieval_recall_at_12": 0.8333,
+      "retrieval_recall_at_5": 0.7778,
+      "retrieval_recall_at_12": 0.8889,
       "self_check_stats": {
         "changed_total": "0/6",
         "verdicts_fixed": 0,

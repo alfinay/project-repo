@@ -208,7 +208,7 @@
         speaker: 'Команда NikADim',
         eyebrow: 'Исследовательский проект · SciAudit',
         title: 'От научной статьи к проверенной разметке с помощью LLM-агента',
-        footer: 'NIKADIM · АЛЬФИНА ЯМАЕВА · ДМИТРИЙ ВИШОВАН · НИКИТА',
+        footer: 'NIKADIM · АЛЬФИНА ЯМАЕВА · ДМИТРИЙ ВИШОВАН · НИКИТА ЕЛЬХИН',
         notes: '30 секунд. Представляем команду NikADim (3 участника). Мы сравнили три способа проверки 18 реальных утверждений из 3 научных статей на единой локальной модели Ollama qwen2.5:3b: ручную разметку с кросс-ревью, однопроходный LLM-baseline и 4-этапного гибридного агента с проверкой устойчивости на 24 вариантах.',
         html: `
           <p class="lead">Сравнение ручной разметки, однопроходного LLM-baseline и 4-этапного Python-агента на <strong>18 реальных научных утверждениях</strong> по полным текстам 3 статей на единой модели <code>qwen2.5:3b</code>.</p>
@@ -241,7 +241,7 @@
               <tbody>
                 <tr><td><code>HAWK</code></td><td><strong>HawkBench</strong> (NeurIPS 2025, <code>doi:10.52202/085713-2087</code>)</td><td>104 блока</td><td>Табл. 1–2, 5; рис. 3–5</td><td>Dev (Альфина)</td></tr>
                 <tr><td><code>LADA_P01</code></td><td><strong>Beyond Aggregate Drift</strong> (ICLR 2027 review, 55 стр.)</td><td>363 блока</td><td>7 таблиц, 20 подписей, 3 алг.</td><td>Dev (Дмитрий)</td></tr>
-                <tr class="row-hl"><td><code>SLGWM_P03</code></td><td><strong>Scaling Laws of Global Weather Models</strong> (<code>arXiv:2602.22962v2</code>, 21 стр.)</td><td>354 блока</td><td>10 таблиц, Fig. 1–7</td><td><span class="pill pill-allow">Hold-out</span> (Никита)</td></tr>
+                <tr class="row-hl"><td><code>SLGWM_P03</code></td><td><strong>Scaling Laws of Global Weather Models</strong> (<code>arXiv:2602.22962v2</code>, 21 стр.)</td><td>354 блока</td><td>10 таблиц, Fig. 1–7</td><td><span class="pill pill-allow">Hold-out</span> (Никита Ельхин)</td></tr>
               </tbody>
             </table>
           </div>
@@ -263,7 +263,7 @@
         eyebrow: 'Часть 1 · 18 реальных claims и согласование',
         title: 'Все 4 класса вердиктов и реальное разрешение споров при кросс-ревью',
         footer: 'INPUTS.JSONL · MANUAL.JSONL · REVIEWS.JSONL · FINAL_ANNOTATIONS.JSONL',
-        notes: '40 секунд. Показываем состав 18 реальных утверждений: представлены все 4 вердикта (15 warranted, 1 overclaimed HAWK-06, 1 contradicted lada_06, 1 insufficient HAWK-05). Подчёркиваем ценность независимого ревью: Альфина оспорила вердикт Дмитрия по lada_06 (нашла прямой контрпример -0.039 в Table 4 b284 -> contradicted), а Дмитрий на ревью HAWK убрал нерелевантный b044 в HAWK-03/04.',
+        notes: '40 секунд. Показываем состав 18 реальных утверждений: представлены все 4 вердикта (15 warranted, 1 overclaimed HAWK-06, 1 contradicted lada_06, 1 insufficient HAWK-05). Подчёркиваем ценность кругового кросс-ревью (6 + 6 + 6): Альфина оспорила вердикт Дмитрия по lada_06 (нашла прямой контрпример -0.039 в Table 4 b284 -> contradicted), Дмитрий проверил SLGWM_P03 по PDF, Никита Ельхин проверил HAWK-01..06 (включая склеенную подпись Fig. 4 в b044).',
         html: `
           <div class="grid-2">
             <div class="card">
@@ -276,10 +276,10 @@
               </ul>
             </div>
             <div class="card card-accent">
-              <div class="card-title"><span>Независимое кросс-ревью (18/18)</span><span class="pill pill-allow">resolved</span></div>
+              <div class="card-title"><span>Круговое кросс-ревью (6 + 6 + 6)</span><span class="pill pill-allow">resolved</span></div>
               <ul>
                 <li><strong>Спор по <code>lada_06</code> (Альфина → Дмитрий):</strong> исходный <code>overclaimed</code> оспорен и заменён на <code>contradicted</code> из-за <code>Gap_floor − Gap_client = −0.039</code> (95% CI <code>[−0.070, −0.009]</code>, <code>b284</code>).</li>
-                <li><strong>Уточнение <code>bid</code> (Дмитрий → Альфина/Никита):</strong> убран нерелевантный <code>b044</code> в <code>HAWK-03/04</code>; добавлены текстовые разборы <code>b043</code> (<code>HAWK-01/02</code>) и подписи <code>b081, b106, b118</code> (<code>SLGWM</code>).</li>
+                <li><strong>Уточнение <code>bid</code> (Дмитрий → Никита, Никита → Альфина):</strong> добавлены текстовые разборы <code>b043</code> (<code>HAWK-01/02</code>), сохранена подпись Fig. 4 в <code>b044</code> (<code>HAWK-03/04</code>) и подписи <code>b081, b106, b118</code> (<code>SLGWM</code>).</li>
               </ul>
             </div>
           </div>
@@ -352,8 +352,8 @@
               <div class="card-title">Вклад участников (команда NikADim)</div>
               <ul>
                 <li><strong>Альфина Ямаева (<code>alfinay</code>):</strong> базовый пайплайн <code>run.py</code> / <code>src/*</code>, корпус <code>HAWK</code> + 6 claims, кросс-ревью <code>LADA_P01</code> (спор по <code>lada_06</code>), координация сдачи.</li>
-                <li><strong>Дмитрий Вишован (<code>dmitrii_vishovan</code>):</strong> 4-этапный гибридный агент (<code>claim_analysis</code>, BM25+emb, <code>self_check</code>), парсер PDF, валидаторы, <code>score.py</code>, тесты <code>pytest</code>, корпус <code>LADA_P01</code>, кросс-ревью <code>HAWK</code> &amp; <code>SLGWM</code>, единый прогон <code>qwen2.5:3b</code>.</li>
-                <li><strong>Никита (<code>nikita</code>):</strong> корпус <code>SLGWM_P03</code> (21 стр., 10 табл., hold-out), 6 claims и 12 вариантов устойчивости для <code>SLGWM_P03</code>.</li>
+                <li><strong>Дмитрий Вишован (<code>dmitrii_vishovan</code>):</strong> 4-этапный гибридный агент (<code>claim_analysis</code>, BM25+emb, <code>self_check</code>), парсер PDF, валидаторы, <code>score.py</code>, тесты <code>pytest</code>, корпус <code>LADA_P01</code>, кросс-ревью <code>SLGWM_P03</code>, единый прогон <code>qwen2.5:3b</code>.</li>
+                <li><strong>Никита Ельхин (<code>nikita_elkhin</code>):</strong> корпус <code>SLGWM_P03</code> (21 стр., 10 табл., hold-out), 6 claims, 12 вариантов устойчивости и кросс-ревью <code>HAWK</code>.</li>
               </ul>
             </div>
           </div>
@@ -365,7 +365,7 @@
         eyebrow: 'Часть 3 · Итоговые метрики и 2 абляции (n = 18)',
         title: 'Гибридный агент обошёл baseline на всех 3 статьях (+22.2 п.п. Acc, −38% времени)',
         footer: 'OUTPUTS/SCORE_*.JSON · QWEN2.5:3B · HOLD-OUT SLGWM_P03',
-        notes: '50 секунд. Разбираем главную таблицу на 18 claims: Baseline 38.9% Acc / 0.292 EvF1 -> Полный агент 61.1% Acc / 0.450 EvF1 (+15.8 п.п. EvF1, Macro-F1 удвоился 0.199 -> 0.388). Две абляции доказывают вклад обоих модулей: замена hybrid на TF-IDF роняет точность до 27.8% (R@12 80.6% -> 71.0%), а отключение self-check роняет Evidence Precision с 0.398 до 0.321. На hold-out статье SLGWM_P03 агент сохранил отрыв: 4/6 vs 3/6 и EvF1 0.583 vs 0.368! Время ручной проверки сократилось на 38% (3.67 -> 2.26 мин).',
+        notes: '50 секунд. Разбираем главную таблицу на 18 claims: Baseline 38.9% Acc / 0.292 EvF1 -> Полный агент 61.1% Acc / 0.465 EvF1 (+17.3 п.п. EvF1, Macro-F1 удвоился 0.199 -> 0.388). Две абляции доказывают вклад обоих модулей: замена hybrid на TF-IDF роняет точность до 27.8% (R@12 82.4% -> 70.1%), а отключение self-check роняет Evidence Precision с 0.412 до 0.335. На hold-out статье SLGWM_P03 агент сохранил отрыв: 4/6 vs 3/6 и EvF1 0.583 vs 0.368! Время ручной проверки сократилось на 38% (3.67 -> 2.26 мин).',
         html: `
           <div class="card">
             <table class="deck-tbl">
@@ -374,14 +374,14 @@
               </thead>
               <tbody>
                 <tr><td><strong>Baseline</strong> (1 проход, <code>tfidf_top16</code>)</td><td>7/18 (38.9%)</td><td>0.199</td><td>0.255 / 0.497 / 0.292</td><td>—</td><td>3.67 мин</td></tr>
-                <tr><td><strong>Абляция 1:</strong> Agent с TF-IDF retrieval</td><td>5/18 (27.8%)</td><td>0.179</td><td>0.383 / 0.469 / 0.393</td><td>0.604 / 0.710</td><td>—</td></tr>
-                <tr><td><strong>Абляция 2:</strong> Hybrid Agent без Self-check</td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td>0.321 / <strong>0.602</strong> / 0.387</td><td><strong>0.745 / 0.806</strong></td><td>—</td></tr>
-                <tr class="row-hl"><td><strong>Полный Hybrid Agent (BM25 + emb + Self-check)</strong></td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td><strong>0.398</strong> / 0.560 / <strong>0.450</strong></td><td><strong>0.745 / 0.806</strong></td><td><strong>2.26 мин (−38%)</strong></td></tr>
+                <tr><td><strong>Абляция 1:</strong> Agent с TF-IDF retrieval</td><td>5/18 (27.8%)</td><td>0.179</td><td>0.383 / 0.469 / 0.393</td><td>0.604 / 0.701</td><td>—</td></tr>
+                <tr><td><strong>Абляция 2:</strong> Hybrid Agent без Self-check</td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td>0.335 / <strong>0.620</strong> / 0.403</td><td><strong>0.727 / 0.824</strong></td><td>—</td></tr>
+                <tr class="row-hl"><td><strong>Полный Hybrid Agent (BM25 + emb + Self-check)</strong></td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td><strong>0.412</strong> / 0.579 / <strong>0.465</strong></td><td><strong>0.727 / 0.824</strong></td><td><strong>2.26 мин (−38%)</strong></td></tr>
               </tbody>
             </table>
           </div>
           <div class="grid-3" style="margin-top:4px;">
-            <div class="card"><div class="card-title"><span><code>HAWK</code> (dev)</span><span class="pill">R@12: 83.3%</span></div><p>Acc: <strong>50.0%</strong> vs 33.3% · EvF1: <strong>0.222</strong> vs 0.116. Агент верно распознал редкие <code>insufficient</code> и <code>overclaimed</code>.</p></div>
+            <div class="card"><div class="card-title"><span><code>HAWK</code> (dev)</span><span class="pill">R@12: 88.9%</span></div><p>Acc: <strong>50.0%</strong> vs 33.3% · EvF1: <strong>0.270</strong> vs 0.116. Агент верно распознал редкие <code>insufficient</code> и <code>overclaimed</code>.</p></div>
             <div class="card"><div class="card-title"><span><code>LADA_P01</code> (dev)</span><span class="pill">R@12: 69.4%</span></div><p>Acc: <strong>66.7%</strong> vs 33.3% · EvF1: <strong>0.544</strong> vs 0.392. 0 сломанных вердиктов после калибровки.</p></div>
             <div class="card card-accent"><div class="card-title"><span><code>SLGWM_P03</code> (hold-out)</span><span class="pill pill-allow">R@12: 88.9%</span></div><p>Acc: <strong>66.7%</strong> vs 50.0% · EvF1: <strong>0.583</strong> vs 0.368. Отрыв подтверждён на «невидимой» статье.</p></div>
           </div>
@@ -445,8 +445,8 @@
             <div class="card">
               <div class="card-title">Главные выводы и ограничения</div>
               <ul>
-                <li><strong>Агент доказал пользу:</strong> +22.2 п.п. Accuracy, +15.8 п.п. EvF1, <strong>−38%</strong> времени проверки; отрыв сохранился на hold-out <code>SLGWM_P03</code>.</li>
-                <li><strong>Абляции:</strong> гибридный поиск дал основной прирост точности (R@12 <code>71% → 80.6%</code>), а откалиброванный <code>self-check</code> — +7.7 п.п. Precision при 0 сломанных вердиктов.</li>
+                <li><strong>Агент доказал пользу:</strong> +22.2 п.п. Accuracy, +17.3 п.п. EvF1, <strong>−38%</strong> времени проверки; отрыв сохранился на hold-out <code>SLGWM_P03</code>.</li>
+                <li><strong>Абляции:</strong> гибридный поиск дал основной прирост точности (R@12 <code>70.1% → 82.4%</code>), а откалиброванный <code>self-check</code> — +7.7 п.п. Precision при 0 сломанных вердиктов.</li>
                 <li><strong>Ограничения:</strong> n = 18 (15 <code>warranted</code>), нет парсинга графиков, чувствительность 3B к форматированию таблиц.</li>
               </ul>
             </div>

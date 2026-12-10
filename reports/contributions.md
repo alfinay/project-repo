@@ -24,7 +24,7 @@
   - Дополнительная подготовленная статья: *Asking the Crowd the Right Question* (48 стр., `data/papers/CROWD_P01.json`, 355 блоков).
 - **Разметка и независимая проверка:**
   - Сформулировал 6 разнотипных утверждений `lada_01`–`lada_06` (`data/submission/inputs.jsonl`), выполнил ручную разметку (`manual.jsonl`), а также проверку и исправление ответов моделей (`llm_corrected.jsonl`, `agent_corrected.jsonl`).
-  - Выполнил независимую перекрёстную проверку всех 6 утверждений Альфины (`HAWK-01`–`HAWK-06`, уточнив `bid` для `HAWK-03`/`HAWK-04` с удалением `b044`) и всех 6 утверждений Никиты (`slgwm_01`–`slgwm_06` по оригинальному PDF `arXiv:2602.22962v2` и `SLGWM_P03.json`), а также проверку семантической эквивалентности `SLGWM_P03` в `data/robustness/manifest.jsonl`.
+  - Выполнил независимую перекрёстную проверку всех 6 утверждений Никиты Ельхина (`slgwm_01`–`slgwm_06` по оригинальному PDF `arXiv:2602.22962v2` и `SLGWM_P03.json`), проверил семантическую эквивалентность 12 вариантов `SLGWM_P03` в `data/robustness/manifest.jsonl`, а также провёл итоговый аудит и сверку корпуса `HAWK.json`.
 - **Код и технический вклад** (коммит `f0d97fb` и финальные улучшения агента в `main`):
   - **Компоненты агента:**
     - `src/claim_analysis.py` — этап 1 (детерминированное извлечение чисел, ссылок на таблицы/рисунки, маркеров силы/области утверждения и ключевых терминов).
@@ -37,10 +37,10 @@
 
 ---
 
-## 3. Никита (`nikita`)
+## 3. Никита Ельхин (`nikita_elkhin`)
 
 - **Статья (`SLGWM_P03`, выделена как контрольная hold-out статья при доработке агента):** *Scaling Laws of Global Weather Models* (Yuejiang Yu, Langwen Huang, Alexandru Calotoiu, Torsten Hoefler, ICML 2026 / `arXiv:2602.22962v2`, 21 стр., `data/papers/SLGWM_P03.json`, 354 блока, 10 таблиц).
-- **Разметка и данные** (коммиты `1f414af`, `90601b6`, `059572e`, `90ed496` в ветке `nikita`):
-  - Подготовил побайтово воспроизводимое извлечение всех 21 страниц и 10 таблиц (`SLGWM_P03.json`), 6 английских утверждений (`slgwm_01`–`slgwm_06`, `reports/SLGWM_P03-cards.txt`) и ручную разметку (`manual.jsonl`), охватывающую data-scaling, parameter efficiency, width-vs-depth, compute-optimal allocation, 2T RMSE и H100 GPU utilization.
-  - Подготовил смыслосохраняющий набор устойчивости для `SLGWM_P03`: 6 перефразирований и переформатированную копию статьи `data/robustness/papers/SLGWM_P03_reformatted.json` (12 вариантов, вошедших в итоговый 24-вариантный командный эксперимент).
-  - Сверял все 16 ссылок `bid` по оригинальному PDF и подготовил исходную проверку выходов моделей по `SLGWM_P03`.
+- **Разметка, перекрёстная проверка и устойчивость** (коммиты `1f414af`, `90601b6`, `059572e`, `90ed496`, `9ad146b`–`dae3a19` в ветке `nikita`):
+  - Подготовил побайтово воспроизводимое извлечение всех 21 страниц и 10 таблиц (`SLGWM_P03.json`, PyMuPDF + Poppler), 6 английских утверждений (`slgwm_01`–`slgwm_06`, `reports/SLGWM_P03-cards.txt`) и ручную разметку (`manual.jsonl`, `annotator_id: "nikita_elkhin"`), охватывающую data-scaling, parameter efficiency, width-vs-depth, compute-optimal allocation, 2T RMSE и H100 GPU utilization.
+  - Подготовил смыслосохраняющий набор устойчивости для `SLGWM_P03`: 6 английских перефразирований и переформатированную копию статьи `data/robustness/papers/SLGWM_P03_reformatted.json` (12 вариантов, вошедших в итоговый 24-вариантный командный эксперимент).
+  - Участвовал в кольцевой перекрёстной проверке команды (`HAWK-01`–`HAWK-06` в `data/submission/reviews.jsonl`, проверка Table 1/2 и склеенной подписи Figure 4 в `b044`) и проверке выходов моделей по `SLGWM_P03`.

@@ -1,0 +1,21 @@
+{
+  "method": "agent",
+  "input": "data/submission/inputs.jsonl",
+  "output": "outputs/agent_tfidf_raw.jsonl",
+  "n_claims": 18,
+  "retriever": "tfidf",
+  "limit": 12,
+  "enable_self_check": true,
+  "elapsed_seconds": 213.38,
+  "client_stats": {
+    "base_url": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "llm_calls": 36,
+    "retries": 0,
+    "total_latency_sec": 213.24
+  },
+  "baseline_context_coverage": []
+}

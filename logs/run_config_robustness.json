@@ -1,0 +1,21 @@
+{
+  "method": "agent",
+  "input": "data/robustness/inputs.jsonl",
+  "output": "data/robustness/predictions.jsonl",
+  "n_claims": 24,
+  "retriever": "hybrid",
+  "limit": 12,
+  "enable_self_check": true,
+  "elapsed_seconds": 477.7,
+  "client_stats": {
+    "base_url": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "llm_calls": 48,
+    "retries": 0,
+    "total_latency_sec": 445.3
+  },
+  "baseline_context_coverage": []
+}

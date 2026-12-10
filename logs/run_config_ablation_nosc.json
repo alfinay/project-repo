@@ -1,0 +1,21 @@
+{
+  "method": "agent",
+  "input": "data/submission/inputs.jsonl",
+  "output": "outputs/agent_no_selfcheck_raw.jsonl",
+  "n_claims": 18,
+  "retriever": "hybrid",
+  "limit": 12,
+  "enable_self_check": false,
+  "elapsed_seconds": 45.21,
+  "client_stats": {
+    "base_url": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "llm_calls": 18,
+    "retries": 0,
+    "total_latency_sec": 37.63
+  },
+  "baseline_context_coverage": []
+}

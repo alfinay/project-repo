@@ -1,51 +1,69 @@
-# SciAudit Student — шаблон для разметки научных статей
+# SciAudit · Команда NikADim
 
-Этот репозиторий содержит **структуру файлов, JSON-схемы и синтетические примеры**, но **не содержит готового кода**. Все `.py` (включая `run.py` и `scripts/*.py`) специально созданы пустыми. Реализация — ваша задача.
+Исследовательский проект: **«От научной статьи к проверенной разметке с помощью LLM-агента»**.
 
-## Задача
+Команда **NikADim** (3 участника: Альфина Ямаева, Дмитрий Вишован, Никита) реализует и сравнивает три способа проверки научных утверждений по полному тексту 3 научных статей (18 claims):
+1. Независимая ручная разметка (`manual.jsonl`) + перекрёстная проверка (`reviews.jsonl`) → согласованный эталон (`final_annotations.jsonl`).
+2. Однопроходный LLM-baseline (`llm_raw.jsonl` → `llm_corrected.jsonl`).
+3. Многошаговый Python-агент (`agent_raw.jsonl` → `agent_corrected.jsonl`): **Claim Analysis → Hybrid Retrieval (BM25 + `nomic-embed-text`) → Verification → Programmatic + LLM Self-check (с повторным retrieval)**.
 
-Для каждого научного утверждения (`claim`) получить **полный текст статьи** и самостоятельно найти подтверждающие, ограничивающие или опровергающие фрагменты (`evidence`). Затем определить один из вердиктов `warranted`, `overclaimed`, `contradicted`, `insufficient`, обосновать его и сохранить ответ в JSONL.
+## Состав корпуса (`data/papers/`)
 
-Сравните независимую ручную разметку, **один вызов обычной LLM** и ваш **многошаговый агент**. Для ответов LLM и агента сохраняйте неизменённую и исправленную человеком версии. Итоговую разметку независимым образом проверяет другой студент. Отдельно исследуйте устойчивость агента при смыслосохраняющих изменениях входа.
+| `paper_id` | Статья | Блоки | Утверждения | Роль |
+| :--- | :--- | :---: | :---: | :--- |
+| `HAWK` | *HawkBench: Investigating Resilience of RAG Methods on Stratified Information-Seeking Tasks* (NeurIPS 2025) | 104 | `HAWK-01`–`HAWK-06` | Основная (Альфина) |
+| `LADA_P01` | *Beyond Aggregate Drift: Optimal Client-Specific Windows in Federated Learning* (ICLR 2027 under review) | 363 | `lada_01`–`lada_06` | Основная (Дмитрий) |
+| `SLGWM_P03` | *Scaling Laws of Global Weather Models* (ICML 2026 / arXiv:2602.22962v2) | 354 | `slgwm_01`–`slgwm_06` | Основная + **hold-out контроль** (Никита) |
+| `CROWD_P01` | *Asking the Crowd the Right Question: Bias-Cancelling Weights for Federated Learning* (ICLR 2027 under review) | 355 | — | Доп. подготовленный корпус |
 
-## Что заполнять
-
-- `src/paper_loader.py` — загрузка статьи, представленной полным набором текстовых и табличных блоков.
-- `src/retrieval.py` — самостоятельный поиск релевантных блоков статьи, **без готового evidence на входе**.
-- `src/baseline.py` — один вызов LLM с полной статьёй и `claim`.
-- `src/agent.py` — отдельные этапы retrieval → verdict → self-check с сохранением промежуточных результатов.
-- `src/validation.py` — контроль формата данных и существования ссылок на блоки `bid`.
-- `run.py` — единый CLI-запуск baseline/agent.
-- `scripts/validate.py`, `scripts/check_submission.py`, `scripts/score.py` — проверка данных, комплектности и метрик.
-- `requirements.txt` — зависимости ваших реализаций.
-- `reports/report.md`, `reports/contributions.md` — исследовательский отчёт и личный вклад участников.
-- `tests/` — собственные тесты команды.
-
-Все эти файлы сейчас **пустые**. Команды запуска в следующем разделе — **контракт, который нужно реализовать**, а не уже работающая программа.
-
-## Формат данных
-
-- `schemas/paper.schema.json`: статья в JSON с упорядоченными `blocks` и уникальными внутри статьи `bid`.
-- `schemas/claim_input.schema.json`: JSONL-вход `instance_id`, `paper_id`, `article_path`, `claim`. Во входе **нет** правильной метки или предварительно найденного evidence.
-- `schemas/prediction.schema.json`: результат `verdict`, `confidence`, `predicted_eids`, `issue_tags`, `rationale_short`. **`predicted_eids` содержит `bid` блоков статьи** — это сохранённое для единообразия название поля, не отдельный набор `eid`.
-- `schemas/student_annotation.schema.json`: разметка человека, исправления и согласованная версия (`supporting_eids` также содержит `bid`).
-- `schemas/review.schema.json`: независимая проверка другим участником.
-
-Формат `.jsonl`: один JSON-объект в одной строке, UTF-8. Все строки, относящиеся к одному утверждению, имеют один `instance_id`. `article_path` указывает на путь от корня проекта. Для реальных статей заполните `data/papers/`, а материалы для сдачи — `data/submission/`. Не копируйте синтетические примеры как реальные результаты.
-
-В `data/examples/` лежат синтетические (вымышленные) данные: статья, вход, ручная разметка, ответы моделей, их исправления, финальная разметка и иллюстрация проверки устойчивости. Все файлы в `data/submission/` и `data/robustness/` пока **пусты**, чтобы вы их заполняли сами.
-
-## Ожидаемые команды запуска (реализуют студенты)
+## Установка и воспроизведение (Ollama `qwen2.5:3b`)
 
 ```bash
 python -m pip install -r requirements.txt
-python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
-python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
-python scripts/validate.py --kind input --path data/submission/inputs.jsonl
-python scripts/check_submission.py --data-dir data/submission
-python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
+ollama pull qwen2.5:3b
+ollama pull nomic-embed-text
 ```
 
-Эти команды **не будут работать до написания соответствующего Python-кода**.
+Настройки модели для воспроизводимости (единая модель для baseline и агента):
 
-Не коммитьте API-ключи, секреты и полные тексты статей без права на распространение.
+```bash
+export SCIAUDIT_BASE_URL="http://localhost:11434/v1"
+export SCIAUDIT_MODEL="qwen2.5:3b"
+export SCIAUDIT_EMBED_MODEL="nomic-embed-text"
+export SCIAUDIT_TEMPERATURE="0.0"
+export SCIAUDIT_SEED="42"
+export SCIAUDIT_NUM_CTX="16384"
+```
+
+### Основные команды запуска
+
+```bash
+# 1. Однопроходный baseline
+python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
+
+# 2. Многошаговый агент (Hybrid BM25 + embeddings + programmatic/LLM self-check)
+python run.py --method agent --retriever hybrid --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl --logs logs/agent_trace.jsonl
+
+# 3. Абляции (без self-check и с простым TF-IDF retrieval)
+python run.py --method agent --retriever hybrid --no-self-check --input data/submission/inputs.jsonl --output outputs/agent_no_selfcheck_raw.jsonl --logs logs/agent_no_selfcheck_trace.jsonl
+python run.py --method agent --retriever tfidf --input data/submission/inputs.jsonl --output outputs/agent_tfidf_raw.jsonl --logs logs/agent_tfidf_trace.jsonl
+
+# 4. Проверка устойчивости (12 source claims x 2 преобразования = 24 варианта)
+python run.py --method agent --retriever hybrid --input data/robustness/inputs.jsonl --output data/robustness/predictions.jsonl --logs logs/robustness_agent_trace.jsonl
+
+# 5. Валидация схем, комплектности сдачи и подсчёт метрик
+python scripts/validate.py --kind input --path data/submission/inputs.jsonl
+python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl
+python scripts/check_submission.py --data-dir data/submission
+python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl --trace logs/agent_trace.jsonl --corrected data/submission/agent_corrected.jsonl --robustness-manifest data/robustness/manifest.jsonl --robustness-pred data/robustness/predictions.jsonl
+
+# 6. Unit-тесты
+pytest -v
+```
+
+## Структура отчётов и артефактов
+
+- `reports/report.md` — общий аналитический отчёт команды (7 разделов по ТЗ).
+- `reports/contributions.md` — личный вклад каждого участника со ссылками на файлы и коммиты.
+- `reports/presentation.html` — интерактивная HTML-презентация для 5-минутной защиты (навигация стрелками, `N` — заметки спикера, `F` — полный экран).
+- `logs/run_config_*.json`, `logs/agent_trace.jsonl` — полные конфигурации запусков, число LLM-вызовов, ранги retrieval, программные проверки и причины смены вердиктов.

@@ -1,0 +1,407 @@
+{
+  "predictions": {
+    "n": 18,
+    "verdict_correct": 5,
+    "verdict_accuracy": 0.2778,
+    "verdict_accuracy_fraction": "5/18",
+    "verdict_macro_f1": 0.1786,
+    "errors_by_class": {
+      "warranted->overclaimed": 6,
+      "warranted->contradicted": 1,
+      "warranted->insufficient": 4,
+      "overclaimed->warranted": 1,
+      "contradicted->warranted": 1
+    },
+    "confusion_matrix": {
+      "warranted": {
+        "warranted": 4,
+        "overclaimed": 6,
+        "contradicted": 1,
+        "insufficient": 4
+      },
+      "overclaimed": {
+        "warranted": 1,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "contradicted": {
+        "warranted": 1,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 1
+      }
+    },
+    "evidence_precision": 0.3834,
+    "evidence_recall": 0.4694,
+    "evidence_f1": 0.3926,
+    "evidence_exact_match": "1/18",
+    "mismatches": [
+      {
+        "instance_id": "HAWK-01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b041",
+          "b043"
+        ],
+        "pred_eids": [
+          "b009",
+          "b033",
+          "b041",
+          "b042",
+          "b043",
+          "b044",
+          "b099",
+          "b100",
+          "b104"
+        ],
+        "evidence_f1": 0.3636
+      },
+      {
+        "instance_id": "HAWK-02",
+        "gold_verdict": "warranted",
+        "pred_verdict": "contradicted",
+        "gold_eids": [
+          "b041",
+          "b043"
+        ],
+        "pred_eids": [
+          "b042",
+          "b043"
+        ],
+        "evidence_f1": 0.5
+      },
+      {
+        "instance_id": "HAWK-03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b045",
+          "b046"
+        ],
+        "pred_eids": [
+          "b004",
+          "b009",
+          "b033",
+          "b037"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b045",
+          "b046"
+        ],
+        "pred_eids": [
+          "b009",
+          "b033",
+          "b037",
+          "b041"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-05",
+        "gold_verdict": "insufficient",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b047"
+        ],
+        "pred_eids": [
+          "b094",
+          "b095",
+          "b099",
+          "b100"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-06",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b048"
+        ],
+        "pred_eids": [
+          "b041",
+          "b043",
+          "b047",
+          "b051"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "lada_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b058",
+          "b328",
+          "b352"
+        ],
+        "pred_eids": [
+          "b058",
+          "b060",
+          "b062",
+          "b328",
+          "b330",
+          "b334"
+        ],
+        "evidence_f1": 0.4444
+      },
+      {
+        "instance_id": "lada_03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b062",
+          "b299",
+          "b310"
+        ],
+        "pred_eids": [
+          "b062",
+          "b295",
+          "b310"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "lada_04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b061",
+          "b338",
+          "b345",
+          "b352"
+        ],
+        "pred_eids": [
+          "b061",
+          "b062",
+          "b338",
+          "b345",
+          "b346",
+          "b349",
+          "b351"
+        ],
+        "evidence_f1": 0.5455
+      },
+      {
+        "instance_id": "lada_05",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b067",
+          "b289",
+          "b293",
+          "b294"
+        ],
+        "pred_eids": [
+          "b289",
+          "b294"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "lada_06",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b045",
+          "b058",
+          "b070",
+          "b284",
+          "b356"
+        ],
+        "pred_eids": [
+          "b003",
+          "b010",
+          "b058",
+          "b062"
+        ],
+        "evidence_f1": 0.2222
+      },
+      {
+        "instance_id": "slgwm_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b023",
+          "b069"
+        ],
+        "pred_eids": [
+          "b024",
+          "b069",
+          "b136",
+          "b201"
+        ],
+        "evidence_f1": 0.3333
+      },
+      {
+        "instance_id": "slgwm_02",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b081",
+          "b083"
+        ],
+        "pred_eids": [
+          "b083",
+          "b136",
+          "b201"
+        ],
+        "evidence_f1": 0.4
+      },
+      {
+        "instance_id": "slgwm_03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b096",
+          "b098",
+          "b351"
+        ],
+        "pred_eids": [
+          "b098",
+          "b189"
+        ],
+        "evidence_f1": 0.4
+      },
+      {
+        "instance_id": "slgwm_04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b105",
+          "b106",
+          "b110",
+          "b111"
+        ],
+        "pred_eids": [
+          "b106",
+          "b111",
+          "b136"
+        ],
+        "evidence_f1": 0.5714
+      },
+      {
+        "instance_id": "slgwm_05",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b113",
+          "b115",
+          "b118"
+        ],
+        "pred_eids": [
+          "b115",
+          "b117",
+          "b288",
+          "b315"
+        ],
+        "evidence_f1": 0.2857
+      },
+      {
+        "instance_id": "slgwm_06",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b126"
+        ],
+        "pred_eids": [
+          "b123",
+          "b126"
+        ],
+        "evidence_f1": 0.6667
+      }
+    ],
+    "retrieval_recall_at_5": 0.6037,
+    "retrieval_recall_at_12": 0.7102,
+    "self_check_stats": {
+      "changed_total": "7/18",
+      "verdicts_fixed": 0,
+      "verdicts_broken": 0
+    }
+  },
+  "by_paper": {
+    "HAWK": {
+      "n": 6,
+      "verdict_correct": 1,
+      "verdict_accuracy": 0.1667,
+      "verdict_accuracy_fraction": "1/6",
+      "verdict_macro_f1": 0.125,
+      "errors_by_class": {
+        "warranted->overclaimed": 1,
+        "warranted->contradicted": 1,
+        "warranted->insufficient": 2,
+        "overclaimed->warranted": 1
+      },
+      "evidence_precision": 0.1204,
+      "evidence_recall": 0.25,
+      "evidence_f1": 0.1439,
+      "evidence_exact_match": "0/6",
+      "retrieval_recall_at_5": 0.6667,
+      "retrieval_recall_at_12": 0.75,
+      "self_check_stats": {
+        "changed_total": "2/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    },
+    "LADA_P01": {
+      "n": 6,
+      "verdict_correct": 2,
+      "verdict_accuracy": 0.3333,
+      "verdict_accuracy_fraction": "2/6",
+      "verdict_macro_f1": 0.125,
+      "errors_by_class": {
+        "warranted->overclaimed": 2,
+        "warranted->insufficient": 1,
+        "contradicted->warranted": 1
+      },
+      "evidence_precision": 0.6131,
+      "evidence_recall": 0.6306,
+      "evidence_f1": 0.5909,
+      "evidence_exact_match": "1/6",
+      "retrieval_recall_at_5": 0.575,
+      "retrieval_recall_at_12": 0.6722,
+      "self_check_stats": {
+        "changed_total": "4/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    },
+    "SLGWM_P03": {
+      "n": 6,
+      "verdict_correct": 2,
+      "verdict_accuracy": 0.3333,
+      "verdict_accuracy_fraction": "2/6",
+      "verdict_macro_f1": 0.1667,
+      "errors_by_class": {
+        "warranted->insufficient": 1,
+        "warranted->overclaimed": 3
+      },
+      "evidence_precision": 0.4167,
+      "evidence_recall": 0.5278,
+      "evidence_f1": 0.4429,
+      "evidence_exact_match": "0/6",
+      "retrieval_recall_at_5": 0.5694,
+      "retrieval_recall_at_12": 0.7083,
+      "self_check_stats": {
+        "changed_total": "1/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,838 @@
+{
+  "predictions": {
+    "n": 18,
+    "verdict_correct": 11,
+    "verdict_accuracy": 0.6111,
+    "verdict_accuracy_fraction": "11/18",
+    "verdict_macro_f1": 0.3875,
+    "errors_by_class": {
+      "warranted->contradicted": 1,
+      "warranted->insufficient": 3,
+      "warranted->overclaimed": 2,
+      "contradicted->overclaimed": 1
+    },
+    "confusion_matrix": {
+      "warranted": {
+        "warranted": 9,
+        "overclaimed": 2,
+        "contradicted": 1,
+        "insufficient": 3
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 1,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 1
+      }
+    },
+    "evidence_precision": 0.3981,
+    "evidence_recall": 0.5602,
+    "evidence_f1": 0.4495,
+    "evidence_exact_match": "1/18",
+    "mismatches": [
+      {
+        "instance_id": "HAWK-01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b041",
+          "b043"
+        ],
+        "pred_eids": [
+          "b030",
+          "b041",
+          "b042",
+          "b043"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "HAWK-02",
+        "gold_verdict": "warranted",
+        "pred_verdict": "contradicted",
+        "gold_eids": [
+          "b041",
+          "b043"
+        ],
+        "pred_eids": [
+          "b041",
+          "b042",
+          "b043",
+          "b044"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "HAWK-03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b045",
+          "b046"
+        ],
+        "pred_eids": [
+          "b041",
+          "b042",
+          "b043",
+          "b044"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b045",
+          "b046"
+        ],
+        "pred_eids": [
+          "b033",
+          "b037",
+          "b041",
+          "b042"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-05",
+        "gold_verdict": "insufficient",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b047"
+        ],
+        "pred_eids": [
+          "b041",
+          "b042",
+          "b043",
+          "b044"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "HAWK-06",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b048"
+        ],
+        "pred_eids": [
+          "b043",
+          "b044",
+          "b047",
+          "b094"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "lada_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b058",
+          "b328",
+          "b352"
+        ],
+        "pred_eids": [
+          "b058",
+          "b059",
+          "b060",
+          "b328"
+        ],
+        "evidence_f1": 0.5714
+      },
+      {
+        "instance_id": "lada_02",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b062",
+          "b295"
+        ],
+        "pred_eids": [
+          "b062",
+          "b295",
+          "b300",
+          "b301"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "lada_03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b062",
+          "b299",
+          "b310"
+        ],
+        "pred_eids": [
+          "b062",
+          "b295",
+          "b299",
+          "b310"
+        ],
+        "evidence_f1": 0.8571
+      },
+      {
+        "instance_id": "lada_04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b061",
+          "b338",
+          "b345",
+          "b352"
+        ],
+        "pred_eids": [
+          "b061",
+          "b337",
+          "b338",
+          "b339"
+        ],
+        "evidence_f1": 0.5
+      },
+      {
+        "instance_id": "lada_05",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b067",
+          "b289",
+          "b293",
+          "b294"
+        ],
+        "pred_eids": [
+          "b067",
+          "b288",
+          "b289",
+          "b294",
+          "b297"
+        ],
+        "evidence_f1": 0.6667
+      },
+      {
+        "instance_id": "lada_06",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b045",
+          "b058",
+          "b070",
+          "b284",
+          "b356"
+        ],
+        "pred_eids": [
+          "b003",
+          "b024",
+          "b063",
+          "b071"
+        ],
+        "evidence_f1": 0.0
+      },
+      {
+        "instance_id": "slgwm_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b023",
+          "b069"
+        ],
+        "pred_eids": [
+          "b023",
+          "b069",
+          "b081",
+          "b115",
+          "b136"
+        ],
+        "evidence_f1": 0.5714
+      },
+      {
+        "instance_id": "slgwm_02",
+        "gold_verdict": "warranted",
+        "pred_verdict": "insufficient",
+        "gold_eids": [
+          "b081",
+          "b083"
+        ],
+        "pred_eids": [
+          "b081",
+          "b083"
+        ],
+        "evidence_f1": 1.0
+      },
+      {
+        "instance_id": "slgwm_03",
+        "gold_verdict": "warranted",
+        "pred_verdict": "overclaimed",
+        "gold_eids": [
+          "b096",
+          "b098",
+          "b351"
+        ],
+        "pred_eids": [
+          "b098",
+          "b115"
+        ],
+        "evidence_f1": 0.4
+      },
+      {
+        "instance_id": "slgwm_04",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b105",
+          "b106",
+          "b110",
+          "b111"
+        ],
+        "pred_eids": [
+          "b106",
+          "b111",
+          "b136"
+        ],
+        "evidence_f1": 0.5714
+      },
+      {
+        "instance_id": "slgwm_05",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b113",
+          "b115",
+          "b118"
+        ],
+        "pred_eids": [
+          "b115",
+          "b117",
+          "b288",
+          "b317"
+        ],
+        "evidence_f1": 0.2857
+      },
+      {
+        "instance_id": "slgwm_06",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "b126"
+        ],
+        "pred_eids": [
+          "b123",
+          "b126"
+        ],
+        "evidence_f1": 0.6667
+      }
+    ],
+    "retrieval_recall_at_5": 0.7454,
+    "retrieval_recall_at_12": 0.8056,
+    "self_check_stats": {
+      "changed_total": "11/18",
+      "verdicts_fixed": 0,
+      "verdicts_broken": 0
+    }
+  },
+  "by_paper": {
+    "HAWK": {
+      "n": 6,
+      "verdict_correct": 3,
+      "verdict_accuracy": 0.5,
+      "verdict_accuracy_fraction": "3/6",
+      "verdict_macro_f1": 0.475,
+      "errors_by_class": {
+        "warranted->contradicted": 1,
+        "warranted->insufficient": 2
+      },
+      "evidence_precision": 0.1667,
+      "evidence_recall": 0.3333,
+      "evidence_f1": 0.2222,
+      "evidence_exact_match": "0/6",
+      "retrieval_recall_at_5": 0.8333,
+      "retrieval_recall_at_12": 0.8333,
+      "self_check_stats": {
+        "changed_total": "4/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    },
+    "LADA_P01": {
+      "n": 6,
+      "verdict_correct": 4,
+      "verdict_accuracy": 0.6667,
+      "verdict_accuracy_fraction": "4/6",
+      "verdict_macro_f1": 0.2963,
+      "errors_by_class": {
+        "warranted->overclaimed": 1,
+        "contradicted->overclaimed": 1
+      },
+      "evidence_precision": 0.475,
+      "evidence_recall": 0.6528,
+      "evidence_f1": 0.5437,
+      "evidence_exact_match": "0/6",
+      "retrieval_recall_at_5": 0.6528,
+      "retrieval_recall_at_12": 0.6944,
+      "self_check_stats": {
+        "changed_total": "4/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    },
+    "SLGWM_P03": {
+      "n": 6,
+      "verdict_correct": 4,
+      "verdict_accuracy": 0.6667,
+      "verdict_accuracy_fraction": "4/6",
+      "verdict_macro_f1": 0.2667,
+      "errors_by_class": {
+        "warranted->insufficient": 1,
+        "warranted->overclaimed": 1
+      },
+      "evidence_precision": 0.5528,
+      "evidence_recall": 0.6944,
+      "evidence_f1": 0.5825,
+      "evidence_exact_match": "1/6",
+      "retrieval_recall_at_5": 0.75,
+      "retrieval_recall_at_12": 0.8889,
+      "self_check_stats": {
+        "changed_total": "3/6",
+        "verdicts_fixed": 0,
+        "verdicts_broken": 0
+      }
+    }
+  },
+  "human_corrections": {
+    "n": 18,
+    "records_edited": "18/18",
+    "verdicts_edited": "7/18",
+    "evidence_edited": "17/18",
+    "avg_human_minutes": 2.26,
+    "total_human_minutes": 40.7
+  },
+  "robustness": {
+    "claim_paraphrase": {
+      "n": 12,
+      "verdict_stability": "9/12 (75.0%)",
+      "evidence_stability": "2/12 (16.7%)",
+      "accuracy_before": "8/12 (66.7%)",
+      "accuracy_after": "8/12 (66.7%)",
+      "changed_cases": [
+        {
+          "source_instance_id": "lada_01",
+          "variant_instance_id": "lada_01_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b058",
+            "b059",
+            "b060",
+            "b328"
+          ],
+          "variant_eids": [
+            "b058",
+            "b059",
+            "b328",
+            "b330"
+          ]
+        },
+        {
+          "source_instance_id": "lada_02",
+          "variant_instance_id": "lada_02_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b062",
+            "b295",
+            "b300",
+            "b301"
+          ],
+          "variant_eids": [
+            "b295",
+            "b300",
+            "b301",
+            "b310"
+          ]
+        },
+        {
+          "source_instance_id": "lada_04",
+          "variant_instance_id": "lada_04_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b061",
+            "b337",
+            "b338",
+            "b339"
+          ],
+          "variant_eids": [
+            "b061",
+            "b337",
+            "b338",
+            "b345",
+            "b346",
+            "b347",
+            "b349",
+            "b350",
+            "b351"
+          ]
+        },
+        {
+          "source_instance_id": "lada_05",
+          "variant_instance_id": "lada_05_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "overclaimed",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b067",
+            "b288",
+            "b289",
+            "b294",
+            "b297"
+          ],
+          "variant_eids": [
+            "b067",
+            "b289",
+            "b291",
+            "b292",
+            "b294"
+          ]
+        },
+        {
+          "source_instance_id": "lada_06",
+          "variant_instance_id": "lada_06_paraphrase",
+          "gold_verdict": "contradicted",
+          "base_verdict": "overclaimed",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b003",
+            "b024",
+            "b063",
+            "b071"
+          ],
+          "variant_eids": [
+            "b002",
+            "b008",
+            "b024",
+            "b037"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_01",
+          "variant_instance_id": "slgwm_01_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b023",
+            "b069",
+            "b081",
+            "b115",
+            "b136"
+          ],
+          "variant_eids": [
+            "b023",
+            "b065",
+            "b069",
+            "b081"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_02",
+          "variant_instance_id": "slgwm_02_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "insufficient",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b081",
+            "b083"
+          ],
+          "variant_eids": [
+            "b081",
+            "b083"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_03",
+          "variant_instance_id": "slgwm_03_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "overclaimed",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b098",
+            "b115"
+          ],
+          "variant_eids": [
+            "b098",
+            "b317",
+            "b318",
+            "b351"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_04",
+          "variant_instance_id": "slgwm_04_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b106",
+            "b111",
+            "b136"
+          ],
+          "variant_eids": [
+            "b106",
+            "b109",
+            "b110",
+            "b111"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_05",
+          "variant_instance_id": "slgwm_05_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b115",
+            "b117",
+            "b288",
+            "b317"
+          ],
+          "variant_eids": [
+            "b115",
+            "b117"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_06",
+          "variant_instance_id": "slgwm_06_paraphrase",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b123",
+            "b126"
+          ],
+          "variant_eids": [
+            "b123",
+            "b125",
+            "b126"
+          ]
+        }
+      ]
+    },
+    "article_format": {
+      "n": 12,
+      "verdict_stability": "6/12 (50.0%)",
+      "evidence_stability": "4/12 (33.3%)",
+      "accuracy_before": "8/12 (66.7%)",
+      "accuracy_after": "8/12 (66.7%)",
+      "changed_cases": [
+        {
+          "source_instance_id": "lada_02",
+          "variant_instance_id": "lada_02_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b062",
+            "b295",
+            "b300",
+            "b301"
+          ],
+          "variant_eids": [
+            "b062",
+            "b277",
+            "b295",
+            "b300"
+          ]
+        },
+        {
+          "source_instance_id": "lada_03",
+          "variant_instance_id": "lada_03_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b062",
+            "b295",
+            "b299",
+            "b310"
+          ],
+          "variant_eids": [
+            "b062",
+            "b287",
+            "b295",
+            "b316"
+          ]
+        },
+        {
+          "source_instance_id": "lada_04",
+          "variant_instance_id": "lada_04_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b061",
+            "b337",
+            "b338",
+            "b339"
+          ],
+          "variant_eids": [
+            "b061",
+            "b337",
+            "b338",
+            "b339",
+            "b342",
+            "b345",
+            "b346",
+            "b349",
+            "b350",
+            "b351"
+          ]
+        },
+        {
+          "source_instance_id": "lada_05",
+          "variant_instance_id": "lada_05_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "overclaimed",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b067",
+            "b288",
+            "b289",
+            "b294",
+            "b297"
+          ],
+          "variant_eids": [
+            "b067",
+            "b288",
+            "b289",
+            "b294",
+            "b297"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_01",
+          "variant_instance_id": "slgwm_01_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b023",
+            "b069",
+            "b081",
+            "b115",
+            "b136"
+          ],
+          "variant_eids": [
+            "b069",
+            "b081",
+            "b084",
+            "b136"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_02",
+          "variant_instance_id": "slgwm_02_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "insufficient",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b081",
+            "b083"
+          ],
+          "variant_eids": [
+            "b081",
+            "b083",
+            "b098",
+            "b117"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_03",
+          "variant_instance_id": "slgwm_03_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "overclaimed",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b098",
+            "b115"
+          ],
+          "variant_eids": [
+            "b098",
+            "b115",
+            "b117",
+            "b121"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_04",
+          "variant_instance_id": "slgwm_04_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "warranted",
+          "base_eids": [
+            "b106",
+            "b111",
+            "b136"
+          ],
+          "variant_eids": [
+            "b106",
+            "b105",
+            "b111",
+            "b136"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_05",
+          "variant_instance_id": "slgwm_05_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "overclaimed",
+          "base_eids": [
+            "b115",
+            "b117",
+            "b288",
+            "b317"
+          ],
+          "variant_eids": [
+            "b115",
+            "b288",
+            "b318",
+            "b350"
+          ]
+        },
+        {
+          "source_instance_id": "slgwm_06",
+          "variant_instance_id": "slgwm_06_format",
+          "gold_verdict": "warranted",
+          "base_verdict": "warranted",
+          "variant_verdict": "insufficient",
+          "base_eids": [
+            "b123",
+            "b126"
+          ],
+          "variant_eids": [
+            "b123",
+            "b126"
+          ]
+        }
+      ]
+    }
+  }
+}

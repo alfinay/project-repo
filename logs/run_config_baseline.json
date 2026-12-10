@@ -1,0 +1,166 @@
+{
+  "method": "baseline",
+  "input": "data/submission/inputs.jsonl",
+  "output": "data/submission/llm_raw.jsonl",
+  "n_claims": 18,
+  "retriever": "baseline_budget",
+  "limit": 12,
+  "enable_self_check": false,
+  "elapsed_seconds": 171.72,
+  "client_stats": {
+    "base_url": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "llm_calls": 18,
+    "retries": 0,
+    "total_latency_sec": 171.54
+  },
+  "baseline_context_coverage": [
+    {
+      "instance_id": "HAWK-01",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 41981
+    },
+    {
+      "instance_id": "HAWK-02",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 41042
+    },
+    {
+      "instance_id": "HAWK-03",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 44831
+    },
+    {
+      "instance_id": "HAWK-04",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 39093
+    },
+    {
+      "instance_id": "HAWK-05",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 44270
+    },
+    {
+      "instance_id": "HAWK-06",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 104,
+      "coverage_ratio": 0.173,
+      "prompt_chars": 41516
+    },
+    {
+      "instance_id": "lada_01",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 15217
+    },
+    {
+      "instance_id": "lada_02",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 16474
+    },
+    {
+      "instance_id": "lada_03",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 16835
+    },
+    {
+      "instance_id": "lada_04",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 13587
+    },
+    {
+      "instance_id": "lada_05",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 15001
+    },
+    {
+      "instance_id": "lada_06",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 16,
+      "total_blocks": 363,
+      "coverage_ratio": 0.044,
+      "prompt_chars": 17021
+    },
+    {
+      "instance_id": "slgwm_01",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 354,
+      "coverage_ratio": 0.051,
+      "prompt_chars": 25155
+    },
+    {
+      "instance_id": "slgwm_02",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 17,
+      "total_blocks": 354,
+      "coverage_ratio": 0.048,
+      "prompt_chars": 21484
+    },
+    {
+      "instance_id": "slgwm_03",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 354,
+      "coverage_ratio": 0.051,
+      "prompt_chars": 24006
+    },
+    {
+      "instance_id": "slgwm_04",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 354,
+      "coverage_ratio": 0.051,
+      "prompt_chars": 23549
+    },
+    {
+      "instance_id": "slgwm_05",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 354,
+      "coverage_ratio": 0.051,
+      "prompt_chars": 23793
+    },
+    {
+      "instance_id": "slgwm_06",
+      "strategy": "tfidf_top16_budget",
+      "used_blocks": 18,
+      "total_blocks": 354,
+      "coverage_ratio": 0.051,
+      "prompt_chars": 26424
+    }
+  ]
+}

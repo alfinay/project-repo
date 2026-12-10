@@ -1,0 +1,649 @@
+{
+  "paper_id": "HAWK",
+  "title": "HawkBench: Investigating Resilience of RAG Methods on Stratified Information-Seeking Tasks",
+  "source": {
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/59fe60482e2e5faf557c37d121994663-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "doi": "10.52202/085713-2087",
+    "year": 2025,
+    "authors": [
+      "Hongjin Qian",
+      "Zheng Liu",
+      "Chao Gao",
+      "Yankai Wang",
+      "Defu Lian",
+      "Zhicheng Dou"
+    ]
+  },
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "text": "HAWKBENCH: Investigating Resilience of RAG\n    Methods on Stratified Information-Seeking Tasks",
+      "page": 1
+    },
+    {
+      "bid": "b002",
+      "kind": "text",
+      "text": "Hongjin Qian1,2, Zheng Liu2,3∗, Chao Gao6, Yankai Wang5\n                                         Defu Lian5, Zhicheng Dou4\n                                              1 Peking University\n                                2 Beijing Academy of Artificial Intelligence\n                                    3 Hong Kong Polytechnic University\n                                        4 Renmin University of China\n                             5 University of Science and Technology of China\n                           6 Hong Kong University of Science and Technology\n                                  {chienqhj,zhengliu1026}@gmail.com",
+      "page": 1
+    },
+    {
+      "bid": "b003",
+      "kind": "text",
+      "text": "Abstract",
+      "page": 1
+    },
+    {
+      "bid": "b004",
+      "kind": "text",
+      "text": "In real-world information-seeking scenarios, users have dynamic and diverse needs,\n          requiring RAG systems to demonstrate adaptable resilience. To comprehensively\n          evaluate the resilience of current RAG methods,  we introduce HawkBench,  a\n          human-labeled, multi-domain benchmark designed to rigorously assess RAG per-\n          formance across categorized task types. By stratifying tasks based on information-\n          seeking behaviors, HawkBench provides a systematic evaluation of how well RAG\n          systems adapt to diverse user needs.  Unlike existing benchmarks, which focus\n          primarily on specific task types (mostly factoid queries) and rely on varying knowl-\n          edge bases, HawkBench offers: (1) systematic task stratification to cover a broad\n          range of query types, including both factoid and rationale queries, (2) integration of\n          multi-domain corpora across all task types to mitigate corpus bias, and (3) rigorous\n          annotation for high-quality evaluation. HawkBench includes 1,600 high-quality\n          test samples, evenly distributed across domains and task types. Using this bench-\n          mark, we evaluate representative RAG methods, analyzing their performance in\n          terms of answer quality and response latency. Our findings highlight the need for\n          dynamic task strategies that integrate decision-making, query interpretation, and\n          global knowledge understanding to improve RAG generalizability.  We believe\n          HawkBench serves as a pivotal benchmark for advancing the resilience of RAG\n          methods and their ability to achieve general-purpose information seeking. We host\n          our codes and data in this repository.",
+      "page": 1
+    },
+    {
+      "bid": "b005",
+      "kind": "text",
+      "text": "1    Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b006",
+      "kind": "text",
+      "text": "Large Language Models (LLMs) excel in general reasoning and knowledge-based tasks but often\nstruggle with timeliness and knowledge coverage gaps, particularly in specialized domains and\nuser-specific data [OpenAI, 2023, DeepSeek-AI, 2024]. To address these limitations, incorporating\nexternal knowledge has become a common approach, with Retrieval-Augmented Generation (RAG)\nemerging as an effective solution to enhance factual accuracy and adaptability [Zhu et al., 2024].\nDuring the information-seeking process using RAG, users may have a wide range of information\nneeds, from simple factoid retrieval to more complex rationale-based queries [Qian et al., 2025,\nZhao et al., 2024a]. This versatility requires RAG systems to possess diverse capabilities, including\naccurate referencing and advanced reasoning skills.",
+      "page": 1
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "text": "∗Corresponding author.",
+      "page": 1
+    },
+    {
+      "bid": "b008",
+      "kind": "text",
+      "text": "39th Conference on Neural Information Processing Systems (NeurIPS 2025) Track on Datasets and Benchmarks.",
+      "page": 1
+    },
+    {
+      "bid": "b009",
+      "kind": "text",
+      "text": "Recent advancements in RAG methods have enhanced vanilla RAG systems by targeting specific\nadvanced capabilities. For instance, some methods focus on improving multi-hop reasoning to handle\ntasks with implicit information intents [Zhao et al., 2024b, Xu et al., 2024], while others address\ninformation aggregation tasks by constructing intermediate structures, such as graphs or memory\nmodules, to better integrate relevant information [Qian et al., 2025, Edge et al., 2024].\nWhile these advancements enable RAG systems to effectively leverage external knowledge for\nspecific tasks, their ability to generalize across diverse scenarios remains uncertain. A recent survey\ncategorizes external knowledge-based tasks into distinct levels, emphasizing that no single method\ncan effectively address all query types [Zhao et al., 2024a]. This suggests that current RAG methods\nlack the resilience required for general-purpose information-seeking tasks, highlighting the need for a\nsystematic evaluation of RAG methods across a broad range of information-seeking tasks, examining\nthe resilience of these methods when faced with information-seeking tasks in any form.\nExisting public benchmarks for RAG evaluation focus narrowly on isolated dimensions of information-\nseeking tasks.   For instance,  LegalBench-RAG evaluates information-seeking tasks in the legal\ndomain [Guha et al., 2023], MutiHop-RAG tests multi-hop reasoning [Tang and Yang, 2024], and\nCRAG emphasizes comprehensive evaluation on factual QA tasks [Yang et al., 2024]. While these\nbenchmarks excel in their targeted domains, they collectively fail to assess the resilience of RAG\nmethods across stratified task types due to three critical limitations:\nFirst, fragmented evaluation protocols.  Current benchmarks are siloed by design, each priori-\ntizing distinct query types.  This specialization creates inconsistent evaluation criteria, hindering\nfair comparisons of RAG performance across diverse task categories.  Second, domain bias and\nknowledge leakage. Many benchmarks rely on heterogeneous knowledge bases (e.g., Wikipedia and\nweb snippets), leading to corpus-dependent performance gaps that obscure true method capabilities.\nWorse, LLMs are often pretrained on these same sources (e.g., Wikipedia), inflating benchmark\nscores through memorization rather than genuine retrieval-augmented reasoning.  Third, limited\nquery diversity.  Most benchmarks disproportionately emphasize factoid questions (e.g., \"When\nwas Einstein born?\"), neglecting rationale-based queries (e.g., \"Explain how relativity revolutionized\nphysics\") that require synthesis and contextual analysis. This narrow focus misaligns with real-world\nuser needs, where information-seeking behaviors span both factual lookup and complex reasoning.\nHawkBench is characterized by the following key features:\nDomain Thoroughness – We curate raw texts from a diverse range of sources—including profes-\nsional textbooks, academic papers, financial reports, legal contracts, and novels—to ensure that the\nbenchmark reflects real-world information needs.  This broad selection captures both general and\nspecialized knowledge, offering a robust foundation for evaluation.\nSystematic Task Stratification – We systematically define four query types:  (1) explicit factoid\nqueries, (2) implicit factoid queries, (3) explicit rationale queries, and (4) implicit rationale queries.\nThis stratification, inspired by Zhao et al. [2024a] with refined modifications, ensures comprehensive\ntask coverage.   Importantly,  all query types share the same underlying knowledge distribution,\nallowing for direct and fair performance comparisons across different tasks.\nRigorous Annotation Quality – HawkBench employs a hybrid annotation process that leverages\nboth advanced LLMs—specifically GPT-4 and DeepSeek-V3—and human oversight. Initially, LLMs\ngenerate query-answer pairs from the curated texts. Expert annotators then evaluate these pairs against\npredefined stratification levels, refine the answers by correcting inaccuracies, and enhance clarity.\nThis process results in a high-quality dataset of 1,600 annotated test samples, evenly distributed\nacross all task types.\nWe further validate HawkBench by applying representative RAG methods and performing a com-\nprehensive analysis of their performance in terms of both answer quality and response latency. Our\nempirical results reveal that while current RAG methods excel in specific tasks, they generally lack\noverall resilience.  Enhancing their adaptability will require dynamic task strategies that integrate\ndecision-making, query interpretation, and a holistic understanding of global knowledge.\nOur contributions are as follows: (1) We introduce HawkBench, a high-quality benchmark with strati-\nfied tasks designed to assess the resilience of RAG methods for general-purpose information-seeking.\n(2) We conduct a comprehensive empirical evaluation of recent RAG methods on HawkBench,",
+      "page": 2
+    },
+    {
+      "bid": "b010",
+      "kind": "caption",
+      "text": "Figure 1: Query Stratification of HAWKBENCH. To account for referencing difficulty, we categorize\ntasks into queries with explicit intent and implicit intent. Regarding reasoning, tasks are categorized\ninto factoid queries and rationale queries.  By combining these two categorizations, we stratify\ninformation-seeking tasks into four levels.",
+      "page": 3,
+      "label": "Figure 1"
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "text": "enabling a side-by-side comparison of their capabilities. (3) We propose insights and strategies to\nimprove the generalizability and adaptability of current RAG methods.",
+      "page": 3
+    },
+    {
+      "bid": "b012",
+      "kind": "text",
+      "text": "2    HawkBench",
+      "page": 3
+    },
+    {
+      "bid": "b013",
+      "kind": "text",
+      "text": "2.1    Preliminary",
+      "page": 3
+    },
+    {
+      "bid": "b014",
+      "kind": "text",
+      "text": "Recent advancements in large language models (LLMs) have popularized the Retrieval-Augmented\nGeneration (RAG) approach, which leverages external knowledge to perform specific tasks. In RAG,\na generation model θ(·) and a retrieval model γ(·) collaborate to produce a final response Y. Formally,\nthe process is expressed as:\n                                          Y  = θ(q,Z),   Z  = γ(q,X ),                                                   (1)\nwhere q denotes the input query, X  represents the external knowledge base, Z is the retrieved relevant\ninformation, and Y is the generated answer.\nThis RAG framework can be viewed as an information-refinement process following the Markov\nchain: X → Z → Y. As information passes through each stage, it is progressively distilled, leading\nto the inequality I(X ,Z) ≥ I(Y,Z), where I(·) denotes mutual information. Ideally, the retrieval\nstep should extract a Z that is both sufficient—containing all the information necessary to generate\nY—and minimal—excluding irrelevant details from X . In fact, the condition I(X ,Z) = I(Y,Z)\nwould hold if and only if an optimal retrieval output Z∗ exists that perfectly balances these two\ncriteria. Achieving such an optimal Z∗ is challenging due to estimation biases in both the retrieval\nand generation processes.  To better understand these challenges, it is essential to consider two\ninterrelated dimensions:",
+      "page": 3
+    },
+    {
+      "bid": "b015",
+      "kind": "text",
+      "text": "Referencing    The retrieval process must determine not only which pieces of information in X  are\nrelevant to the query q but also how much information is required. The referencing is straightforward\nwhen q explicitly states its intent, as the semantic connections between q and the relevant content\nin X  are easier to measure. However, for implicit queries—where the intent is not clearly stated—\nidentifying the necessary evidence becomes more complex. Thus, the referencing dimension measures\nhow to access the relevant knowledge, capturing both the volume of information needed and its\naccessibility within the knowledge base.",
+      "page": 3
+    },
+    {
+      "bid": "b016",
+      "kind": "text",
+      "text": "Reasoning    Once the retrieval model produces Z, the generation model must process and integrate\nthis information to formulate the final answer Y.  For factoid queries, the retrieved information\ntypically aligns closely with the required answer, meaning that the reasoning effort is relatively\nminimal. In contrast, when the query demands a rationale—requiring the synthesis and integration\nof multiple pieces of information—the generation process must engage in more complex in-context",
+      "page": 3
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "text": "reasoning.  Therefore, the reasoning dimension measures how to utilize the relevant knowledge,\nreflecting the cognitive effort needed to bridge the gap between the retrieved data and the final,\ncoherent response.\nTo systematically analyze the difficulty of information-seeking tasks within the RAG framework,\nwe decompose queries along these two dimensions.  As shown in Figure 1 (left), we categorize\ntasks based on: Referencing: Whether the query explicitly or implicitly conveys its intent, thereby\naffecting the ease with which relevant information can be identified.  Reasoning:  Whether the\ntask involves straightforward fact extraction or requires integrating information to form a reasoned\nresponse. By combining these dimensions, we define four levels of information-seeking tasks, each\nposing unique challenges to the RAG pipeline, as outlined in the next section.",
+      "page": 4
+    },
+    {
+      "bid": "b018",
+      "kind": "text",
+      "text": "2.2    Query Stratification",
+      "page": 4
+    },
+    {
+      "bid": "b019",
+      "kind": "text",
+      "text": "In Figure 1 (middle), we illustrate our query stratification, presenting the four query types below.",
+      "page": 4
+    },
+    {
+      "bid": "b020",
+      "kind": "text",
+      "text": "Level 1: Explicit Factoid Query    Level 1 queries exhibit an explicitly stated information-seeking\nintent and typically require minimal reasoning. The answer is directly available in the retrieved text.\nFor instance, the query",
+      "page": 4
+    },
+    {
+      "bid": "b021",
+      "kind": "text",
+      "text": "“What is OpenAI’s most recent AI model?”\nclearly specifies its intent, allowing the retrieval system to easily locate the pertinent information.\nThe generator can then extract the final answer with little or no additional reasoning.",
+      "page": 4
+    },
+    {
+      "bid": "b022",
+      "kind": "text",
+      "text": "Level 2: Implicit Factoid Query    Level 2 queries present an implicit information-seeking intent,\nwhich necessitates an extra step to resolve the reference before the answer can be extracted. Consider\nthe query",
+      "page": 4
+    },
+    {
+      "bid": "b023",
+      "kind": "text",
+      "text": "“Has the company that proposed MLA made any recent advancements?”\nThe query does not directly name the company. The system must first infer that “the company that\nproposed MLA” refers to, for example, DeepSeek. Once this implicit reference is established, the\nrelevant knowledge can be retrieved, and the answer can be extracted with minimal reasoning. Thus,\nLevel 2 queries require additional referencing effort compared to Level 1, while the reasoning for\nanswer extraction remains straightforward.",
+      "page": 4
+    },
+    {
+      "bid": "b024",
+      "kind": "text",
+      "text": "Level 3:  Explicit Rationale Query    In Level 3 queries, the intent is explicitly stated, but there\nexists a semantic gap between the query and the relevant information. Although the query clearly\nindicates what is being asked, the final answer is not directly extractable from a single text fragment\nand requires synthesizing information from multiple sources. For example, the query",
+      "page": 4
+    },
+    {
+      "bid": "b025",
+      "kind": "text",
+      "text": "“How do recent techniques enhance the long-context processing capabilities of LLMs?”\nexplicitly requests an explanation. However, the necessary rationale is dispersed across several texts.\nThis scenario demands a more complex retrieval process, possibly aided by structured representations\n(e.g., graphs), and a generator capable of synthesizing the information into a coherent answer.",
+      "page": 4
+    },
+    {
+      "bid": "b026",
+      "kind": "text",
+      "text": "Level 4: Implicit Rationale Query    Level 4 queries pose the highest challenge as they involve both\nan implicit intent and the need to generate a global explanation. For example, the query",
+      "page": 4
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "text": "“How have recent LLM techniques impacted the NLP community?”\nrequires the system to first infer the underlying intent and then integrate diverse pieces of information\nacross the entire knowledge base to form a comprehensive explanation. This task demands extensive\nreferencing to identify loosely connected yet relevant content and significant reasoning to synthesize\na unified, high-level response.",
+      "page": 4
+    },
+    {
+      "bid": "b028",
+      "kind": "text",
+      "text": "2.3    Comparison of the Four Query Levels",
+      "page": 4
+    },
+    {
+      "bid": "b029",
+      "kind": "text",
+      "text": "In Figure 1 (right), we compare the four query levels across two aspects: Reference and Reasoning.\nFirst, in terms of Reference, the amount of relevant knowledge required increases from Level 1",
+      "page": 4
+    },
+    {
+      "bid": "b030",
+      "kind": "text",
+      "text": "to Level 4 queries, reflected in the mutual information between the knowledge base and retrieved\nknowledge, I(X ,Z). Level 1 queries require minimal knowledge, as answers are directly extractable\nfrom a few text chunks.  In contrast, higher-level queries, such as Level 3 and Level 4, require\nsynthesizing information from a broader range of texts. Second, in terms of Reasoning, complexity\nincreases across levels due to the growing semantic gap between retrieved knowledge and the final\nanswer.   For Level 1 queries,  reasoning is minimal,  but for Level 3 and Level 4 queries,  more\nreasoning is needed to connect multiple, loosely connected pieces of information. This is reflected in\nthe decreasing mutual information I(Z,Y) as redundant information is filtered out during refinement.\nThese varying requirements for referencing and reasoning present significant challenges for current\nRAG systems, which struggle to adapt to the diversity of information-seeking tasks.  There is no\none-size-fits-all solution, as each task demands distinct capabilities. This underscores the necessity of\nbenchmarking current RAG methods across a broad range of tasks to better assess their resilience.",
+      "page": 5
+    },
+    {
+      "bid": "b031",
+      "kind": "text",
+      "text": "2.4    Construction",
+      "page": 5
+    },
+    {
+      "bid": "b032",
+      "kind": "text",
+      "text": "Corpus Collection    While most current LLMs are proficient in general world knowledge due to their\ntraining on large-scale corpora, they often lack coverage in specialized, domain-specific areas. To\naddress this gap, HawkBench incorporates 229 domain-specific texts into its knowledge base. These\ntexts are carefully selected from a larger collection of long texts gathered across diverse domains,\nwhich can also serve as a global corpus for retrieval. The selected 229 contexts span a wide range\nof domains, including professional textbooks (manually labeled into categories such as technology,\nhumanities, art, and science), financial reports, legal contracts, novels, and academic papers. This\ndiverse and comprehensive collection ensures that HawkBench can thoroughly evaluate the domain\nresilience of RAG methods by covering a broad range of user information needs.",
+      "page": 5
+    },
+    {
+      "bid": "b033",
+      "kind": "text",
+      "text": "Annotation Process    The annotation process for constructing HawkBench follows a systematic\napproach, as illustrated in Figure 6. The process consists of three key steps:\n(1) Configuration: The annotator selects the target query level and domain, with assistance from a\nstrong LLM (GPT-4o and DeepSeek-v3).\n(2) Question-Answer Pair Generation:  The system prompts the LLM agent using built-in QA\ngeneration prompts to produce initial question-answer pairs. During this step, the system first samples\nfrom the knowledge base, selecting a random text span of varying lengths based on the task type.\nFor Level-1 tasks, approximately 1K tokens are used as the context.  For Level-2 tasks, we use a\nretrieval system retrieves the top-10 passages based on the generated L1 query, selecting five passages\nto prompt the agent to transform explicit factoid queries into implicit intent queries.  For Level-3\nand Level-4 tasks, up to 120K tokens are sampled as the knowledge context to guide the agent in\ngenerating information aggregation queries, with different prompts controlling the process. The codes\nfor annotation system and all built-in prompts are in this repository.\n(3)  Quality  Control:  The  annotator  reviews                 L    Discard %     Edit %     Ave. Time     Total Time\nthe generated question to ensure it aligns with                 1       6.7%           3.5%            26s                4.5h\nthe target task type’s definition. If the question              2      28.1%         41.4%           71s               23.1h\nis unsuitable,  it is discarded.   If the question              3      25.2%         47.9%          183s              41.5h\nis valid, the annotator evaluates the generated                 4      29.1%         40.6%          201s              45.2h\nanswer for clarity, conciseness, and semantic\nrichness. The answer is then manually edited to                  Figure 2: Statistical Details of Construction.\nensure high quality.\nWe employed three PhD students proficient in English as annotators.  As shown in Table 2, the\ndifficulty of annotating different task types varies significantly. For Level-1 tasks, most generated\nQA pairs are valid with only minor edits needed, making this task relatively quick. In contrast, for\nLevels 2–4, the generated QA pairs are often invalid and discarded, and the quality of the answers\ngenerally requires more extensive manual editing. This process results in longer annotation times for\nhigher-level tasks. The total annotation time includes both system latency (primarily due to QA pair\ngeneration) and manual annotation work. The three annotators dedicated approximately one week of\nfull-time work to constructing HawkBench, each receiving a salary of around $1,000. Additionally,\nconstructing HawkBench incurred around $597 in GPT-4o usage and $278 in DeepSeek-v3 usage.",
+      "page": 5
+    },
+    {
+      "bid": "b034",
+      "kind": "text",
+      "text": "Dataset Distribution    Table 3 presents the statistical details of HawkBench. The dataset contains\n1,600 test samples, derived from 229 context knowledge bases. The compressed file size of Hawk-\nBench is only 26MB, making it highly portable for distribution. We have thoroughly reviewed the\nlicenses of all source texts to ensure that they permit redistribution. HawkBench is distributed under\nthe Apache License 2.0.",
+      "page": 6
+    },
+    {
+      "bid": "b035",
+      "kind": "text",
+      "text": "3    Experiment",
+      "page": 6
+    },
+    {
+      "bid": "b036",
+      "kind": "text",
+      "text": "3.1    Baselines and Metrics",
+      "page": 6
+    },
+    {
+      "bid": "b037",
+      "kind": "text",
+      "text": "To investigate the resilience of RAG methods on HawkBench, we select the following representative\nbaseline methods: Vanilla RAG: This method retrieves the top passages as context. Enhanced RAG\nMethods: HyDE [Gao et al., 2023] generates a hypothetical document to enhance query retrieval.\nRQRAG [Chan et al., 2024] rewrites the input query into sub-queries to refine retrieval. Global RAG:\nThese methods index the knowledge base into an intermediate form to enhance global awareness. This\nincludes memory-based methods such as MemoRAG [Qian et al., 2025] and graph-based methods\nlike GraphRAG [Edge et al., 2024].\nAdditionally, we explore the application of long LLMs in HawkBench, including vanilla LLMs, the\nprompt compression method Lingua-2 [Pan et al., 2024], and long-context acceleration methods such\nas MInference [Jiang et al., 2024]. All baselines in the main experiments use Qwen2.5-7B-instruct as\nthe generator [Team, 2025], with BGE-M3 as the retriever [Chen et al., 2023] and the top-k set to 5\nfor all RAG methods.\nFor Level 1 and Level 2 tasks, which focus on factoid queries, we use Rouge-L and lexical F1-score\nas evaluation metrics. These metrics emphasize surface-form lexical overlap and are well suited for\nevaluating fact-based answers.\nFor Level 3 and Level 4 tasks, which involve rationale queries, we introduce a new evaluation metric,\ndenoted as S-F1, to robustly assess sentence-level semantic equivalence between the ground-truth and\npredicted answers. Specifically, let A∗ denote the ground-truth answer and A the predicted answer.\nWe tokenize both A and A∗ into sentences {si} and {s∗i}, respectively. Then, S-F1 is defined as:",
+      "page": 6
+    },
+    {
+      "bid": "b038",
+      "kind": "text",
+      "text": "nX                                   mX\n                S-F1(A, A∗) =   12n           1{LLM(si,A∗)=True} +   12m           1{LLM(s∗i ,A)=True},                 (2)\n                                         i=1                                  i=1\nwhere 1condition is an indicator function that returns 1 if the condition holds and 0 otherwise, n is the\nnumber of sentences in A, and m is the number of sentences in A∗.\nIntuitively, S-F1 computes the average of: (1) Precision: the proportion of sentences in the predicted\nanswer si ∈ A that are judged by a strong LLM to be semantically supported by the ground-truth\nanswer A∗.  (2) Recall:  the proportion of sentences in the ground-truth answer s∗i  ∈ A∗ that are\njudged to be semantically supported by the predicted answer A.\nHere, “supported by” means that for a given sentence, the LLM judge determines whether its meaning\nor rationale is present, possibly rephrased but semantically equivalent, in the other answer.  More\nconcretely, we apply the following process: (1) Each predicted answer is split into sentences. For\neach si ∈ A, the LLM judge is prompted to return a binary decision (0/1) indicating whether the\ncontent of si is covered by A∗. (2) Each ground-truth answer is similarly split into sentences, and for\neach s∗i ∈ A∗, we query whether its rationale is reflected in A.\nCompared to lexical F1-score, S-F1 moves beyond surface-form matching and directly evaluates\nsentence-level semantic alignment between A and A∗, making it a more robust metric for rationale-\nbased tasks where lexical overlap alone cannot capture equivalence. For completeness, we also report\nRouge-L scores alongside S-F1 when evaluating Level 3 and Level 4 tasks.",
+      "page": 6
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "text": "3.2    Main Results",
+      "page": 6
+    },
+    {
+      "bid": "b040",
+      "kind": "text",
+      "text": "We conduct comprehensive experiments across all baselines, with the full results presented in Table 5.\nTo provide a more detailed analysis, we examine the results from multiple perspectives, offering a\ndeeper understanding of performance across different dimensions.",
+      "page": 6
+    },
+    {
+      "bid": "b041",
+      "kind": "table",
+      "text": "Table 1: Evaluation performance across four levels, averaged over all domains. The best scores are\nhighlighted in bold, and the second-best scores are underlined.\n          Method                      Type       LEVEL-1                    LEVEL-2                     LEVEL-3                     LEVEL-4\n                                             Rouge-L        F1        Rouge-L        F1        Rouge-L    S-F1       Rouge-L    S-F1\n          LLM                     Long LLM     13.0          12.9          12.9          11.5          26.224.0           16.9           33.2\n          Lingua-2             Compression     11.4          11.4          12.2          11.4          23.7           23.9           15.4           25.2\n          MInference         Accelerating      11.5          11.1          12.6          11.2          25.6           24.2           17.1           33.3\n          RAG                  Standard RAG    50.9          57.5          34.0          38.6          17.9           27.3           15.3           18.3\n          HyDE               Enhanced RAG      64.4          73.5    40.0      44.5       19.4           28.0           15.6           18.4\n          RQRAG            Enhanced RAG        64.2       73.6          41.1          46.8          19.7           28.6           15.4           17.4\n          MemoRAG         Global RAG           44.8          50.2          33.7          37.3          27.3           34.1           19.035.0\n          GraphRAG          Global RAG         49.3          57.4          34.0          37.0          25.3           32.520.6           28.7",
+      "page": 7,
+      "label": "Table 1"
+    },
+    {
+      "bid": "b042",
+      "kind": "caption",
+      "text": "Figure 3: Evaluation performance across four levels and eight domains for selected methods.",
+      "page": 7,
+      "label": "Figure 3"
+    },
+    {
+      "bid": "b043",
+      "kind": "text",
+      "text": "Resilience across Levels    Table 1 presents the performance of all baselines across the four task\nlevels, averaged by domain.  From these results, we draw several key insights: (1) Standard RAG\nand Enhanced RAG methods perform well on factoid queries (Level-1 and Level-2), suggesting that\nthese queries often rely on specific text spans that can be easily located with minimal reasoning or\nsimple enhancements.  (2) Global RAG methods underperform on Level-1 and Level-2 tasks but\nexcel on Level-3 and Level-4 tasks. This indicates that global reasoning is not beneficial for factoid\nqueries and may even hinder performance. However, for rationale queries, which require synthesizing\ninformation from a broad range of text, global awareness helps gather more comprehensive evidence,\nleading to improved performance. (3) Directly applying long LLMs to process the entire knowledge\nbase is feasible but underperforms on factoid queries due to over-referencing and redundant noise.\nHowever, for rationale queries, long LLMs outperform vanilla RAG methods due to their strong\nreasoning ability over long contexts. Efficient long-context methods, such as accelerated pre-filling\nor prompt compression, yield performance comparable to vanilla LLMs.",
+      "page": 7
+    },
+    {
+      "bid": "b044",
+      "kind": "text",
+      "text": "Resilience  over  Domains    Figure  3  presents  the  experimental  results  across  different  lev-\nels  and  domains  for  selected  methods.   The  results  highlight  how  different  methods  perform\nacross  domain-specific  knowledge:   (1)  For  structured  knowledge  sources,  such  as  financial\nreports  and  legal  documents,  most  methods  perform  well  on  factoid  queries.    The  inherent\nclarity  and  precision  of  these  texts  reduce  semantic  ambiguity,  improving  retrieval  accuracy.\n(2) For explanatory texts, such as academic papers\nthat focus on providing rationales, global RAG meth-\nods  excel.   Their  global  awareness  enables  them\nto effectively organize and integrate explicit reason-\ning from the knowledge base.  (3) For unstructured\nknowledge in domains like literature, art, and human-\nities—where texts contain higher semantic ambigu-\nity—global RAG methods perform better on Level-\n4 tasks.  This suggests that aggregating high-level\nimplicit information is more effective for narrative-                       Figure 4: Evaluation performance across four\nbased content than for structured knowledge domains.                        levels for RAG with varying Top-k selections.",
+      "page": 7
+    },
+    {
+      "bid": "b045",
+      "kind": "text",
+      "text": "Impact of Top-k    Figure 4 systematically investigates the impact of Top-k selection using vanilla\nRAG. The results show that while increasing Top-k introduces more knowledge into the generation",
+      "page": 7
+    },
+    {
+      "bid": "b046",
+      "kind": "text",
+      "text": "process, it also increases redundancy. The trade-off between knowledge recall and precision varies\nacross query levels.  Factoid queries rely on precise evidence, and excessive redundancy signifi-\ncantly degrades performance. In contrast, rationale queries benefit from higher recall, as effective\ninformation aggregation requires a more comprehensive set of evidence from the knowledge base.",
+      "page": 8
+    },
+    {
+      "bid": "b047",
+      "kind": "text",
+      "text": "Efficiency Analysis    Table 2 presents a comparison of task latency across methods and task levels.\nThe following insights can be drawn from the results:\n(1) Standard RAG methods are highly efficient, as the retrieval process is not sensitive to the size of\nthe knowledge base. In contrast, long LLMs and global RAG methods experience a notable increase\nin latency across all tasks, while only improving\nperformance on rationale tasks. (2) Long LLMs                  Level     RAG  HyDE  LLM  MemoRAG  GraphRAG\nincur the highest latency for all task types but                  1       0.6      1.0      29.1         20.9         1.7 (+∞)\nfail to deliver a clear performance advantage.                    2       0.7      2.0      32.7         21.5         2.0 (+∞)\nThis suggests that directly using the full knowl-                 3       1.6      2.1      48.3         33.4         3.0 (+∞)\nedge base may not be a proper approach.  (3)                      4       1.7      2.2      52.1         35.9         3.5 (+∞)\nThe graph construction process for GraphRAG\nrelies heavily on robust model APIs,  leading                Table 2:  Task latency (queries per second) com-\nto substantial construction latency.   However,              parison across methods and levels.  Experiments\nonce the graph is constructed, performance be-               were conducted on an Nvidia A800-80G GPU us-\ncomes  efficient.   This  indicates  that  optimiz-          ing the ART dataset. GraphRAG employs GPT-4o\ning the process of perceiving the global knowl-              for graph construction, which can take up to half\nedge base—such as accelerating the graph con-                an hour, denoted by +∞.\nstruction in GraphRAG or memory formation in\nMemoRAG—could be beneficial for improving performance on rationale queries.",
+      "page": 8
+    },
+    {
+      "bid": "b048",
+      "kind": "text",
+      "text": "Retrieval Strategy Analysis    In addition to comparing different RAG architectures, we further\ninvestigate the impact of retrieval strategies on performance across various task levels. Specifically,\nwe evaluate three types of retrievers: dense retrieval, sparse retrieval, and a hybrid approach that\ncombines both. The goal is to understand how the choice of retriever influences the resilience and\nadaptability of RAG systems under different information-seeking challenges.\nFigure 5 presents the performance of representa-\ntive RAG methods (vanilla RAG, RQRAG, and\nMemoRAG) using each retrieval strategy across\nthe four task levels in HawkBench.  The results\ndemonstrate that retrieval strategy has a substantial\nimpact on downstream performance.  Dense and\nhybrid retrievers consistently outperform sparse\nretrievers, particularly on rationale-intensive tasks\n(Levels 3 and 4), where retrieving semantically\nrich  information  is  crucial.   Notably,  methods\nthat incorporate additional retrieval cues—such as\nquery rewriting in RQRAG or memory-guided re-\ntrieval in MemoRAG—benefit significantly from\nhybrid retrieval. This suggests that hybrid retriev-\ners enhance the likelihood of capturing diverse,                Figure  5:   Performance  of  different  retrieval\nrelevant evidence when guided by auxiliary sig-                 strategies across the four HawkBench levels.\nnals. These findings underscore the importance of\nretrieval design in RAG pipelines, especially when\ntargeting general-purpose or reasoning-intensive tasks. Future research may explore adaptive retrieval\nmodules that dynamically select the most suitable retrieval strategy based on task characteristics.",
+      "page": 8
+    },
+    {
+      "bid": "b049",
+      "kind": "text",
+      "text": "3.3    Key Insights",
+      "page": 8
+    },
+    {
+      "bid": "b050",
+      "kind": "text",
+      "text": "Current RAG methods Lack Resilience. Current RAG methods tend to be optimized for specific\ntypes  of  information-seeking  tasks  (e.g.,  fact  retrieval  or  rationale  generation).   However,  this\nspecialization leads to a lack of overall resilience across a broader range of tasks. While empirical\nanalyses provide heuristics to guide method selection for particular tasks, we still lack a systematic,",
+      "page": 8
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "text": "adaptable solution that can handle diverse tasks with varying requirements.  This gap emphasizes\nthe need for developing RAG systems that can dynamically adjust to different information-seeking\nchallenges, moving beyond task-specific optimizations toward a more generalized framework.\nGlobal Awareness: Construction and Utilization Challenges. Global awareness is essential for\ntasks that require the integration of information from multiple sources. However, current global RAG\nmethods struggle with efficiently building and fully leveraging this awareness. While methods such\nas GraphRAG (which uses graph construction) and memory-based approaches show promise, their\nreliance on inefficient global intermediate construction processes (e.g., building graphs or memory\nstores) remains a major bottleneck. For example, graph construction can take tens of minutes, making\nit impractical for real-time use. Optimizing these construction processes could make these systems\nmore viable. Additionally, there is a need for research into how to best utilize global intermediates\n(e.g.,  graphs,  memory caches) to improve retrieval and reasoning.   Exploring efficient ways to\nconstruct and use these intermediates is an important direction for future work.\nDynamic Task Understanding and Adaptive Query Interpretation. As information-seeking tasks\nbecome more complex, the need for dynamic task understanding and adaptive query interpretation\nbecomes increasingly important. A one-size-fits-all solution is not feasible; instead, RAG systems\nmust integrate decision-making mechanisms that allow them to dynamically adjust how they access\n(referencing) and utilize (reasoning) knowledge. By understanding the task context and adapting the\nretrieval strategy accordingly, RAG systems can more effectively address a wider range of queries.\nThis adaptability would significantly enhance the robustness and efficiency of RAG methods, enabling\nthem to handle varying complexities and task types more effectively.\nThe Potential of Agentic Information-Seeking Systems.  Looking ahead, agentic information-\nseeking systems—designed to autonomously navigate knowledge acquisition—offer a compelling\ndirection for the future of AI. By integrating retrieval, reasoning, and synthesis, these systems can\nperform complex tasks such as literature reviews, report writing, or exploratory research.  Recent\ndevelopments like OpenAI’s Deep Research exemplify this trend, signaling a shift toward AI agents\nthat not only assist but independently manage knowledge-intensive workflows.  As these systems\nmature, they hold the potential to reshape how we interact with and generate information, making\nthem a key area for future investigation and innovation.",
+      "page": 9
+    },
+    {
+      "bid": "b052",
+      "kind": "text",
+      "text": "4    Related Work",
+      "page": 9
+    },
+    {
+      "bid": "b053",
+      "kind": "text",
+      "text": "RAG Methods    RAG was introduced by Lewis et al. [2020] to enhance language models’ ability to\nhandle knowledge-intensive tasks by providing relevant context through retrieval. Research in RAG\nhas focused on two main areas: (1) improving retrieval quality to set an upper bound for generation\naccuracy [Qian et al., 2024, Gao et al., 2024], and (2) optimizing the use of retrieved passages for\nrelevance and accessibility during generation [Jiang et al., 2023, Zhao et al., 2024b].\nThe integration of RAG with LLMs has gained momentum,  especially in knowledge-intensive\napplications [Shuster et al., 2021]. As a result, there is increasing demand for more generalized RAG\nsystems capable of handling a wider range of tasks, including those beyond factoid queries [Zhao\net al., 2024a]. However, traditional RAG pipelines face challenges in addressing complex tasks with\nimplicit information needs, often failing to provide sufficient context for accurate generation [Gao\net al., 2024, Zhao et al., 2024a]. Recent advances have aimed to expand RAG’s applicability. For\nexample, GraphRAG [Edge et al., 2024] and HippoRAG [Jimenez Gutierrez et al., 2024] introduce\nknowledge graphs to facilitate retrieval and enhance global awareness. Agent-based approaches, such\nas ActiveRAG [Xu et al., 2024, Yoon et al., 2024], plan information access and utilization via agents.",
+      "page": 9
+    },
+    {
+      "bid": "b054",
+      "kind": "text",
+      "text": "RAG Benchmarking    As RAG systems are increasingly adopted, the need for comprehensive\nevaluation benchmarks has become evident. Early benchmarks, such as KILT [Petroni et al., 2021],\nprimarily focused on task-specific aspects like single-hop and multi-hop reasoning, as well as factoid\nqueries. Recently, new benchmarks have been developed to address specialized tasks and domains.\nFor example, MultiHop-RAG evaluates multi-hop tasks [Tang and Yang, 2024], LegalBench-RAG\nfocuses on the legal domain [Guha et al., 2023], CRAG offers a comprehensive evaluation framework\nfor factoid question answering tasks, and RAGBench is designed to assess the explainability of RAG\nsystems [Friel et al., 2024]. While these benchmarks provide insights into various facets of RAG",
+      "page": 9
+    },
+    {
+      "bid": "b055",
+      "kind": "text",
+      "text": "performance, they lack a comprehensive framework to evaluate the resilience of RAG systems when\nfaced with diverse information-seeking needs, particularly for stratified queries [Zhao et al., 2024a].",
+      "page": 10
+    },
+    {
+      "bid": "b056",
+      "kind": "text",
+      "text": "5    Conclusion",
+      "page": 10
+    },
+    {
+      "bid": "b057",
+      "kind": "text",
+      "text": "In this paper, we introduce HawkBench, a comprehensive framework designed to evaluate the re-\nsilience of RAG systems across diverse information-seeking tasks.  HawkBench is distinguished\nby its systematic task stratification, multi-domain corpora, and high-quality annotations, making it\nan robust tool for assessing the resilience of RAG methods. Our evaluation of representative RAG\nmethods reveals that while current RAG systems are often optimized for specific tasks, they lack\nresilience across general tasks. This highlights the need for dynamic task strategies that integrate\ndecision-making, query interpretation, and global knowledge utilization to enhance the generaliz-\nability of RAG systems. HawkBench serves as a critical resource for advancing the development of\nresilient, versatile RAG systems capable of addressing a wide range of real-world user needs.",
+      "page": 10
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "text": "Acknowledgement",
+      "page": 10
+    },
+    {
+      "bid": "b059",
+      "kind": "text",
+      "text": "This work was supported by National Natural Science Foundation of China No. 62502049.",
+      "page": 10
+    },
+    {
+      "bid": "b060",
+      "kind": "text",
+      "text": "References\nOpenAI. Gpt-4 technical report, 2023.\nDeepSeek-AI. Deepseek-v3 technical report, 2024.",
+      "page": 10
+    },
+    {
+      "bid": "b061",
+      "kind": "text",
+      "text": "Yutao Zhu, Huaying Yuan, Shuting Wang, Jiongnan Liu, Wenhan Liu, Chenlong Deng, Haonan Chen,\n   Zhicheng Dou, and Ji-Rong Wen.  Large language models for information retrieval:  A survey,\n   2024.",
+      "page": 10
+    },
+    {
+      "bid": "b062",
+      "kind": "text",
+      "text": "Hongjin Qian, Zheng Liu, Peitian Zhang, Kelong Mao, Defu Lian, Zhicheng Dou, and Tiejun Huang.\n   Memorag: Boosting long context processing with global memory-enhanced retrieval augmentation.\n   In Proceedings of the ACM on Web Conference 2025, WWW ’25, page 2366–2377, New York,\n   NY, USA, 2025. Association for Computing Machinery.",
+      "page": 10
+    },
+    {
+      "bid": "b063",
+      "kind": "text",
+      "text": "Siyun Zhao, Yuqing Yang, Zilong Wang, Zhiyuan He, Luna K. Qiu, and Lili Qiu. Retrieval augmented\n   generation (rag) and beyond: A comprehensive survey on how to make your llms use external data\n   more wisely, 2024a.",
+      "page": 10
+    },
+    {
+      "bid": "b064",
+      "kind": "text",
+      "text": "Qingfei Zhao, Ruobing Wang, Yukuo Cen, Daren Zha, Shicheng Tan, Yuxiao Dong, and Jie Tang.\n   Longrag: A dual-perspective retrieval-augmented generation paradigm for long-context question\n   answering. In Yaser Al-Onaizan, Mohit Bansal, and Yun-Nung Chen, editors, Proceedings of the\n   2024 Conference on Empirical Methods in Natural Language Processing, EMNLP 2024, Miami,\n   FL, USA, November 12-16, 2024, pages 22600–22632. Association for Computational Linguistics,\n   2024b.\nZhipeng Xu, Zhenghao Liu, Yibin Liu, Chenyan Xiong, Yukun Yan, Shuo Wang, Shi Yu, Zhiyuan\n   Liu, and Ge Yu.  Activerag:  Revealing the treasures of knowledge via active learning.  CoRR,\n   abs/2402.13547, 2024.",
+      "page": 10
+    },
+    {
+      "bid": "b065",
+      "kind": "text",
+      "text": "Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt,\n   and Jonathan Larson. From local to global: A graph rag approach to query-focused summarization,\n   2024.",
+      "page": 10
+    },
+    {
+      "bid": "b066",
+      "kind": "text",
+      "text": "Neel Guha, Julian Nyarko, Daniel Ho, Christopher Ré, Adam Chilton, Alex Chohlas-Wood, Austin\n   Peters, Brandon Waldon, Daniel Rockmore, Diego Zambrano, et al. Legalbench: A collaboratively\n   built benchmark for measuring legal reasoning in large language models.  Advances in neural\n   information processing systems, 36:44123–44279, 2023.",
+      "page": 10
+    },
+    {
+      "bid": "b067",
+      "kind": "text",
+      "text": "Yixuan Tang and Yi Yang. Multihop-rag: Benchmarking retrieval-augmented generation for multi-hop\n   queries. In First Conference on Language Modeling, 2024.",
+      "page": 10
+    },
+    {
+      "bid": "b068",
+      "kind": "text",
+      "text": "Xiao  Yang,  Kai  Sun,  Hao  Xin,  Yushi  Sun,  Nikita  Bhalla,  Xiangsen  Chen,  Sajal  Choudhary,\n   Rongze Daniel Gui, Ziran Will Jiang, Ziyu Jiang, Lingkun Kong, Brian Moran, Jiaqi Wang,\n   Yifan Xu, An Yan, Chenyu Yang, Eting Yuan, Hanwen Zha, Nan Tang, Lei Chen, Nicolas Scheffer,\n   Yue Liu, Nirav Shah, Rakesh Wanga, Anuj Kumar, Scott Yih, and Xin Dong. CRAG - comprehen-\n   sive RAG benchmark. In Amir Globersons, Lester Mackey, Danielle Belgrave, Angela Fan, Ulrich\n   Paquet, Jakub M. Tomczak, and Cheng Zhang, editors, Advances in Neural Information Processing\n   Systems 38: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024,\n   Vancouver, BC, Canada, December 10 - 15, 2024, 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "text": "Luyu Gao, Xueguang Ma, Jimmy Lin, and Jamie Callan. Precise zero-shot dense retrieval without\n   relevance labels.  In Anna Rogers, Jordan L. Boyd-Graber, and Naoaki Okazaki, editors, Pro-\n   ceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1:\n   Long Papers), ACL 2023, Toronto, Canada, July 9-14, 2023, pages 1762–1777. Association for\n   Computational Linguistics, 2023.",
+      "page": 11
+    },
+    {
+      "bid": "b070",
+      "kind": "text",
+      "text": "Chi-Min Chan, Chunpu Xu, Ruibin Yuan, Hongyin Luo, Wei Xue, Yike Guo, and Jie Fu.  Rq-rag:\n   Learning to refine queries for retrieval augmented generation. In First Conference on Language\n   Modeling, 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b071",
+      "kind": "text",
+      "text": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin Xia, Xufang Luo, Jue Zhang, Qingwei Lin,\n   Victor Rühle, Yuqing Yang, Chin-Yew Lin, et al. Llmlingua-2: Data distillation for efficient and\n   faithful task-agnostic prompt compression. In ACL (Findings), 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b072",
+      "kind": "text",
+      "text": "Huiqiang Jiang, Yucheng Li, Chengruidong Zhang, Qianhui Wu, Xufang Luo, Surin Ahn, Zhenhua\n   Han, Amir H Abdi, Dongsheng Li, Chin-Yew Lin, et al. Minference 1.0: Accelerating pre-filling\n   for long-context llms via dynamic sparse attention. Advances in Neural Information Processing\n   Systems, 37:52481–52515, 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "text": "Qwen Team. Qwen2.5 technical report, 2025.",
+      "page": 11
+    },
+    {
+      "bid": "b074",
+      "kind": "text",
+      "text": "Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu. Bge m3-embedding:\n   Multi-lingual,  multi-functionality,  multi-granularity text embeddings through self-knowledge\n   distillation, 2023.",
+      "page": 11
+    },
+    {
+      "bid": "b075",
+      "kind": "text",
+      "text": "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal,\n   Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela.\n   Retrieval-Augmented Generation for knowledge-intensive NLP tasks.  In Advances in Neural\n   Information Processing Systems, volume 33, pages 9459–9474, 2020.",
+      "page": 11
+    },
+    {
+      "bid": "b076",
+      "kind": "text",
+      "text": "Hongjin Qian, Zheng Liu, Kelong Mao, Yujia Zhou, and Zhicheng Dou. Grounding language model\n   with chunking-free in-context retrieval.  In Lun-Wei Ku, Andre Martins, and Vivek Srikumar,\n   editors, Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics\n   (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024, pages 1298–1311.\n   Association for Computational Linguistics, 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b077",
+      "kind": "text",
+      "text": "Yunfan Gao, Yun Xiong, Xinyu Gao, Kangxiang Jia, Jinliu Pan, Yuxi Bi, Yi Dai, Jiawei Sun, Qianyu\n   Guo, Meng Wang, and Haofen Wang. Retrieval-augmented generation for large language models:\n   A survey, 2024.",
+      "page": 11
+    },
+    {
+      "bid": "b078",
+      "kind": "text",
+      "text": "Zhengbao Jiang, Frank F. Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang,\n   Jamie Callan, and Graham Neubig. Active retrieval augmented generation. In Houda Bouamor,\n   Juan Pino, and Kalika Bali, editors, Proceedings of the 2023 Conference on Empirical Methods in\n   Natural Language Processing, EMNLP 2023, Singapore, December 6-10, 2023, pages 7969–7992.\n   Association for Computational Linguistics, 2023.",
+      "page": 11
+    },
+    {
+      "bid": "b079",
+      "kind": "text",
+      "text": "Kurt Shuster, Spencer Poff, Moya Chen, Douwe Kiela, and Jason Weston. Retrieval augmentation\n   reduces hallucination in conversation. In Marie-Francine Moens, Xuanjing Huang, Lucia Specia,\n   and Scott Wen-tau Yih, editors, Findings of the Association for Computational Linguistics: EMNLP\n   2021, Virtual Event / Punta Cana, Dominican Republic, 16-20 November, 2021, pages 3784–3803.\n   Association for Computational Linguistics, 2021.",
+      "page": 11
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "text": "Bernal Jimenez Gutierrez, Yiheng Shu, Yu Gu, Michihiro Yasunaga, and Yu Su. Hipporag: Neurobio-\n   logically inspired long-term memory for large language models. Advances in Neural Information\n   Processing Systems, 37:59532–59569, 2024.",
+      "page": 12
+    },
+    {
+      "bid": "b081",
+      "kind": "text",
+      "text": "Chanwoong Yoon, Taewhoo Lee, Hyeon Hwang, Minbyul Jeong, and Jaewoo Kang.   Compact:\n   Compressing retrieved documents actively for question answering.  In Proceedings of the 2024\n   Conference on Empirical Methods in Natural Language Processing, pages 21424–21439, 2024.",
+      "page": 12
+    },
+    {
+      "bid": "b082",
+      "kind": "text",
+      "text": "Fabio Petroni, Aleksandra Piktus,  Angela Fan, Patrick S. H. Lewis, Majid Yazdani, Nicola De\n   Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin, Jean Maillard, Vassilis Plachouras, Tim\n   Rocktäschel, and Sebastian Riedel. KILT: a benchmark for knowledge intensive language tasks. In\n   Kristina Toutanova, Anna Rumshisky, Luke Zettlemoyer, Dilek Hakkani-Tür, Iz Beltagy, Steven\n   Bethard, Ryan Cotterell, Tanmoy Chakraborty, and Yichao Zhou, editors, NAACL-HLT 2021,\n   Online, June 6-11, 2021, pages 2523–2544. Association for Computational Linguistics, 2021.",
+      "page": 12
+    },
+    {
+      "bid": "b083",
+      "kind": "text",
+      "text": "Robert Friel, Masha Belyi, and Atindriyo Sanyal. Ragbench: Explainable benchmark for retrieval-\n   augmented generation systems. CoRR, abs/2407.11005, 2024.",
+      "page": 12
+    },
+    {
+      "bid": "b084",
+      "kind": "text",
+      "text": "NeurIPS Paper Checklist",
+      "page": 13
+    },
+    {
+      "bid": "b085",
+      "kind": "text",
+      "text": "1.  Claims\n           Question: Do the main claims made in the abstract and introduction accurately reflect the\n           paper’s contributions and scope?\n           Answer:[Yes]\n           Justification: In the experiment section, including the main experiments and discussions.\n           Guidelines:\n              •  The answer NA means that the abstract and introduction do not include the claims\n                 made in the paper.\n              •  The abstract and/or introduction should clearly state the claims made, including the\n                 contributions made in the paper and important assumptions and limitations. A No or\n                 NA answer to this question will not be perceived well by the reviewers.\n              •  The claims made should match theoretical and experimental results, and reflect how\n                 much the results can be expected to generalize to other settings.\n              •  It is fine to include aspirational goals as motivation as long as it is clear that these goals\n                 are not attained by the paper.\n       2.  Limitations\n           Question: Does the paper discuss the limitations of the work performed by the authors?\n           Answer:[Yes]\n           Justification: In Appendix, we have a Limitation section.\n           Guidelines:\n              •  The answer NA means that the paper has no limitation while the answer No means that\n                 the paper has limitations, but those are not discussed in the paper.\n              • The authors are encouraged to create a separate \"Limitations\" section in their paper.\n              •  The paper should point out any strong assumptions and how robust the results are to\n                 violations of these assumptions (e.g., independence assumptions, noiseless settings,\n                 model well-specification, asymptotic approximations only holding locally). The authors\n                 should reflect on how these assumptions might be violated in practice and what the\n                 implications would be.\n              •  The authors should reflect on the scope of the claims made, e.g., if the approach was\n                 only tested on a few datasets or with a few runs.  In general, empirical results often\n                 depend on implicit assumptions, which should be articulated.\n              •  The authors should reflect on the factors that influence the performance of the approach.\n                 For example, a facial recognition algorithm may perform poorly when image resolution\n                 is low or images are taken in low lighting.  Or a speech-to-text system might not be\n                 used reliably to provide closed captions for online lectures because it fails to handle\n                 technical jargon.\n              •  The authors should discuss the computational efficiency of the proposed algorithms\n                 and how they scale with dataset size.\n              •  If applicable,  the authors should discuss possible limitations of their approach to\n                 address problems of privacy and fairness.\n              •  While the authors might fear that complete honesty about limitations might be used by\n                 reviewers as grounds for rejection, a worse outcome might be that reviewers discover\n                 limitations that aren’t acknowledged in the paper. The authors should use their best\n                 judgment and recognize that individual actions in favor of transparency play an impor-\n                 tant role in developing norms that preserve the integrity of the community. Reviewers\n                 will be specifically instructed to not penalize honesty concerning limitations.\n       3.  Theory assumptions and proofs\n           Question: For each theoretical result, does the paper provide the full set of assumptions and\n           a complete (and correct) proof?\n           Answer:[NA]",
+      "page": 13
+    },
+    {
+      "bid": "b086",
+      "kind": "text",
+      "text": "Justification: This paper does not contain theoretical results.\n    Guidelines:\n       • The answer NA means that the paper does not include theoretical results.\n       •  All the theorems, formulas, and proofs in the paper should be numbered and cross-\n          referenced.\n       •  All assumptions should be clearly stated or referenced in the statement of any theorems.\n       •  The proofs can either appear in the main paper or the supplemental material, but if\n          they appear in the supplemental material, the authors are encouraged to provide a short\n          proof sketch to provide intuition.\n       •  Inversely, any informal proof provided in the core of the paper should be complemented\n          by formal proofs provided in appendix or supplemental material.\n       • Theorems and Lemmas that the proof relies upon should be properly referenced.\n4.  Experimental result reproducibility\n    Question: Does the paper fully disclose all the information needed to reproduce the main ex-\n    perimental results of the paper to the extent that it affects the main claims and/or conclusions\n    of the paper (regardless of whether the code and data are provided or not)?\n   Answer:[Yes]\n    Justification: We have disclosed necessary details for our result reproducibility.\n    Guidelines:\n       • The answer NA means that the paper does not include experiments.\n       •  If the paper includes experiments, a No answer to this question will not be perceived\n          well by the reviewers:  Making the paper reproducible is important,  regardless of\n          whether the code and data are provided or not.\n       •  If the contribution is a dataset and/or model, the authors should describe the steps taken\n          to make their results reproducible or verifiable.\n       •  Depending on the contribution, reproducibility can be accomplished in various ways.\n          For example, if the contribution is a novel architecture, describing the architecture fully\n          might suffice, or if the contribution is a specific model and empirical evaluation, it may\n          be necessary to either make it possible for others to replicate the model with the same\n          dataset, or provide access to the model. In general. releasing code and data is often\n          one good way to accomplish this, but reproducibility can also be provided via detailed\n          instructions for how to replicate the results, access to a hosted model (e.g., in the case\n          of a large language model), releasing of a model checkpoint, or other means that are\n          appropriate to the research performed.\n       •  While NeurIPS does not require releasing code, the conference does require all submis-\n          sions to provide some reasonable avenue for reproducibility, which may depend on the\n          nature of the contribution. For example\n         (a)  If the contribution is primarily a new algorithm, the paper should make it clear how\n               to reproduce that algorithm.\n         (b)  If the contribution is primarily a new model architecture, the paper should describe\n               the architecture clearly and fully.\n         (c)  If the contribution is a new model (e.g., a large language model), then there should\n               either be a way to access this model for reproducing the results or a way to reproduce\n               the model (e.g., with an open-source dataset or instructions for how to construct\n               the dataset).\n         (d)  We recognize that reproducibility may be tricky in some cases,  in which case\n               authors are welcome to describe the particular way they provide for reproducibility.\n               In the case of closed-source models, it may be that access to the model is limited in\n               some way (e.g., to registered users), but it should be possible for other researchers\n               to have some path to reproducing or verifying the results.\n5.  Open access to data and code\n    Question: Does the paper provide open access to the data and code, with sufficient instruc-\n    tions to faithfully reproduce the main experimental results, as described in supplemental\n    material?",
+      "page": 14
+    },
+    {
+      "bid": "b087",
+      "kind": "text",
+      "text": "Answer:[Yes]\n   Justification: In Appendix, we have a section to discuss the implementation details of our\n    paper. We also provide source codes and training script in the supplement material.\n    Guidelines:\n       • The answer NA means that paper does not include experiments requiring code.\n       •  Please see the NeurIPS code and data submission guidelines (https://nips.cc/\n          public/guides/CodeSubmissionPolicy) for more details.\n       •  While we encourage the release of code and data, we understand that this might not be\n          possible, so “No” is an acceptable answer. Papers cannot be rejected simply for not\n          including code, unless this is central to the contribution (e.g., for a new open-source\n          benchmark).\n       •  The instructions should contain the exact command and environment needed to run to\n          reproduce the results. See the NeurIPS code and data submission guidelines (https:\n          //nips.cc/public/guides/CodeSubmissionPolicy) for more details.\n       •  The authors should provide instructions on data access and preparation, including how\n          to access the raw data, preprocessed data, intermediate data, and generated data, etc.\n       •  The authors should provide scripts to reproduce all experimental results for the new\n          proposed method and baselines. If only a subset of experiments are reproducible, they\n          should state which ones are omitted from the script and why.\n       •  At submission time, to preserve anonymity, the authors should release anonymized\n          versions (if applicable).\n       •  Providing as much information as possible in supplemental material (appended to the\n          paper) is recommended, but including URLs to data and code is permitted.\n6.  Experimental setting/details\n    Question: Does the paper specify all the training and test details (e.g., data splits, hyper-\n    parameters, how they were chosen, type of optimizer, etc.)  necessary to understand the\n    results?\n   Answer:[Yes]\n   Justification: In Appendix, we have a implementaion details section to disclose these details.\n    Guidelines:\n       • The answer NA means that the paper does not include experiments.\n       •  The experimental setting should be presented in the core of the paper to a level of detail\n          that is necessary to appreciate the results and make sense of them.\n       •  The full details can be provided either with the code, in appendix, or as supplemental\n          material.\n7.  Experiment statistical significance\n    Question: Does the paper report error bars suitably and correctly defined or other appropriate\n    information about the statistical significance of the experiments?\n   Answer:[Yes]\n   Justification: We did t-test for the main experiments.\n    Guidelines:\n       • The answer NA means that the paper does not include experiments.\n       •  The authors should answer \"Yes\" if the results are accompanied by error bars, confi-\n          dence intervals, or statistical significance tests, at least for the experiments that support\n          the main claims of the paper.\n       •  The factors of variability that the error bars are capturing should be clearly stated (for\n          example, train/test split, initialization, random drawing of some parameter, or overall\n          run with given experimental conditions).\n       •  The method for calculating the error bars should be explained (closed form formula,\n          call to a library function, bootstrap, etc.)\n       • The assumptions made should be given (e.g., Normally distributed errors).",
+      "page": 15
+    },
+    {
+      "bid": "b088",
+      "kind": "text",
+      "text": "•  It should be clear whether the error bar is the standard deviation or the standard error\n           of the mean.\n        •  It is OK to report 1-sigma error bars, but one should state it.  The authors should\n           preferably report a 2-sigma error bar than state that they have a 96% CI, if the hypothesis\n           of Normality of errors is not verified.\n        •  For asymmetric distributions, the authors should be careful not to show in tables or\n           figures symmetric error bars that would yield results that are out of range (e.g. negative\n           error rates).\n        •  If error bars are reported in tables or plots, The authors should explain in the text how\n           they were calculated and reference the corresponding figures or tables in the text.\n 8.  Experiments compute resources\n     Question: For each experiment, does the paper provide sufficient information on the com-\n     puter resources (type of compute workers, memory, time of execution) needed to reproduce\n     the experiments?\n     Answer:[Yes]\n     Justification: We disclose the required computing resources in the implementation details\n     section.\n     Guidelines:\n        • The answer NA means that the paper does not include experiments.\n        •  The paper should indicate the type of compute workers CPU or GPU, internal cluster,\n           or cloud provider, including relevant memory and storage.\n        •  The paper should provide the amount of compute required for each of the individual\n           experimental runs as well as estimate the total compute.\n        •  The paper should disclose whether the full research project required more compute\n           than the experiments reported in the paper (e.g., preliminary or failed experiments that\n           didn’t make it into the paper).\n 9.  Code of ethics\n     Question:  Does the research conducted in the paper conform, in every respect, with the\n     NeurIPS Code of Ethics https://neurips.cc/public/EthicsGuidelines?\n     Answer:[Yes]\n     Justification: We follow the NeurIPS Code of Ethics.\n     Guidelines:\n        •  The answer NA means that the authors have not reviewed the NeurIPS Code of Ethics.\n        •  If the authors answer No, they should explain the special circumstances that require a\n           deviation from the Code of Ethics.\n        •  The authors should make sure to preserve anonymity (e.g., if there is a special consid-\n           eration due to laws or regulations in their jurisdiction).\n10.  Broader impacts\n     Question:  Does the paper discuss both potential positive societal impacts and negative\n     societal impacts of the work performed?\n     Answer:[Yes]\n     Justification: We discuss the impact of this paper in Appendix.\n     Guidelines:\n        • The answer NA means that there is no societal impact of the work performed.\n        •  If the authors answer NA or No, they should explain why their work has no societal\n           impact or why the paper does not address societal impact.\n        •  Examples of negative societal impacts include potential malicious or unintended uses\n           (e.g., disinformation, generating fake profiles, surveillance), fairness considerations\n           (e.g., deployment of technologies that could make decisions that unfairly impact specific\n           groups), privacy considerations, and security considerations.",
+      "page": 16
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "text": "•  The conference expects that many papers will be foundational research and not tied\n           to particular applications, let alone deployments. However, if there is a direct path to\n           any negative applications, the authors should point it out. For example, it is legitimate\n           to point out that an improvement in the quality of generative models could be used to\n           generate deepfakes for disinformation. On the other hand, it is not needed to point out\n           that a generic algorithm for optimizing neural networks could enable people to train\n           models that generate Deepfakes faster.\n         •  The authors should consider possible harms that could arise when the technology is\n           being used as intended and functioning correctly, harms that could arise when the\n           technology is being used as intended but gives incorrect results, and harms following\n           from (intentional or unintentional) misuse of the technology.\n         •  If there are negative societal impacts, the authors could also discuss possible mitigation\n           strategies (e.g., gated release of models, providing defenses in addition to attacks,\n           mechanisms for monitoring misuse, mechanisms to monitor how a system learns from\n           feedback over time, improving the efficiency and accessibility of ML).\n11.  Safeguards\n     Question: Does the paper describe safeguards that have been put in place for responsible\n     release of data or models that have a high risk for misuse (e.g., pretrained language models,\n     image generators, or scraped datasets)?\n     Answer:[NA]\n     Justification: the models in this paper are trained for specific search scenarios, which does\n     not pose such risks.\n     Guidelines:\n         • The answer NA means that the paper poses no such risks.\n         •  Released models that have a high risk for misuse or dual-use should be released with\n           necessary safeguards to allow for controlled use of the model, for example by requiring\n           that users adhere to usage guidelines or restrictions to access the model or implementing\n           safety filters.\n         •  Datasets that have been scraped from the Internet could pose safety risks. The authors\n           should describe how they avoided releasing unsafe images.\n         •  We recognize that providing effective safeguards is challenging, and many papers do\n           not require this, but we encourage authors to take this into account and make a best\n           faith effort.\n12.  Licenses for existing assets\n     Question: Are the creators or original owners of assets (e.g., code, data, models), used in\n     the paper, properly credited and are the license and terms of use explicitly mentioned and\n     properly respected?\n     Answer:[Yes]\n     Justification: We credited all used resources in this paper.\n     Guidelines:\n         • The answer NA means that the paper does not use existing assets.\n         • The authors should cite the original paper that produced the code package or dataset.\n         •  The authors should state which version of the asset is used and, if possible, include a\n           URL.\n         • The name of the license (e.g., CC-BY 4.0) should be included for each asset.\n         •  For scraped data from a particular source (e.g., website), the copyright and terms of\n           service of that source should be provided.\n         •  If assets are released,  the license,  copyright information,  and terms of use in the\n           package should be provided. For popular datasets, paperswithcode.com/datasets\n           has curated licenses for some datasets. Their licensing guide can help determine the\n           license of a dataset.\n         •  For existing datasets that are re-packaged, both the original license and the license of\n           the derived asset (if it has changed) should be provided.",
+      "page": 17
+    },
+    {
+      "bid": "b090",
+      "kind": "text",
+      "text": "•  If this information is not available online, the authors are encouraged to reach out to\n           the asset’s creators.\n13.  New assets\n     Question: Are new assets introduced in the paper well documented and is the documentation\n     provided alongside the assets?\n     Answer:[Yes]\n     Justification:  We introduced the details about our constructed training data in the main\n     content.\n     Guidelines:\n        • The answer NA means that the paper does not release new assets.\n        •  Researchers should communicate the details of the dataset/code/model as part of their\n           submissions via structured templates.  This includes details about training, license,\n           limitations, etc.\n        •  The paper should discuss whether and how consent was obtained from people whose\n           asset is used.\n        •  At submission time, remember to anonymize your assets (if applicable). You can either\n           create an anonymized URL or include an anonymized zip file.\n14.  Crowdsourcing and research with human subjects\n     Question: For crowdsourcing experiments and research with human subjects, does the paper\n     include the full text of instructions given to participants and screenshots, if applicable, as\n     well as details about compensation (if any)?\n     Answer:[Yes]\n     Justification:  In  the  Appendix,  we  have  screenshots  of  the  annotation  system.   In  the\n     supplementary materials, we provide codes for the annotation system.\n     Guidelines:\n        •  The answer NA means that the paper does not involve crowdsourcing nor research with\n           human subjects.\n        •  Including this information in the supplemental material is fine, but if the main contribu-\n           tion of the paper involves human subjects, then as much detail as possible should be\n           included in the main paper.\n        •  According to the NeurIPS Code of Ethics, workers involved in data collection, curation,\n           or other labor should be paid at least the minimum wage in the country of the data\n           collector.\n15.  Institutional review board (IRB) approvals or equivalent for research with human\n     subjects\n     Question: Does the paper describe potential risks incurred by study participants, whether\n     such risks were disclosed to the subjects, and whether Institutional Review Board (IRB)\n     approvals (or an equivalent approval/review based on the requirements of your country or\n     institution) were obtained?\n     Answer:[NA]\n     Justification: The paper does not involve crowdsourcing nor research with human subjects.\n     Guidelines:\n        •  The answer NA means that the paper does not involve crowdsourcing nor research with\n           human subjects.\n        •  Depending on the country in which research is conducted, IRB approval (or equivalent)\n           may be required for any human subjects research. If you obtained IRB approval, you\n           should clearly state this in the paper.\n        •  We recognize that the procedures for this may vary significantly between institutions\n           and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the\n           guidelines for their institution.\n        •  For initial submissions, do not include any information that would break anonymity (if\n           applicable), such as the institution conducting the review.",
+      "page": 18
+    },
+    {
+      "bid": "b091",
+      "kind": "text",
+      "text": "16.  Declaration of LLM usage\n     Question:  Does the paper describe the usage of LLMs if it is an important, original, or\n     non-standard component of the core methods in this research? Note that if the LLM is used\n     only for writing, editing, or formatting purposes and does not impact the core methodology,\n     scientific rigorousness, or originality of the research, declaration is not required.\n     Answer:[Yes]\n     Justification: We have described the usage of LLMs as a core component of our method in\n     the paper.\n     Guidelines:\n        •  The answer NA means that the core method development in this research does not\n           involve LLMs as any important, original, or non-standard components.\n        •  Please refer to our LLM policy (https://neurips.cc/Conferences/2025/LLM) for\n           what should or should not be described.",
+      "page": 19
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "text": "A    Implementation Details",
+      "page": 20
+    },
+    {
+      "bid": "b093",
+      "kind": "text",
+      "text": "In our evaluation of baseline methods on HawkRAG, we use BGE-M3 [Chen et al., 2023] as the\nretriever for vanilla RAG, RQ-RAG, HyDE, and MemoRAG, setting the hit number to 5. For methods\nthat segment long contexts into chunks, we utilize the semantic-text-splitter tool, limiting chunks to a\nmaximum of 512 tokens. MemoRAG employs the officially released memorag-qwen2-7b-inst as its\nmemory model. For GraphRAG, we leverage GPT-4o for graph construction and use the retrieved\ncontext for generation. All baseline methods adopt Qwen-2.5-7B-instruct-128K as the generator.\nHawkRAG’s raw texts are sourced from books-3-textbooks,  legal contracts,  arXiv papers,  and\nfinancial reports. During annotation, the annotator would select either GPT-4o or DeepSeek-v3 as the\nassisting agent. Our annotation system, illustrated in Figure 6, is implemented using Streamlit. The\nstatistic details of HawkBench are presented in Table 3. In Table 5, we present the full results of the\nmain experiments.\nAll experiments were conducted on a server equipped with 8 NVIDIA A800-80G GPUs.",
+      "page": 20
+    },
+    {
+      "bid": "b094",
+      "kind": "table",
+      "text": "Table 3: Statistical Information of HawkBench. The symbols ⟨|C|⟩, ⟨|Q|⟩, and ⟨|A|⟩ represent the\naverage lengths of the context, query, and answer, respectively.\n     Dataset                   Num   ⟨|C|⟩Num ⟨|Q|⟩ ⟨|A|⟩        Num ⟨|Q|⟩ ⟨|A|⟩        Num ⟨|Q|⟩ ⟨|A|⟩        Num ⟨|Q|⟩ ⟨|A|⟩\n                                               LEVEL-1                       LEVEL-2                       LEVEL-3                       LEVEL-4\n     TECHNOLOGY        200   144803.0      50      15.8      5.1  50      57.7     14.1  50      25.3     96.4  50      26.3     42.0\n     NOVEL                    200   166960.250      14.2      6.8 50      51.6     19.0  50      28.2    121.5  50      31.1     63.5\n     ART                         200   115591.850      17.0      6.950      53.6     14.850      27.0    125.2  50      34.4     87.7\n     HUMANITIES          200   152600.3    50      16.8      6.9  50      56.1     26.6  50      29.1    134.1  50      33.6     72.3\n     PAPER                     200    41702.050      18.2      9.550      75.7     17.1  50      34.0    101.0  50      28.6     40.3\n     SCIENCE                 200   143517.050      16.3      7.6  50      54.3     15.3  50      26.8    109.2  50      29.0     47.9\n     FINANCE                 200    37364.650      17.2     10.5  50      62.6     12.5  50      27.0    105.6  50      28.0     65.0\n     LEGAL                    200    49331.150      19.3     11.9 50      53.0     21.0  50      27.2    113.0  50      27.0     46.7\n     Total                       1600  106483.7400     16.8      8.2400     58.1     17.5400     28.1    113.3 400     29.7     58.2",
+      "page": 20,
+      "label": "Table 3"
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "text": "B    Limitations",
+      "page": 20
+    },
+    {
+      "bid": "b096",
+      "kind": "text",
+      "text": "This paper focuses on constructing a benchmark, HawkBench, to evaluate the resilience of RAG\nmethods across stratified tasks. While the benchmark provides a comprehensive framework, there are\nseveral limitations to consider. First, dataset bias may arise during the curation process, as the raw data\nare collected from multiple domains. This diversity, while beneficial, may inadvertently introduce\nbiases that could affect the generalizability of the results. Additionally, during the annotation process,\nboth the assisting LLMs and human annotators may introduce errors, which could impact the overall\nevaluation quality.  Although we strive for thoroughness in evaluating task and domain diversity,\nHawkBench’s size, while reasonable, may not cover all professional knowledge-intensive domains or\ntask types.\nFurthermore, while we conduct comprehensive experiments using HawkBench, it is not feasible\nto test all available RAG methods, alternative retrievers, or LLMs on this benchmark. We selected\nrepresentative methods and models that are expected to provide generalizable findings, but this\nselection does not encompass the full range of possible approaches. Additionally, we did not evaluate\ncommercial RAG solutions in this study, as these systems are typically closed-sourced and subject to\nchanges over time, making them challenging to incorporate into a static benchmark evaluation.",
+      "page": 20
+    },
+    {
+      "bid": "b097",
+      "kind": "text",
+      "text": "C    Public Data and Model Memorization vs. Genuine Retrieval",
+      "page": 20
+    },
+    {
+      "bid": "b098",
+      "kind": "text",
+      "text": "Most publicly available web data, including domain-specific corpora, are likely included in the\npre-training corpus of today’s large language models. This challenge is shared by nearly all modern\nNLP benchmarks.\nNevertheless, benchmarks built on such corpora remain meaningful for several reasons. First, seeing a\ntext during pre-training does not guarantee full memorization, nor does it ensure accurate answers for\nqueries requiring complex reasoning or synthesis. Our benchmark’s query–answer pairs are manually",
+      "page": 20
+    },
+    {
+      "bid": "b099",
+      "kind": "text",
+      "text": "Domain & Level     gemini-2.5-flash     gpt-4o-mini     gpt-4.1     Best RAG (Qwen-2.5 7B)\n         Legal-Level 1                     13.6                      10.5              15.3                          79.2\n         Legal-Level 2                     25.2                      20.6              30.0                          45.9\n         Legal-Level 3                     15.8                      20.7              22.0                          32.7\n         Legal-Level 4                     12.4                      13.2              14.3                          17.9\n         Finance-Level 1                  13.6                      12.3              22.3                          79.5\n         Finance-Level 2                  25.2                      13.3              23.1                          54.7\n         Finance-Level 3                  13.8                      17.8              20.2                          30.8\n         Finance-Level 4                  13.4                      15.8              18.9                          20.4\n         Science-Level 1                  13.6                      12.2              13.2                          45.1\n         Science-Level 2                  25.1                      17.8              21.2                          33.8\n         Science-Level 3                  15.7                      21.4              20.1                          27.3\n         Science-Level 4                  13.4                      17.2              17.4                          20.4\nTable 4: Comparison of commercial LLM APIs with the best-performing RAG system (Qwen-2.5\n7B). RAG substantially outperforms LLMs in factoid queries (Level 1 and 2), while LLMs remain\ncompetitive in higher-level reasoning tasks (Level 3 and 4).",
+      "page": 21
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "text": "annotated to capture nuanced, multi-step information-seeking behaviors that go well beyond simple\nfact recall.\nSecond, to mitigate concerns regarding memorization versus genuine retrieval, we include evaluations\nusing several strong commercial LLM APIs. By comparing the performance of a range of models on\nour benchmark, we can better assess the extent to which retrieval-augmented reasoning (rather than\nmemorization) contributes to success. Specifically, we compare RAG methods with three leading\ncommercial LLMs. The results are shown in Table 4.\nThe results demonstrate that while strong LLMs have memorized substantial information from public\ncorpora, they still lag behind retrieval-augmented methods in overall performance.  Notably, for\nfactoid queries at Level 1 and Level 2, RAG methods outperform strong LLMs by a large margin,\nsuggesting that even with exposure to the underlying texts during pre-training, LLMs cannot reliably\nrecall fine-grained factual details. For Level 3 and Level 4 tasks, which require summarizing broad\ncontent or synthesizing information, strong LLMs perform comparably to RAG methods, as these\nqueries demand less precise retrieval and more general reasoning.\nIn summary, these results show that even though portions of HawkBench may have been seen\nby strong LLMs during pretraining, it remains a robust benchmark for evaluating stratified\nRAG performance.  Without retrieval, even advanced LLMs such as GPT-4.1 can only solve a\nsmall fraction of the tasks, highlighting the necessity of effective retrieval-augmented reasoning.\nMoreover, these experiments suggest that HawkBench not only provides a comprehensive testbed\nfor RAG evaluation, but also serves as a tool for assessing the factual memorization capabilities of\nstate-of-the-art LLMs.",
+      "page": 21
+    },
+    {
+      "bid": "b101",
+      "kind": "text",
+      "text": "D    Broader Impact",
+      "page": 21
+    },
+    {
+      "bid": "b102",
+      "kind": "text",
+      "text": "Our work aims to advance the robustness and generalizability of RAG systems by introducing a\ncomprehensive benchmark, HawkBench, that stratifies tasks based on real-world information-seeking\ncomplexity. This can benefit a wide range of applications—such as question answering, legal and\nfinancial document analysis,  and educational tutoring—by enabling more adaptive and reliable\nretrieval-augmented language models.\nHowever,  improving general-purpose information-seeking systems also raises concerns.   These\ninclude the risk of propagating misinformation from retrieved content, amplifying biases present in\ntraining or retrieval corpora, and enabling misuse in sensitive domains without sufficient oversight.\nWe encourage developers to adopt careful evaluation and safeguards when deploying RAG systems,\nespecially in high-stakes or regulated scenarios.\nUltimately, we hope that HawkBench facilitates more transparent, equitable, and effective develop-\nment of retrieval-based AI systems, while fostering research into more accountable and context-aware\nreasoning mechanisms.",
+      "page": 21
+    },
+    {
+      "bid": "b103",
+      "kind": "caption",
+      "text": "Figure 6: Annotation Interface of HawkBench.",
+      "page": 22,
+      "label": "Figure 6"
+    },
+    {
+      "bid": "b104",
+      "kind": "table",
+      "text": "Table 5: Full details of main experimental results.\nDataset             TECH          NOV          ART          HUM        PAPER         SCI            FIN           LEG            AVE\nLEVEL-1           R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1                                 R-L   F1\nTop-1             47.8  52.6  39.9  42.4  39.5  46.2  25.2  27.9  30.8  32.7  29.3  44.1  87.2  88.5  38.5  39.1                        42.3  46.7\nTop-5             59.0  66.2  47.0  55.1  44.2  54.0  23.5  28.8  58.2  64.0  44.6  57.1  80.3  83.9  50.4  50.9                        50.9  57.5\nTop-10            69.0  74.4  58.3  70.7  56.8  72.2  58.6  69.4  57.5  62.1  45.6  65.4  77.6  80.9  74.1  75.0                        62.2  71.3\nTop-50            12.8  12.7  33.8  35.9  25.3  29.3  14.1  16.4  27.6  28.0  20.4  23.3  43.5  44.2  35.3  37.1                        26.6  28.4\nLLM                7.5    6.8    6.3    6.1    7.1    6.9    6.8    5.8   20.1  20.4   8.2    9.1   24.6  24.8  23.5  23.3              13.0  12.9\nLingua-2           5.0    3.5    3.8    3.0    8.9    9.1    3.0    2.1    8.2    7.4    5.9    6.2   27.0  28.2  29.8  31.4            11.4  11.4\nMInference         8.0    7.1    5.3    5.1    7.2    7.1    5.3    5.1   15.7  13.9   7.2    7.7   23.3  23.2  19.7  19.7              11.5  11.1\nHyDE              71.2  78.2  57.2  69.4  56.5  71.4  62.5  72.9  63.6  66.7  47.3  67.5  79.5  82.1  77.8  79.5                        64.4  73.5\nRQRAG             72.0  78.2  55.4  68.3  59.0  74.2  57.5  70.7  65.7  67.6  45.1  66.4  80.9  83.9  78.2  79.2                        64.2  73.6\nMemoRAG           46.9  51.4  29.6  34.9  35.1  46.0  48.5  55.0  32.9  35.1  35.1  44.6  65.4  68.2  65.1  66.5                        44.8  50.2\nGraphRAG          58.7  66.8  52.5  58.0  44.3  55.9  48.1  57.0  28.8  34.9  39.6  58.5  67.7  72.7  54.3  55.3                        49.3  57.4\nDataset             TECH          NOV          ART          HUM        PAPER         SCI            FIN           LEG            AVE\nLEVEL-2           R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1   R-L   F1                                 R-L   F1\nTop-1             35.6  40.3  20.1  22.5  27.4  33.4  26.7  32.2  32.8  38.0  22.3  25.5  40.5  42.5  33.1  37.1                        29.8  34.0\nTop-5             37.1  41.7  28.9  35.8  29.8  34.8  30.8  36.6  40.9  45.6  23.0  25.1  44.0  47.1  37.1  41.7                        34.0  38.6\nTop-10            39.1  45.0  40.9  49.3  31.9  40.4  35.0  39.6  40.9  43.9  28.9  31.7  51.9  54.2  45.4  51.5                        39.3  44.4\nTop-50            20.1  21.6  25.2  26.8  18.9  21.3  22.7  25.4  21.0  19.2  16.8  18.4  23.0  22.0  25.3  27.5                        21.6  22.8\nLLM               10.1   8.6   11.4  10.6  11.5  11.7  14.8  12.8  17.1  14.2   9.8    8.8   10.4   8.5   18.4  16.6                    12.9  11.5\nLingua-2          10.2   8.9   10.1   9.3    8.9    9.8   13.2  12.6  14.6  12.2   9.8    8.9   13.2  12.1  17.5  17.5                  12.2  11.4\nMInference         9.7    8.1   11.8  11.6  11.0  10.7  13.9  12.3  15.9  13.6   9.9    8.7   10.7   8.8   17.6  15.7                   12.6  11.2\nHyDE              45.3  48.6  39.7  46.7  33.5  39.3  33.2  40.2  39.0  43.4  30.2  32.3  54.3  55.6  45.1  49.9                        40.0  44.5\nRQRAG             44.4  48.0  38.5  46.2  36.5  45.4  33.3  40.9  41.5  47.5  33.8  37.2  54.7  58.6  45.9  50.2                        41.1  46.8\nMemoRAG           33.0  37.9  26.2  30.4  30.2  36.0  31.1  35.3  38.8  42.0  24.7  26.1  46.6  48.1  39.2  42.6                        33.7  37.3\nGraphRAG          34.8  38.9  35.9  40.7  28.9  30.9  33.5  38.7  31.7  31.0  25.0  27.4  45.9  48.6  36.5  39.4                        34.0  37.0\nDataset             TECH          NOV          ART          HUM        PAPER         SCI            FIN           LEG            AVE\nLEVEL-3           R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1                                               R-L S-F1\nTop-1             15.5  26.9  12.4  14.6  12.3  26.0  10.1  19.9  20.3  23.5  17.8  26.0  12.6  13.7  19.2  23.2                        15.0  21.7\nTop-5             15.5  27.5  15.7  22.2  14.4  30.0  16.4  22.1  22.9  27.7  19.0  34.9  17.2  22.5  22.3  31.4                        17.9  27.3\nTop-10            22.3  33.3  20.4  22.8  18.4  35.6  19.2  28.1  30.3  44.9  24.2  43.6  22.4  26.3  27.9  33.1                        23.1  33.5\nTop-50            18.9  25.5  19.8  23.3  19.3  30.5  24.5  29.7  26.5  30.7  23.9  37.2  27.1  31.2  26.7  35.4                        23.3  30.4\nLLM               23.8  20.1  23.3  17.4  23.2  19.2  23.7  23.8  30.3  34.8  24.6  26.1  30.2  30.9  30.3  26.5                        26.2  24.9\nLingua-2          19.8  16.3  21.9  17.4  19.9  18.4  20.6  18.5  26.7  31.8  22.0  19.5  30.8  35.9  28.4  33.9                        23.7  23.9\nMInference        23.3  19.8  23.2  16.8  22.1  20.2  23.5  23.8  29.9  34.8  24.6  25.8  29.4  25.0  28.8  27.3                        25.6  24.2\nHyDE              17.7  34.6  16.0  14.1  16.7  33.5  16.4  21.6  26.1  35.7  21.6  36.7  16.6  24.3  24.1  23.5                        19.4  28.0\nRQRAG             17.6  31.7  15.7  23.1  17.8  32.4  16.3  20.9  25.3  32.9  20.8  37.8  17.5  23.5  26.4  26.9                        19.7  28.6\nMemoRAG           23.2  33.4  24.5  25.7  25.1  29.8  26.0  29.8  32.6  44.5  27.3  42.0  26.9  33.4  32.7  34.3                        27.3  34.1\nGraphRAG          22.1  31.6  23.8  29.0  22.2  33.2  24.6  23.9  31.4  44.0  27.2  42.7  24.3  29.2  26.7  26.1                        25.3  32.5\nDataset             TECH          NOV          ART          HUM        PAPER         SCI            FIN           LEG            AVE\nLEVEL-4           R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1 R-L S-F1                                               R-L S-F1\nTop-1             16.3  24.5  13.1  20.4  14.9   9.0   15.9  13.8  17.7  17.4  14.7  15.6  13.0  13.0  11.8  16.5                       14.7  16.3\nTop-5             16.8  23.4  14.4  26.2  17.7  16.1  15.3  16.6  16.9  15.6  17.7  21.5  11.8   9.9   11.7  16.9                       15.3  18.3\nTop-10            21.1  40.2  17.4  22.7  20.3  17.1  18.4  22.9  20.5  16.1  18.0  19.3  16.0  19.9  13.8   8.3                        18.2  20.8\nTop-50            17.8  41.4  16.7  33.9  17.3  32.7  17.5  34.1  17.5  28.0  15.9  41.7  15.9  31.6  16.7  34.1                        16.9  34.7\nLLM               16.2  35.0  17.4  37.3  16.8  34.4  17.2  29.6  17.1  31.4  15.2  32.2  19.6  35.2  15.6  30.1                        16.9  33.2\nLingua-2          13.9  32.2  14.1  23.3  15.0  24.9  13.8  10.5  17.5  27.0  12.9  22.3  20.4  35.8  15.8  25.1                        15.4  25.2\nMInference        16.2  37.3  18.6  34.5  16.9  37.0  17.7  28.0  17.1  32.4  15.7  28.1  18.8  35.6  15.5  33.6                        17.1  33.3\nHyDE              16.8  25.6  14.8  20.0  16.7  14.2  15.5  16.9  15.2  16.7  19.4  20.5  13.7  18.6  12.6  15.2                        15.6  18.4\nRQRAG             16.0  22.1  14.8  17.8  17.6  15.8  16.0  17.0  15.3  17.9  17.7  24.0  13.2  13.1  12.8  11.1                        15.4  17.4\nMemoRAG           17.7  43.8  20.0  44.1  19.8  37.2  19.7  37.8  20.4  26.1  16.9  36.3  19.8  30.1  17.9  24.2                        19.0  35.0\nGraphRAG          20.7  37.3  21.1  37.5  22.7  34.4  22.4  31.4  23.7  21.5  20.4  27.4  19.2  20.2  15.1  19.5                        20.6  28.7",
+      "page": 23,
+      "label": "Table 5"
+    }
+  ]
+}

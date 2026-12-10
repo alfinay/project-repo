@@ -1,0 +1,2511 @@
+{
+  "paper_id": "SLGWM_P03",
+  "title": "Scaling Laws of Global Weather Models",
+  "source": {
+    "url": "https://arxiv.org/abs/2602.22962v2",
+    "authors": [
+      "Yuejiang Yu",
+      "Langwen Huang",
+      "Alexandru Calotoiu",
+      "Torsten Hoefler"
+    ],
+    "year": 2026
+  },
+  "blocks": [
+    {
+      "bid": "b001",
+      "kind": "text",
+      "text": "Scaling  Laws  of  Global  Weather  Models",
+      "section": "Front matter",
+      "page": 1
+    },
+    {
+      "bid": "b002",
+      "kind": "text",
+      "text": "Yuejiang  Yu  1  Langwen  Huang  1  Alexandru  Calotoiu  1  Torsten  Hoefler  1",
+      "section": "Front matter",
+      "page": 1
+    },
+    {
+      "bid": "b003",
+      "kind": "text",
+      "text": "Abstract  Data-driven  models  are  revolutionizing  weather  forecasting.  To  optimize  training  efficiency  and  model  performance,  this  paper  analyzes  empirical  scaling  laws  within  this  domain.  We  investigate  the  relationship  between  model  performance  (validation  loss)  and  three  key  factors:  model  size  (N),  dataset  size  (D),  and  compute  budget  (C).  Across  a  range  of  models,  we  find  that  Aurora  exhibits  the  strongest  data-scaling  behavior:  increasing  the  training  dataset  by  10×  reduces  validation  loss  by  up  to  3.2×.  GraphCast  demonstrates  the  highest  parameter  efficiency,  yet  suffers  from  limited  hardware  utilization.  Our  compute-optimal  analysis  indicates  that,  under  fixed  compute  budgets,  allocating  resources  to  more  total  training  data  yields  greater  performance  gains  than  increasing  model  size.  Furthermore,  we  analyze  model  shape  and  uncover  scaling  behaviors  that  differ  fundamentally  from  those  observed  in  language  models:  weather  forecasting  models  consistently  favor  increased  width  over  depth.  These  findings  suggest  that  future  weather  models  should  prioritize  wider  architectures  and  larger  effective  training  datasets  to  maximize  predictive  performance.",
+      "section": "Front matter",
+      "page": 1
+    },
+    {
+      "bid": "b004",
+      "kind": "text",
+      "text": "arXiv:2602.22962v2  [cs.LG]  10  Jun  2026",
+      "section": "Front matter",
+      "page": 1
+    },
+    {
+      "bid": "b005",
+      "kind": "heading",
+      "text": "1.  Introduction",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b006",
+      "kind": "text",
+      "text": "Few  scientific  problems  possess  the  immediate  global  impact  and  computational  complexity  of  weather  prediction.  Traditional  numerical  weather  prediction  relies  on  physicsbased  models  that  simulate  atmospheric  dynamics  through  partial  differential  equations.  With  the  emergence  of  datadriven  forecasting  approaches,  machine  learning-based  methods  have  been  growing  rapidly  (Lam  et  al.,  2023;  Bi  et  al.,  2023;  Bonev  et  al.,  2023;  Chen  et  al.,  2023a;b;  Bodnar  et  al.,  2024;  Lang  et  al.,  2024)  and  revolutionized  weather  forecasting  with  their  increasing  competitiveness  (Bauer",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "text": "1Department  of  Computer  Science,  ETH  Zurich,  Zurich,  Switzerland.  Correspondence  to:  Torsten  Hoefler  <torsten.hoefler@inf.ethz.ch>.",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b008",
+      "kind": "text",
+      "text": "Proceedings  of  the  43  rd  International  Conference  on  Machine  Learning,  Seoul,  South  Korea.  PMLR  306,  2026.  Copyright  2026  by  the  author(s).",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b009",
+      "kind": "text",
+      "text": "Aurora  (182M)  GraphCast  (34.2M)  SFNO  (289M)  Pangu  (306M)  AIFS  (100M)",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b010",
+      "kind": "text",
+      "text": "Aurora  (182M)  GraphCast  (34.2M)  SFNO  (289M)  Pangu  (306M)  AIFS  (100M)",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "text": "0.2",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b012",
+      "kind": "text",
+      "text": "Validation  Loss",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b013",
+      "kind": "text",
+      "text": "0.1",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b014",
+      "kind": "text",
+      "text": "0.05",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b015",
+      "kind": "text",
+      "text": "0.03",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b016",
+      "kind": "text",
+      "text": "=  100  Pflop",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "text": "1  3  10  30  90  Training  Dataset  Size  D  (TB)",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b018",
+      "kind": "caption",
+      "text": "Figure  1.  Scaling  behavior  of  global  weather  models.  We  report  the  validation  loss  during  training  to  evaluate  model  performance.  We  also  report  the  training  data  required  to  reach  100  Pflop  compute  budget.",
+      "section": "1. Introduction",
+      "page": 1,
+      "label": "Figure 1"
+    },
+    {
+      "bid": "b019",
+      "kind": "text",
+      "text": "et  al.,  2021;  Ben  Bouallegue  et  al.,  2024).  The  growing  availability  of  high-resolution  observational  data  and  advances  in  large-scale  deep-learning  infrastructure  have  been  pushing  these  models  even  further.  In  the  near  future,  it  is  expected  that  weather  models  will  undergo  a  period  of  rapid  growth  by  scaling  toward  practical  limits.",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b020",
+      "kind": "text",
+      "text": "Scaling  laws  (Kaplan  et  al.,  2020;  Hoffmann  et  al.,  2022)  have  driven  great  success  in  large  language  models  (Radford  et  al.,  2019;  Brown  et  al.,  2020)  and  can  help  improve  data-driven  weather  models.  Over  the  past  decade,  research  has  shown  that  model  performance  scales  predictably  with  increasing  computational  resources.  Scaling  laws  describe  empirical  power-law  relationships  between  validation  loss  (L)  and  key  training  factors:  model  size  (number  of  parameters,  N),  dataset  size  (D),  and  total  compute  budget  (C).  These  relationships  have  proven  remarkably  consistent  across  natural  language  processing  (NLP)  and  computer  vision  domains  (Kaplan  et  al.,  2020):",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b021",
+      "kind": "text",
+      "text": "L(D)  =  αD−β,  L(N)  =  γN  −δ,  L(C)  =  λC−ϵ",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b022",
+      "kind": "text",
+      "text": "Here,  D  represents  the  cumulative  number  of  training  samples  ingested  during  training  (i.e.,  the  total  volume  of  training  data  processed  up  to  that  point),  not  the  size  of  a  fixed  dataset.  This  follows  the  standard  convention  in  scaling  law  literature  (Kaplan  et  al.,  2020;  Hoffmann  et  al.,  2022),  where  D  effectively  corresponds  to  training  progress  measured  in  samples  seen.  Researchers  use  linear  regression  on  a  log-log  plot  to  fit  the  coefficients  α,  β,  γ,  δ,  λ,  and  ϵ.  Such",
+      "section": "1. Introduction",
+      "page": 1
+    },
+    {
+      "bid": "b023",
+      "kind": "table",
+      "text": "Table 1. Summary of weather models. We report the default or most frequently investigated N in the corresponding papers. Variable\ncounts treat one atmospheric variable with multiple vertical levels as a single variable and only include upper-air and surface variables.\nOur work presents: β is the data-scaling coefficient in L(D) = αD−β and larger is better.\n\n Model          Release Year    #Parameters              Backbone              Training Loss    #Surface + #Upper-air Variables     β↑\n Aurora             2024            1.3B           Swin Transformer                MAE                      ∼4 + 5                  0.51\n AIFS               2024           255M            Graph Transformer               MSE                      ∼10 + 5                 0.46\n Pangu              2023           276M            Swin Transformer                MAE                      ∼4 + 5                  0.43\n GraphCast          2023           36.7M         Graph Neural Network              MSE                      ∼5 + 6                  0.36\n SFNO               2023           433M         Spherical Fourier Operator         MSE                      ∼8 + 5                  0.34",
+      "section": "1. Introduction",
+      "page": 2,
+      "label": "Table 1"
+    },
+    {
+      "bid": "b024",
+      "kind": "text",
+      "text": "laws  enable  practitioners  to  predict  model  performance  at  scale  and  optimize  resource  allocation  under  a  fixed  training  compute  budget  C,  i.e.,  compute-optimal  training.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b025",
+      "kind": "text",
+      "text": "Several  reasons  motivate  a  systematic  study  of  scaling  laws  of  global  weather  models.  On  one  hand,  the  growing  availability  of  high-resolution  reanalysis  data  and  satellite  observations,  combined  with  the  rising  training  cost  of  large  weather  models,  makes  understanding  scaling  behavior  increasingly  urgent.  Achieving  the  spatial  and  temporal  resolution  of  numerical  weather  prediction  systems  will  demand  larger  networks  and  more  efficient  use  of  computational  resources.  On  the  other  hand,  applying  existing  scaling  laws  in  the  language  and  vision  domains  to  weather  models  faces  several  fundamental  challenges.  The  atmosphere  is  a  chaotic  system  with  physical  limits  of  predictability  (Zhang  et  al.,  2019;  Lorenz,  1969).  Weather  models  predict  hundreds  of  correlated  yet  physically  different  variables  including  temperature,  wind  speed,  pressure  level,  with  distinct  prediction  difficulty.  Architectural  differences  between  models  also  affect  scaling  behavior,  as  is  already  verified  in  the  language  and  vision  domains  (Li  et  al.,  2025).  Therefore,  systematically  studying  scaling  laws  in  global  weather  models  is  essential  for  efficiently  guiding  model  development.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b026",
+      "kind": "text",
+      "text": "In  this  work,  we  provide  the  first  cross-model  scaling  analysis  in  weather  prediction  (Figure  1),  based  on  establishing  the  existence  and  functional  form  of  scaling  laws  for  GraphCast  (Lam  et  al.,  2023),  AIFS  (Lang  et  al.,  2024),  Aurora  (Bodnar  et  al.,  2024),  Pangu  (Bi  et  al.,  2023),  and  SFNO  (Bonev  et  al.,  2023)  models  (see  Table  1),  covering  3  of  4  models  available  in  the  ECMWF  ai-models  repository  (ECMWF  Lab,  2024).  We  benchmark  these  stateof-the-art  models  on  ERA5  (Hersbach  et  al.,  2020)  data  under  unified  experimental  conditions,  systematically  varying  N,  D,  C,  and  model  shape  to  empirically  characterize  how  forecast  skill  responds  to  increased  resources.  We  validate  model  performance  using  both  validation  loss  L  and  variable-specific  loss.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "text": "In  summary,  our  contributions  and  conclusions  are:",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b028",
+      "kind": "text",
+      "text": "•  We  provide  the  first  cross-model  analysis  of  scaling  laws  that  relate  forecast  skill  to  N  and  D.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b029",
+      "kind": "text",
+      "text": "•  Aurora  achieves  better  data-scaling  efficiency.  GraphCast  demonstrates  better  parameter-scaling  efficiency.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b030",
+      "kind": "text",
+      "text": "•  Scaling  behavior  in  weather  forecasting  deviates  from  NLP  and  vision,  with  advantage  for  wide  models.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b031",
+      "kind": "text",
+      "text": "•  Scaling  behavior  varies  across  variables.  The  validation  loss  across  all  variables  is  only  a  rough  indicator  of  overall  model  performance.",
+      "section": "1. Introduction",
+      "page": 2
+    },
+    {
+      "bid": "b032",
+      "kind": "heading",
+      "text": "2.  Methodology",
+      "section": "2. Methodology",
+      "page": 2
+    },
+    {
+      "bid": "b033",
+      "kind": "text",
+      "text": "This  work  aims  to  reproduce  and  analyze  neural  scaling  laws  in  the  context  of  data-driven  weather  forecasting.  We  examine  how  model  performance  scales  with  training  compute,  model  size,  and  dataset  volume  by  pre-training  a  suite  of  representative  models—GraphCast,  AIFS,  Aurora,  Pangu,  and  SFNO—on  reanalysis  data.  All  models  are  trained  and  evaluated  under  consistent  conditions  to  enable  fair  cross-model  comparisons.  Our  work  builds  upon  these  established  models  by  not  only  benchmarking  their  performance  but  also  investigating  whether  scaling  trends  are  preserved  across  different  models  and  data  regimes.",
+      "section": "2. Methodology",
+      "page": 2
+    },
+    {
+      "bid": "b034",
+      "kind": "heading",
+      "text": "2.1.  Model  Details",
+      "section": "2.1. Model Details",
+      "page": 2
+    },
+    {
+      "bid": "b035",
+      "kind": "text",
+      "text": "As  outlined  and  summarized  in  Table  1,  this  study  evaluates  a  diverse  set  of  models.  Within  the  Swin  Transformer  family,  Aurora  and  Pangu  differ  in  their  feature-extraction  pipelines:  Aurora  applies  a  patchifying  step  combined  with  an  initial  transformer  block,  while  Pangu  uses  convolutional  layers  to  encode  the  input  data.  AIFS  performs  attention  over  nodes  in  a  reduced,  more  uniformly  distributed  spherical  graph  rather  than  the  highly  non-uniform  latitude–longitude  grid,  yielding  a  more  balanced  global  representation  and  reducing  lat–lon  distortion.  Together,  these  structural  variations  create  a  diverse  landscape  for  evaluating  the  interplay  between  models  and  predictive  performance.",
+      "section": "2.1. Model Details",
+      "page": 2
+    },
+    {
+      "bid": "b036",
+      "kind": "text",
+      "text": "Another  critical  structural  distinction  between  Graph  Neural  Network  (GNN)  and  their  Transformer  or  Fourier  neuraloperator  counterparts  concerns  their  dependence  on  spatial  resolution.  In  GNNs,  the  number  of  mesh  points  is  independent  of  input  grid  resolution.  However,  mesh  resolution  still  strongly  affects  memory  consumption  and  communication",
+      "section": "2.1. Model Details",
+      "page": 2
+    },
+    {
+      "bid": "b037",
+      "kind": "text",
+      "text": "during  training  and  inference.  Consequently,  although  the  number  of  GNN  mesh  points  is  invariant  to  grid  density,  computational  throughput  remains  tightly  constrained  by  the  resolution  of  the  input  mesh.",
+      "section": "2.1. Model Details",
+      "page": 3
+    },
+    {
+      "bid": "b038",
+      "kind": "text",
+      "text": "Scaling  laws  study  the  impact  of  model  shape  and  parameter  count  on  performance.  Model  shape  comprises  two  aspects:  width  and  depth.  For  Transformer-based  models,  width  refers  to  the  model  dimension  (that  is,  the  embedding  dimension  or  latent-space  size),  and  depth  corresponds  to  the  number  of  transformer  blocks.  For  GNNs,  width  is  likewise  defined  as  the  model  dimension,  and  depth  as  the  number  of  message-passing  steps,  with  each  step  consisting  of  one  fixed  block  of  layers.  For  SFNO,  width  denotes  the  model  dimension  and  depth  the  number  of  Fourier  neuraloperator  blocks.  Notably,  the  model  dimension  of  Transformer  equals  the  product  of  the  number  of  attention  heads  and  the  dimension  of  each  head.  Following  Aurora  (Bodnar  et  al.,  2024)  and  related  studies,  our  scaling-law  experiments  vary  the  number  of  heads  while  keeping  the  head  dimension.",
+      "section": "2.1. Model Details",
+      "page": 3
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "text": "The  parameter  count  N  is  determined  by  both  the  model’s  dimensionality  and  its  specific  architecture.  In  general,  increasing  the  width  or  depth  enlarges  the  model,  but  the  rate  of  growth  is  non-uniform  across  components.  For  example,  doubling  the  width  causes  dense  weight  matrices  to  quadruple  in  size,  whereas  layer-normalization  weights  scale  linearly.  As  a  result,  constructing  models  with  different  shapes  while  keeping  N  fixed  is  practically  difficult  because  of  architectural  constraints,  such  as  the  requirement  that  the  width  be  a  multiple  of  the  attention-head  dimension.  For  GraphCast,  the  parameter  count  is  governed  by  the  width  w  and  depth  d  according  to  N  =  (24  +  8d)  w  +  (18  +  7d)  w2.  In  this  expression,  the  coefficients  are  structural  constants  derived  from  the  network  topology  and  not  from  data  properties.  Therefore,  to  rigorously  evaluate  the  effect  of  model  shape  on  validation  loss,  we  restrict  our  analysis  to  models  with  comparable  N.",
+      "section": "2.1. Model Details",
+      "page": 3
+    },
+    {
+      "bid": "b040",
+      "kind": "heading",
+      "text": "2.2.  Training  Dataset  and  Setup",
+      "section": "2.2. Training Dataset and Setup",
+      "page": 3
+    },
+    {
+      "bid": "b041",
+      "kind": "text",
+      "text": "We  utilize  the  ERA5  dataset  (Hersbach  et  al.,  2020),  provided  through  WeatherBench  2  (Rasp  et  al.,  2024),  which  contains  atmospheric  variables  at  6-hour  intervals.  The  data  is  accessed  in  the  zarr  format  and  requires  no  additional  preprocessing.  All  models  are  trained  to  produce  6-hour  forecasts  from  the  00:00,  06:00,  12:00,  and  18:00  UTC  time  points  each  day.",
+      "section": "2.2. Training Dataset and Setup",
+      "page": 3
+    },
+    {
+      "bid": "b042",
+      "kind": "text",
+      "text": "To  ensure  comparability  across  models,  we  apply  the  following  standardizations:  1)  the  maximal  common  set  of  input  and  target  variables:  geopotential,  temperature,  u/v  wind  components,  specific  humidity,  etc;  2)  consistent  spatial  resolution  (0.25◦×  0.25◦global  grid);  3)  constant  learning  rate  schedules  (after  optional  warm-up  stage);  4)  identical  training  dataset  (ERA5  1979–2020)  and  validation  dataset",
+      "section": "2.2. Training Dataset and Setup",
+      "page": 3
+    },
+    {
+      "bid": "b043",
+      "kind": "text",
+      "text": "(ERA5  2021).  Details  regarding  the  optimizer,  learning  rate,  batch  size,  parallelism,  and  model  weight  initialization  are  summarized  in  Appendix  B.1.  To  ensure  stable  training  dynamics  across  varying  scales  and  models,  we  conducted  hyperparameter  sweeps  for  each  model.  Given  the  computational  cost  of  large-scale  weather  model  training,  our  approach  prioritized  finding  stable  learning  rates  that  avoid  divergence  while  maintaining  consistent  validation  loss  improvement.  In  this  process,  we  evaluated  the  application  of  Maximal  Update  Parameterization  (µP)  (Yang  et  al.,  2021);  however,  we  observed  that  µP  is  ineffective  for  training  AIFS.  Details  of  the  hyperparameter  sweeps  are  provided  in  Appendix  B.2.  The  total  computational  cost  for  these  experiments  exceeded  430,000  GPU  hours.",
+      "section": "2.2. Training Dataset and Setup",
+      "page": 3
+    },
+    {
+      "bid": "b044",
+      "kind": "text",
+      "text": "Finally,  to  rigorously  quantify  model  performance  beyond  training  objectives,  we  standardize  the  evaluation  metric  used  for  validation.",
+      "section": "2.2. Training Dataset and Setup",
+      "page": 3
+    },
+    {
+      "bid": "b045",
+      "kind": "heading",
+      "text": "2.3.  Validation  Loss  Normalization  Across  Models",
+      "section": "2.3. Validation Loss Normalization Across Models",
+      "page": 3
+    },
+    {
+      "bid": "b046",
+      "kind": "text",
+      "text": "We  used  the  same  validation  loss  function  in  all  models  to  ensure  comparability,  even  though  the  models  employ  distinct  default  training  loss  functions  and  variable  weightings  during  both  training  and  validation  as  shown  in  Table  1.  Our  validation  loss  L  computes  the  weighted  average  of  squared  differences  between  prediction  and  ground-truth  ((ˆx  −x)2)  across  spatial  grid  cells  and  atmospheric  variables,  as  defined  in  Appendix  Equation  (1).  Each  variable  is  normalized  by  its  standard  deviation,  and  each  grid  cell  is  weighted  by  its  normalized  area  to  account  for  the  Earth’s  spherical  geometry.  For  upper-air  variables,  an  additional  weight,  proportional  to  the  pressure  level,  is  applied—similar  to  Graphcast—resulting  in  higher  pressure  levels  being  more  important  (Lam  et  al.,  2023).  Details  regarding  variable  units  and  weights  are  provided  in  Appendix  D.",
+      "section": "2.3. Validation Loss Normalization Across Models",
+      "page": 3
+    },
+    {
+      "bid": "b047",
+      "kind": "text",
+      "text": "Overall,  these  strict  standardization  protocols  minimize  the  influence  of  extrinsic  factors  such  as  data  distribution  shifts  or  optimization  inconsistencies.  By  aligning  the  training  configurations,  input  modalities,  and  initialization  baselines,  we  ensure  that  any  divergent  performance  metrics  observed  in  the  subsequent  analysis  can  be  attributed  to  the  intrinsic  architectural  characteristics  of  the  respective  models.  This  unified  framework  provides  a  robust  foundation  for  evaluating  the  efficacy  of  distinct  design  choices—from  the  spectral  handling  in  SFNO  to  the  mixed  initialization  schemes  of  Aurora—under  identical  experimental  conditions.",
+      "section": "2.3. Validation Loss Normalization Across Models",
+      "page": 3
+    },
+    {
+      "bid": "b048",
+      "kind": "heading",
+      "text": "3.  Results",
+      "section": "3. Results",
+      "page": 3
+    },
+    {
+      "bid": "b049",
+      "kind": "text",
+      "text": "This  section  presents  our  analysis  of  scaling  laws  in  datadriven  weather  forecasting.  We  investigate  fundamental  scaling  relationships  across  N  and  D.  In  contrast  to  existing  scaling  laws  (Kaplan  et  al.,  2020;  Hoffmann  et  al.,  2022;",
+      "section": "3. Results",
+      "page": 3
+    },
+    {
+      "bid": "b050",
+      "kind": "text",
+      "text": "Aurora  GraphCast  Pangu  SFNO  AIFS",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "text": "0.06",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b052",
+      "kind": "text",
+      "text": "=  8.29D  0.508",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b053",
+      "kind": "text",
+      "text": "Validation  Loss",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b054",
+      "kind": "text",
+      "text": "=  11.54D  0.464",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b055",
+      "kind": "text",
+      "text": "=  2.98D  0.426",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b056",
+      "kind": "text",
+      "text": "0.04",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b057",
+      "kind": "text",
+      "text": "=  2.71D  0.417",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "text": "=  6.95D  0.438",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b059",
+      "kind": "text",
+      "text": "=  0.90D  0.313  =  0.91D  0.302  =  1.03D  0.321",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b060",
+      "kind": "text",
+      "text": "=  6.48D  0.497",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b061",
+      "kind": "text",
+      "text": "0.03",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b062",
+      "kind": "text",
+      "text": "=  1.02D  0.328",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b063",
+      "kind": "text",
+      "text": "0.02",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b064",
+      "kind": "text",
+      "text": "10  30  100  300  Training  Dataset  Size  D  (TB)",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b065",
+      "kind": "caption",
+      "text": "Figure  2.  Data-scaling  laws  across  weather  forecasting  models:  L(D)  =  αD−β.  Aurora  (red)  achieves  the  best  L  at  D  =  100  TB  and  also  has  the  best  β  value,  representing  most  efficient  scaling  with  more  data.  The  darker  markers  represent  the  larger  models.  Model  specifications  are  provided  in  Appendix  Table  6.",
+      "section": "3. Results",
+      "page": 4,
+      "label": "Figure 2"
+    },
+    {
+      "bid": "b066",
+      "kind": "text",
+      "text": "Zhai  et  al.,  2022),  model  shape  plays  a  significant  role  in  weather  models.  Then  we  explain  why  compute-optimal  scaling  of  weather  models  is  different  from  language  models.  We  also  compare  scaling  performance  of  different  variables.",
+      "section": "3. Results",
+      "page": 4
+    },
+    {
+      "bid": "b067",
+      "kind": "heading",
+      "text": "3.1.  Power  Law  of  Scaling  with  D  and  N",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b068",
+      "kind": "text",
+      "text": "We  observe  that  validation  loss  follows  power-law  relationships  with  D  and  N  (Kaplan  et  al.,  2020).  We  first  examine  data-scaling  laws  of  the  form  L(D)  =  αD−β.  For  each  model  configuration  with  parameter  count  N,  we  train  using  different  values  of  D  and  fit  the  scaling  factors  α  and  β.  A  smaller  α  indicates  lower  validation  loss  at  the  early  stage,  while  a  larger  β  implies  that  validation  loss  decreases  more  rapidly  and  is  therefore  more  advantageous  asymptotically.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "text": "As  illustrated  in  Figure  2,  the  data-scaling  laws  vary  across  models  and  specific  values  of  N.  AIFS  (β  ≈0.46)  and  Pangu  (β  ≈0.43)  show  higher  sensitivity,  while  Aurora  demonstrates  the  steepest  scaling  with  β  ≈0.51.  These  variations  reflect  the  differing  efficiencies  with  which  each  model  extracts  information  from  training  data.  Conversely,  comparing  the  intercept  α  directly  is  challenging,  as  the  ranking  of  models  by  validation  loss  depends  on  the  given  D.  For  instance,  while  GraphCast  achieves  the  lowest  validation  loss  at  D  =  30  TB,  Aurora  outperforms  it  at  D  =  100  TB.  Ultimately,  β  serves  as  a  better  indicator  of  long-term  potential.  The  higher  β  observed  in  Aurora  (β  ≈0.51)  compared  to  other  models  (β  ranging  from  0.30  to  0.46)  indicates  that  Aurora  is  the  most  efficient  model  for  scaling  with  increasing  dataset  sizes.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b070",
+      "kind": "text",
+      "text": "Next,  we  study  model-scaling  laws  of  the  form  L(N)  =  γN  −δ.  We  fix  the  training  dataset  size  and  fit  the  validation  losses  of  models  with  different  N.  A  smaller  γ  indicates  that  only  a  modest  number  of  parameters  is  required  to  achieve  low  initial  loss,  whereas  a  larger  δ  implies  that  performance  improves  quickly  as  N  increases  and  thus  becomes  more",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b071",
+      "kind": "text",
+      "text": "Aurora  GraphCast  Pangu  SFNO  AIFS  D=15.0TB  D=30.0TB",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b072",
+      "kind": "text",
+      "text": "0.10",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "text": "=  22.04N  0.321",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b074",
+      "kind": "text",
+      "text": "Validation  Loss",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b075",
+      "kind": "text",
+      "text": "=  1.51N  0.188",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b076",
+      "kind": "text",
+      "text": "0.06",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b077",
+      "kind": "text",
+      "text": "=  0.64N  0.171  =  0.67N  0.142  =  0.58N  0.136",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b078",
+      "kind": "text",
+      "text": "0.04",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b079",
+      "kind": "text",
+      "text": "106  107  108  109",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "text": "Model  Size  N",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b081",
+      "kind": "caption",
+      "text": "Figure  3.  Parameter-scaling  laws  for  different  weather  prediction  models  trained  on  15.0  TB  and  30.0  TB  datasets.  Each  marker  corresponds  to  a  model  variant,  with  dashed  lines  denoting  power-law  fits  of  the  form  L(N)  =  γN  −δ.  Marker  transparency  indicates  dataset  size,  with  darker  markers  representing  larger  D.  At  fixed  D,  validation  loss  improves  with  larger  N,  and  increasing  D  shifts  the  scaling  curves  downward  while  preserving  or  increasing  the  scaling  exponent  δ  within  each  model.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4,
+      "label": "Figure 3"
+    },
+    {
+      "bid": "b082",
+      "kind": "text",
+      "text": "advantageous  when  N  is  scaled  to  large  values.  Collectively,  these  findings  highlight  systematic  differences  in  how  models  exploit  additional  data  or  parameters,  providing  a  basis  for  cross-model  comparison.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b083",
+      "kind": "text",
+      "text": "As  shown  in  Figure  3,  all  five  models  exhibit  consistent  power-law  scaling  behavior  across  both  15.0  TB  and  30.0  TB  dataset  sizes,  confirming  that  the  relationship  L(N)  =  γN  −δ  robustly  characterizes  parameterperformance  trade-offs  in  weather  prediction  models.  GraphCast  achieves  lower  validation  loss  at  equivalent  or  smaller  N,  demonstrating  superior  parameter  efficiency;  however,  it  incurs  similar  computational  cost  per  training  step  due  to  its  message-passing  mechanism.  Doubling  the  dataset  size  shifts  the  scaling  curves  downward  while  preserving  the  exponents,  suggesting  that  increasing  D  and  N  provide  complementary  benefits.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b084",
+      "kind": "text",
+      "text": "The  results  for  Pangu  reveal  a  threshold  effect  where  dataset  size  determines  whether  parameter-scaling  is  effective.  At  15.0  TB,  Pangu’s  parameter-scaling  exponent  δ  is  lower  than  other  models,  indicating  limited  benefit  from  additional  parameters.  At  30.0  TB,  δ  increases,  demonstrating  that  Pangu’s  capacity  to  leverage  additional  parameters  depends  on  sufficient  training  data.  This  demonstrates  that  parameter-scaling  is  constrained  by  data  volume,  and  that  scaling  behaviors  change  once  sufficient  data  is  available.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b085",
+      "kind": "text",
+      "text": "In  summary,  our  complete  analysis  reveals  that  while  specific  exponents  may  vary  locally,  the  relationship  between  L,  N,  and  D  holds  firm.  The  improved  efficiency  of  Pangu’s  parameter-scaling  (δ)  in  data-rich  regimes  serves  as  evidence  of  this  coupling.  Rather  than  indicating  divergent  behaviors,  these  results  confirm  that  scaling  laws  for  D  and  N  remain  consistent  and  predictable  across  diverse  models  and  computational  scales.",
+      "section": "3.1. Power Law of Scaling with D and N",
+      "page": 4
+    },
+    {
+      "bid": "b086",
+      "kind": "heading",
+      "text": "3.2.  New  Findings  on  Scaling  Laws:  Weather  Models  Favor  Wider  Configurations",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b087",
+      "kind": "text",
+      "text": "Narrow  Wide",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b088",
+      "kind": "text",
+      "text": "Aurora  (155-162M)  GraphCast  (1.6-1.7M)  SFNO  (64-65M)  Pangu  (290-306M)  AIFS  (27-28M)",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "text": "0.2",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b090",
+      "kind": "text",
+      "text": "Validation  Loss",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b091",
+      "kind": "text",
+      "text": "0.1",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "text": "0.06",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b093",
+      "kind": "text",
+      "text": "0.05",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b094",
+      "kind": "text",
+      "text": "0.03",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "text": "3  10  30  90  Training  Dataset  Size  D  (TB)",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b096",
+      "kind": "caption",
+      "text": "Figure  4.  Wider  models  perform  better.  For  each  model,  we  use  two  configurations:  one  is  wider  and  one  is  narrower.  They  have  roughly  the  same  N  but  different  shapes.  In  all  models,  wider  configurations  consistently  achieve  lower  validation  loss.  This  implies  weather  forecasting  benefits  more  from  representational  capacity  (width)  than  from  additional  nonlinear  transformations  (depth).",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5,
+      "label": "Figure 4"
+    },
+    {
+      "bid": "b097",
+      "kind": "text",
+      "text": "In  addition  to  studying  the  overall  impact  of  N  on  performance,  we  conduct  targeted  experiments  to  evaluate  the  role  of  model  shape.  Unlike  Transformer-based  language  models,  where  performance  depends  very  mildly  on  model  shape  when  N  is  held  fixed  (Kaplan  et  al.,  2020),  we  find  that  increasing  width  is  consistently  more  efficient  than  increasing  depth—a  trend  that  holds  across  multiple  models.  To  systematically  evaluate  the  width–depth  trade-off,  we  identify  model  configurations  with  similar  parameter  counts  across  models  and  compare  their  performance  under  different  width–depth  ratios.",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b098",
+      "kind": "text",
+      "text": "As  shown  in  Figure  4,  we  consistently  observe  across  all  models  that  wider  configurations  outperform  narrower  alternatives  when  parameter  counts  are  closely  matched.  For  Aurora,  the  wide  configuration  achieves  superior  performance  compared  to  the  narrow  variant,  despite  similar  parameter  budgets.  In  GraphCast,  increasing  width  (width=256)  with  fewer  message-passing  steps  consistently  outperforms  narrower  configurations  (width=128)  with  more  steps  at  the  1.6M-parameter  scale.  Pangu’s  wider  variant  likewise  demonstrates  better  scaling  characteristics  than  its  deeper  counterpart.  SFNO  exhibits  similar  behavior,  where  the  wide  variant  is  consistently  superior  to  the  narrow  one.",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b099",
+      "kind": "text",
+      "text": "Regarding  the  optimal  aspect  ratio,  our  results  indicate  that  shallower  networks  are  effective.  Notably,  both  GraphCast  and  SFNO  perform  well  even  at  a  depth  of  1.  This  observation  aligns  with  established  findings  in  geometric  deep  learning,  where  simplified,  linear  graph  architectures  have  been  shown  to  match  the  performance  of  deeper  counterparts,  demonstrating  that  the  essential  topological  aggregation  can  be  achieved  without  deep  non-linear  stacking  (Wu  et  al.,  2019;  Li  et  al.,  2018).  Furthermore,  in  the  context  of  neural",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "text": "operators,  theoretical  works  suggest  that  single-layer  spectral  or  attention  mechanisms  can  effectively  approximate  complex  global  optimization  steps,  rendering  deep  stacks  redundant  for  certain  physical  dynamics  (Von  Oswald  et  al.,  2023).  Collectively,  these  findings  imply  that  the  default  depths  employed  in  these  models  may  be  greater  than  necessary,  and  suggest  that  the  short-term  dynamics  of  6-hour  weather  prediction  are  approximated  by  linear  models.",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b101",
+      "kind": "text",
+      "text": "Taken  together,  these  experiments  suggest  that  width  should  be  prioritized  over  depth  when  designing  weather  forecasting  models  under  a  fixed  parameter  budget.  This  conclusion  stands  in  contrast  to  prior  NLP  scaling  law  results  (Kaplan  et  al.,  2020).  The  optimal  width–depth  ratios  we  observe  highlight  a  key  difference:  weather  forecasting  benefits  more  from  representational  capacity  (width)  than  from  additional  nonlinear  transformations  (depth).",
+      "section": "3.2. New Findings on Scaling Laws: Weather Models Favor Wider Configurations",
+      "page": 5
+    },
+    {
+      "bid": "b102",
+      "kind": "heading",
+      "text": "3.3.  Compute-Optimal  Training",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 5
+    },
+    {
+      "bid": "b103",
+      "kind": "text",
+      "text": "From  scaling  law  studies  in  the  NLP  domain  (Kaplan  et  al.,  2020;  Hoffmann  et  al.,  2022),  we  know  that  C,  N,  and  D  should  scale  in  tandem  to  perform  the  most  efficient  training.  The  trade-off  between  using  larger  N  and  larger  D  given  a  fixed  C  has  always  been  the  main  concern  of  scaling  laws.  For  a  fixed  C,  there  exists  an  optimal  allocation  between  parameters  and  training  steps.  Training  a  model  that  is  too  large  (under-trained)  or  too  small  (capacity-limited)  both  results  in  suboptimal  performance.  When  fitting  validation  loss  against  C  using  parabolas  (Hoffmann  et  al.,  2022),  we  observe  a  trade-off  between  N  and  D.  This  trade-off  can  be  formalized  as  Nopt  ∝Ca  and  Dopt  ∝Cb,  where  Nopt  is  the  optimal  number  of  parameters,  Dopt  is  the  optimal  number  of  training  steps,  and  C  is  the  total  compute  budget.",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 5
+    },
+    {
+      "bid": "b104",
+      "kind": "text",
+      "text": "In  contrast  to  Transformer-based  language  models  (Kaplan  et  al.,  2020),  the  scaling  constraint  a  +  b  =  1  does  not  strictly  hold  for  all  weather  forecasting  models.  For  models  like  GraphCast  and  AIFS,  the  backbone  operates  on  a  latent  graph  that  is  independent  of  the  input  spatial  resolution,  violating  the  standard  assumption  that  C  ≈6ND.  However,  because  the  resolution  in  our  experiments  is  fixed,  the  compute  cost  scales  linearly  with  parameter  count  and  batch  size:  C  ∼N  ·  B.  Conversely,  in  Transformer-based  models,  the  patching  mechanism  reduces  the  effective  D  by  a  factor  of  p2.  This  yields  the  modified  equation  C  ≈6ND/p2,  where  the  constraint  a  +  b  =  1  is  maintained.",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 5
+    },
+    {
+      "bid": "b105",
+      "kind": "text",
+      "text": "As  shown  in  Figure  5,  the  compute-optimal  scaling  behavior  of  architectural  families  under  a  fixed  flop  budget  vary.  The  locations  of  the  minima  yield  the  compute-optimal  splits  between  parameters  and  data.  Practically,  as  compute  grows,  the  optimal  allocation  still  favors  increasing  training  dataset  over  N.  For  Aurora  and  Graphcast,  we  observe  that  the  parabolas  appear  primarily  in  the  left  half.  This  is  because  the  models  have  not  yet  reached  convergence  and  smaller",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 5
+    },
+    {
+      "bid": "b106",
+      "kind": "caption",
+      "text": "Figure  5.  Compute-optimal  training.  The  panels  illustrate  L  as  a  function  of  D,  with  each  curve  representing  a  fixed  C.  The  resulting  parabolas  identify  the  compute-optimal  frontier—the  specific  ratio  of  N  and  D  that  minimizes  loss  for  a  given  C.  For  each  model,  we  have  C  ∼ND,  which  implies  N  ∼C/D  along  each  curve.  For  Pangu,  the  loss  is  predominantly  determined  by  D.  Aurora  and  SFNO  exhibit  a  clear  minimum  in  the  curve,  indicating  a  trade-off  between  larger  N  and  larger  dataset  size.  GraphCast  and  AIFS  shows  mainly  the  left  half  of  the  parabolas,  indicating  performance  is  bottlenecked  by  insufficient  D.",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6,
+      "label": "Figure 5"
+    },
+    {
+      "bid": "b107",
+      "kind": "text",
+      "text": "a)",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6
+    },
+    {
+      "bid": "b108",
+      "kind": "text",
+      "text": "c)",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6
+    },
+    {
+      "bid": "b109",
+      "kind": "text",
+      "text": "models  need  significantly  more  training  time  when  flop  per  step  is  less  than  10%  of  larger  ones.  Also,  the  minimum  width  for  Aurora  is  64  (the  size  of  one  attention  head),  and  from  current  tendency,  the  right  half  of  the  parabolas  need  even  smaller  width.  However,  for  Pangu,  we  do  not  observe  a  clear  relationship  between  L  and  C.  In  contrast,  validation  loss  shows  clear  power-law  dependency  on  training  data.  For  SFNO,  the  pattern  is  similar  to  Aurora,  with  the  parabolas  mostly  in  the  left  half.",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6
+    },
+    {
+      "bid": "b110",
+      "kind": "text",
+      "text": "Memory  constraints  also  limit  our  exploration  of  the  full  compute-optimal  frontiers,  with  a  maximum  achievable  width  of  512.  Despite  these  limitations,  the  consistent  parabola  behavior  across  models  confirms  the  universality  of  compute-optimal  trade-offs  in  weather  forecasting  models,  albeit  with  model-specific  optimal  ratios.  This  analysis",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6
+    },
+    {
+      "bid": "b111",
+      "kind": "text",
+      "text": "indicates  that  for  practical  application,  as  compute  budgets  increase,  the  optimal  allocation  strategy  still  favors  increasing  D  over  N.",
+      "section": "3.3. Compute-Optimal Training",
+      "page": 6
+    },
+    {
+      "bid": "b112",
+      "kind": "heading",
+      "text": "3.4.  Variable-Specific  Scaling  Performance",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 6
+    },
+    {
+      "bid": "b113",
+      "kind": "text",
+      "text": "Our  analysis  reveals  heterogeneity  in  how  different  atmospheric  variables  benefit  from  increased  model  capacity.  Not  all  meteorological  variables  scale  equally  within  the  same  model.  We  observe  clear  differences  in  how  effectively  different  atmospheric  variables  benefit  from  increased  model  capacity,  with  some  variables  showing  steeper  or  less  smooth  scaling  curves  than  others.  To  illustrate  this,  we  focus  on  the  RMSE  of  10m  u-component  of  wind  (10U)  and  2m  temperature  (2T),  validated  on  2021  data,  comparing  all  five  models  across  varying  widths  and  depths.",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 6
+    },
+    {
+      "bid": "b114",
+      "kind": "text",
+      "text": "a)  b)",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 7
+    },
+    {
+      "bid": "b115",
+      "kind": "caption",
+      "text": "Figure  6.  Variable-specific  loss  scaling  for  10m  u-component  of  wind  (10U)  and  2m  temperature  (2T).  We  compare  Aurora,  GraphCast,  Pangu,  SFNO,  and  AIFS.  Validation  RMSE  is  plotted  against  the  volume  of  training  data  in  TB.  Each  line  represents  a  different  model  configuration,  with  line  color  indicating  N  (lighter  colors  for  narrower  models,  darker  for  wider).  For  10U,  Aurora  achieves  the  lowest  RMSE  at  all  dataset  sizes.  For  2T,  GraphCast’s  performance  is  highly  competitive  and  surpasses  all  models.",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 7,
+      "label": "Figure 6"
+    },
+    {
+      "bid": "b116",
+      "kind": "text",
+      "text": "Better",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 7
+    },
+    {
+      "bid": "b117",
+      "kind": "text",
+      "text": "For  the  10U  variable  in  Figure  6(a),  Aurora  achieves  the  lowest  RMSE  for  larger  widths,  outperforming  both  GraphCast  and  Pangu.  Pangu  improves  with  both  width  and  depth  scaling,  but  does  not  reach  Aurora’s  best  results.  For  the  2T  variable  in  Figure  6(b),  a  similar  trend  emerges,  though  GraphCast’s  performance  surpasses  that  of  Aurora.  GraphCast  is  also  more  competitive  at  smaller  N  and  converges  faster  in  early  training.",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 7
+    },
+    {
+      "bid": "b118",
+      "kind": "text",
+      "text": "In  conclusion,  variables  do  not  scale  equally,  exhibiting  heterogeneity  in  their  response  to  increased  N  and  D.  Aurora  achieves  the  lowest  RMSE  for  10U  and  lowest  weighted  loss,  whereas  GraphCast’s  performance  for  2T  is  the  best.  Therefore,  the  weighted  loss  across  all  variables  is  only  a  rough  indicator  of  overall  model  performance  and  researchers  must  take  this  variable-specific  scaling  into  account.",
+      "section": "3.4. Variable-Specific Scaling Performance",
+      "page": 7
+    },
+    {
+      "bid": "b119",
+      "kind": "heading",
+      "text": "4.  Discussion",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b120",
+      "kind": "text",
+      "text": "Our  experiments  demonstrate  that  across  all  tested  models,  increasing  width  consistently  yields  better  performance  than  increasing  depth  when  parameter  counts  are  fixed.  Both  GraphCast  and  SFNO  perform  well  even  at  depth=1,  suggesting  that  6-hour  weather  prediction  dynamics  are  wellapproximated  by  linear  models  (Wu  et  al.,  2019;  Li  et  al.,  2018)  and  that  single-layer  architectures  can  effectively  approximate  the  relevant  predictive  operators  (Von  Oswald  et  al.,  2023).  This  finding  suggests  that  weather  forecasting  relies  more  on  high  representational  capacity  than  deep  sequential  reasoning.",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b121",
+      "kind": "text",
+      "text": "Scaling  laws  appear  to  reveal  distinct  efficiency  profiles  reflecting  differences  between  models.  GraphCast  relies  on  GNN-based  message  passing  with  Multi-Layer  Perceptrons,  avoiding  the  quadratic  costs  of  attention  but  potentially  introducing  communication  overhead  that  may  constrain  practical  scaling.  Aurora’s  relatively  superior  scaling",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b122",
+      "kind": "text",
+      "text": "efficiency  may  stem  from  unified  3D  tokenization  preserving  vertical  atmospheric  coupling  (Bodnar  et  al.,  2024),  whereas  Pangu’s  variable  splitting  may  introduce  additional  complexity.  Aurora’s  attention-based  embedding  provides  immediate  global  receptive  fields,  unlike  Pangu’s  convolutional  downsampling  restricted  to  local  neighborhoods.  SFNO  leverages  Fourier  operators  for  frequency-domain  processing,  achieving  robust  performance  even  at  depth=1.  These  mechanical  differences  appear  to  influence  both  current  performance  and  scaling  trajectories.",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b123",
+      "kind": "text",
+      "text": "Computational  efficiency  reveals  critical  differences  in  hardware  utilization.  As  shown  in  Table  21,  while  GraphCast  achieves  the  best  validation  loss  under  the  same  N,  it  utilizes  only  1.03%  of  the  single  precision  peak  on  H100  GPUs  (NVIDIA  Corporation,  2022).  In  contrast,  Aurora  achieves  37.2%  utilization,  which  is  approximately  36×  of  GraphCast.  This  performance  gap  stems  from  model  differences:  GraphCast’s  GNN  relies  on  message-passing  operations,  which  are  memory-bounded  and  less  optimized  than  the  transformer  attention  mechanisms  used  by  Aurora  (Deng  &  Rao,  2024).  These  findings  highlight  a  limitation  in  classical  scaling  law  analyses  (Kaplan  et  al.,  2020;  Hoffmann  et  al.,  2022),  which  typically  treat  compute  as  a  static  resource  and  ignore  wall-clock  time.  Furthermore,  engineering  optimizations  such  as  hardware-specific  implementations,  memory  management,  and  parallelization  strategies  are  explicitly  excluded  from  scaling  laws,  yet  these  factors  critically  determine  practical  model  deployment  efficiency.",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b124",
+      "kind": "text",
+      "text": "For  resource  allocation,  our  compute-optimal  analysis  indicates  operational  systems  should  prioritize  smaller  models  trained  for  longer  durations  over  big  models  with  insufficient  training.  In  other  words,  for  a  fixed  compute  budget,  allocating  resources  toward  extending  training  steps  yields",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b125",
+      "kind": "text",
+      "text": "1The  limited  performance  of  SFNO  and  Pangu  is  mainly  caused  by  dataloading  bottleneck.  With  synthetic  data,  their  peak  performance  reaches  9.56  Tflop/s  and  33.5  Tflop/s  respectively.",
+      "section": "4. Discussion",
+      "page": 7
+    },
+    {
+      "bid": "b126",
+      "kind": "table",
+      "text": "Table 2. Computational efficiency of different models on H100\nGPUs. Peak performance during training varies by precision:\nAIFS uses 16-bit half precision, while others use 32-bit single\nprecision. Utilization is calculated relative to each model’s corre-\nsponding peak performance.\n\n Model          Tflop/s    GPU peak (Tflop/s)      GPU util. (%)\n Aurora           368         989 (32-bit)             37.2\n AIFS            33.7         1979 (16-bit)            1.70\n GraphCast       10.15         989 (32-bit)            1.03\n Pangu           3.25          989 (32-bit)            0.33\n SFNO            0.215         989 (32-bit)            0.022",
+      "section": "4. Discussion",
+      "page": 8,
+      "label": "Table 2"
+    },
+    {
+      "bid": "b127",
+      "kind": "text",
+      "text": "a  greater  reduction  in  forecast  error  than  allocating  them  toward  additional  parameters  whose  benefits  cannot  be  realized  without  sufficient  optimization.  This  finding  aligns  with  observations  in  language  models  (Hoffmann  et  al.,  2022).",
+      "section": "4. Discussion",
+      "page": 8
+    },
+    {
+      "bid": "b128",
+      "kind": "text",
+      "text": "Beyond  aggregate  validation  loss,  variable-specific  analysis  reveals  heterogeneous  scaling  responses.  Performance  does  not  improve  uniformly  with  increased  N  and  D,  and  the  relative  ordering  of  models  varies  across  variables.  These  disparities  stem  both  from  model  design  biases—such  as  how  different  models  represent  spatial  locality,  anisotropy,  and  multi-scale  interactions—and  from  the  intrinsic  difficulty  of  the  variables  themselves.  These  heterogeneous  behaviors  suggest  variable-specific  tuning  or  hybrid  modeling  strategies  to  fully  capitalize  on  scaling  improvements.",
+      "section": "4. Discussion",
+      "page": 8
+    },
+    {
+      "bid": "b129",
+      "kind": "text",
+      "text": "Together,  these  findings  reveal  that  weather  forecasting  models  operate  under  different  scaling  principles  than  NLP,  with  width  preferred  over  depth,  distinct  model  efficiency  profiles,  and  critical  hardware  utilization  constraints  that  limit  practical  deployment.  The  heterogeneous  variable-specific  scaling  behaviors  further  demonstrate  that  optimal  model  design  must  balance  theoretical  efficiency,  practical  hardware  constraints,  and  domain-specific  physical  requirements.",
+      "section": "4. Discussion",
+      "page": 8
+    },
+    {
+      "bid": "b130",
+      "kind": "heading",
+      "text": "5.  Related  Works",
+      "section": "5. Related Works",
+      "page": 8
+    },
+    {
+      "bid": "b131",
+      "kind": "text",
+      "text": "Scaling  laws  have  been  established  across  multiple  domains,  demonstrating  predictable  power-law  relationships  between  model  performance  and  key  factors  such  as  model  size  (N),  dataset  size  (D),  and  compute  budget  (C).  Kaplan  et  al.  (2020)  established  the  foundational  framework  for  neural  scaling  laws  in  language  modeling,  deriving  computeoptimal  allocation  rules  where  N  ∝C0.73  and  D  ∝C0.27",
+      "section": "5. Related Works",
+      "page": 8
+    },
+    {
+      "bid": "b132",
+      "kind": "text",
+      "text": "for  fixed  compute  budgets.  Hoffmann  et  al.  (2022)  later  refined  this  view  by  proposing  compute-optimal  scaling  with  adjusted  exponents.  Similar  scaling  relationships  have  been  observed  in  vision  (Zhai  et  al.,  2022),  reinforcement  learning  (Neumann  &  Gros,  2022),  and  other  domains  (Li  et  al.,  2025;  Villalobos,  2023;  Hernandez  et  al.,  2021),  confirming  that  scaling  behavior  is  robust  and  predictable  across  diverse  machine  learning  applications.",
+      "section": "5. Related Works",
+      "page": 8
+    },
+    {
+      "bid": "b133",
+      "kind": "text",
+      "text": "However,  systematic  scaling  law  analyses  for  weather  forecasting  models  remain  limited,  even  though  they  can  efficiently  guide  model  development.  Key  models  include  GraphCast  (Lam  et  al.,  2023),  which  employs  graph  neural  networks;  AIFS  (Lang  et  al.,  2024),  utilizing  graph  transformers;  Pangu-Weather  (Bi  et  al.,  2023),  based  on  Swin  Transformer;  FourCastNet  (Pathak  et  al.,  2022)  and  SFNO  (Bonev  et  al.,  2023),  which  leverage  Fourier-based  operators;  and  Aurora  (Bodnar  et  al.,  2024),  a  foundation  model  utilizing  hierarchical  attention.  Subsequent  research  has  expanded  these  approaches  into  kilometer-scale  resolution  (Han  et  al.,  2024)  and  probabilistic  diffusion  modeling  (Price  et  al.,  2023).  All  of  these  models  rely  on  reanalysis  datasets  such  as  ERA5  (Hersbach  et  al.,  2020).  While  there  are  some  works  exploring  scaling  laws  for  individual  weather  models  (Nguyen  et  al.,  2024;  Couairon  et  al.,  2026),  most  studies  focus  on  single  model  configurations  rather  than  characterizing  scaling  behavior  across  models.",
+      "section": "5. Related Works",
+      "page": 8
+    },
+    {
+      "bid": "b134",
+      "kind": "heading",
+      "text": "6.  Conclusion",
+      "section": "6. Conclusion",
+      "page": 8
+    },
+    {
+      "bid": "b135",
+      "kind": "text",
+      "text": "In  conclusion,  our  findings  establish  a  quantitative  framework  for  atmospheric  prediction  and  reveal  scaling  behaviors  that  differ  from  those  in  language  models.  Across  all  five  models,  we  find  that  model  width  is  more  decisive  than  depth;  wide  configurations  consistently  achieve  lower  validation  loss  at  fixed  parameter  counts,  offering  superior  performance  and  practical  advantages  in  training  speed.  This  stands  in  sharp  contrast  to  Transformer-based  language  models,  where  performance  depends  very  mildly  on  model  shape  at  fixed  N.",
+      "section": "6. Conclusion",
+      "page": 8
+    },
+    {
+      "bid": "b136",
+      "kind": "text",
+      "text": "The  scaling  analysis  reveals  distinct  model  strengths:  Aurora  achieves  the  strongest  scaling  with  dataset  size  D,  with  β  ≈0.51  compared  to  0.30–0.46  for  other  models.  Parameter-scaling  (N)  reveals  a  nuanced  distinction  between  theoretical  and  practical  efficiency.  While  GraphCast  theoretically  achieves  superior  parameter  efficiency,  its  practical  scalability  is  constrained  by  the  memory-bandwidth  bottlenecks  inherent  to  message-passing  operations.  Our  compute-optimal  analysis  indicates  that  as  compute  budgets  increase,  the  optimal  allocation  strategy  consistently  favors  increasing  training  duration  over  model  size.  Additionally,  we  identify  heterogeneity  in  variable-specific  scaling  behavior,  implying  that  overall  weighted  loss  provides  only  a  rough  indicator  of  model  performance.  Finally,  our  results  demonstrate  that  superior  validation  loss  scaling  does  not  guarantee  efficient  compute  utilization.  This  is  starkly  illustrated  by  Aurora  achieving  approximately  36×  higher  hardware  utilization  than  GraphCast,  underscoring  the  impact  of  engineering  optimizations  on  practical  deployment.",
+      "section": "6. Conclusion",
+      "page": 8
+    },
+    {
+      "bid": "b137",
+      "kind": "text",
+      "text": "We  suggest  that  future  weather  models  should  prioritize  wider  architectures  and  larger  training  datasets  to  maximize  predictive  performance.",
+      "section": "6. Conclusion",
+      "page": 8
+    },
+    {
+      "bid": "b138",
+      "kind": "text",
+      "text": "Software  and  Data",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b139",
+      "kind": "text",
+      "text": "The  source  code  for  our  experiments  is  available  at  https://github.com/spcl/  scaling-laws-weather-model.  The  dataset  we  use  is  ERA5  (Hersbach  et  al.,  2020)  provided  through  WeatherBench  2  (Rasp  et  al.,  2024).",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b140",
+      "kind": "text",
+      "text": "Acknowledgements",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b141",
+      "kind": "text",
+      "text": "This  work  was  supported  by  the  WeatherGenerator  project  (grant  agreement  No.  101187947),  the  ERC  PSAP  project  (grant  agreement  No.  101002047),  and  under  project  ID  a01  and  a122  as  part  of  the  Swiss  AI  Initiative,  through  a  grant  from  the  ETH  Domain  and  computational  resources  provided  by  the  Swiss  National  Supercomputing  Centre  (CSCS)  under  the  Alps  infrastructure.",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b142",
+      "kind": "text",
+      "text": "The  authors  would  like  to  thank  Yun  Cheng,  Firat  Ozdemir,  and  Salman  Mohebi  for  their  work  on  the  Aurora  trainer  implementation,  and  Joel  Oskarsson  for  his  constructive  feedback  and  comments  on  the  manuscript.",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b143",
+      "kind": "text",
+      "text": "Impact  Statement",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b144",
+      "kind": "text",
+      "text": "This  paper  presents  work  whose  goal  is  to  advance  the  field  of  Machine  Learning,  particularly  its  applications  to  datadriven  weather  modeling.  Our  study  aims  to  improve  understanding  of  how  scaling  behavior  influences  model  performance  and  computational  efficiency  in  large-scale  Earth  system  prediction.  By  bridging  advances  in  machine  learning  with  atmospheric  science,  we  hope  to  contribute  to  the  development  of  more  accurate,  efficient,  and  accessible  weather  forecasting  systems.  There  are  many  potential  societal  consequences  of  our  work,  including  improved  preparedness  for  extreme  events  and  better  resource  management.",
+      "section": "6. Conclusion",
+      "page": 9
+    },
+    {
+      "bid": "b145",
+      "kind": "heading",
+      "text": "References",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b146",
+      "kind": "text",
+      "text": "Bauer,  P.,  Dueben,  P.  D.,  Hoefler,  T.,  Quintino,  T.,  Schulthess,  T.  C.,  and  Wedi,  N.  P.  The  digital  revolution  of  earth-system  science.  Nature  Computational  Science,  1(2):104–113,  2021.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b147",
+      "kind": "text",
+      "text": "Ben  Bouallegue,  Z.,  Clare,  M.  C.,  Magnusson,  L.,  Gascon,  E.,  Maier-Gerber,  M.,  Janouˇsek,  M.,  Rodwell,  M.,  Pinault,  F.,  Dramsch,  J.  S.,  Lang,  S.  T.,  et  al.  The  rise  of  data-driven  weather  forecasting:  A  first  statistical  assessment  of  machine  learning–based  weather  forecasts  in  an  operational-like  context.  Bulletin  of  the  American  Meteorological  Society,  105(6):E864–E883,  2024.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b148",
+      "kind": "text",
+      "text": "Bi,  K.,  Xie,  L.,  Zhang,  H.,  Chen,  X.,  Gu,  X.,  and  Tian,  Q.  Accurate  medium-range  global  weather  forecasting  with  3d  neural  networks.  Nature,  619(7970):533–538,  2023.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b149",
+      "kind": "text",
+      "text": "Bodnar,  C.,  Bruinsma,  W.  P.,  Lucic,  A.,  Stanley,  M.,  Brandstetter,  J.,  Garvan,  P.,  Riechert,  M.,  Weyn,  J.,  Dong,  H.,  Vaughan,  A.,  et  al.  Aurora:  A  foundation  model  of  the  atmosphere.  arXiv  preprint  arXiv:2405.13063,  1(8),  2024.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b150",
+      "kind": "text",
+      "text": "Bonev,  B.,  Kurth,  T.,  Hundt,  C.,  Pathak,  J.,  Baust,  M.,  Kashinath,  K.,  and  Anandkumar,  A.  Spherical  fourier  neural  operators:  Learning  stable  dynamics  on  the  sphere.  In  International  conference  on  machine  learning,  pp.  2806–  2823.  PMLR,  2023.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b151",
+      "kind": "text",
+      "text": "Brown,  T.,  Mann,  B.,  Ryder,  N.,  Subbiah,  M.,  Kaplan,  J.  D.,  Dhariwal,  P.,  Neelakantan,  A.,  Shyam,  P.,  Sastry,  G.,  Askell,  A.,  et  al.  Language  models  are  few-shot  learners.  Advances  in  neural  information  processing  systems,  33:  1877–1901,  2020.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b152",
+      "kind": "text",
+      "text": "Chen,  K.,  Han,  T.,  Gong,  J.,  Bai,  L.,  Ling,  F.,  Luo,  J.-J.,  Chen,  X.,  Ma,  L.,  Zhang,  T.,  Su,  R.,  et  al.  Fengwu:  Pushing  the  skillful  global  medium-range  weather  forecast  beyond  10  days  lead.  arXiv  preprint  arXiv:2304.02948,  2023a.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b153",
+      "kind": "text",
+      "text": "Chen,  L.,  Zhong,  X.,  Zhang,  F.,  Cheng,  Y.,  Xu,  Y.,  Qi,  Y.,  and  Li,  H.  Fuxi:  a  cascade  machine  learning  forecasting  system  for  15-day  global  weather  forecast.  npj  climate  and  atmospheric  science,  6(1):190,  2023b.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b154",
+      "kind": "text",
+      "text": "Couairon,  G.,  Singh,  R.,  Charantonis,  A.,  Lessig,  C.,  and  Monteleoni,  C.  Archesweathergen:  Skillful  and  computeefficient  probabilistic  weather  forecasting  with  machine  learning.  Science  Advances,  12(17):eadx2372,  2026.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b155",
+      "kind": "text",
+      "text": "Deng,  W.  and  Rao,  J.  Mega:  More  efficient  graph  attention  for  gnns.  In  2024  IEEE  44th  International  Conference  on  Distributed  Computing  Systems  (ICDCS),  pp.  71–81.  IEEE,  2024.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b156",
+      "kind": "text",
+      "text": "ECMWF  Lab.  ai-models:  Run  ai-based  weather  forecasting  models  with  ecmwf  data,  2024.  URL  https://  github.com/ecmwf-lab/ai-models.  GitHub  repository.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b157",
+      "kind": "text",
+      "text": "Glorot,  X.  and  Bengio,  Y.  Understanding  the  difficulty  of  training  deep  feedforward  neural  networks.  In  Proceedings  of  the  thirteenth  international  conference  on  artificial  intelligence  and  statistics,  pp.  249–256.  JMLR  Workshop  and  Conference  Proceedings,  2010.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b158",
+      "kind": "text",
+      "text": "Han,  T.,  Guo,  S.,  Ling,  F.,  Chen,  K.,  Gong,  J.,  Luo,  J.,  Gu,  J.,  Dai,  K.,  Ouyang,  W.,  and  Bai,  L.  Fengwu-ghr:  Learning  the  kilometer-scale  medium-range  global  weather  forecasting.  arXiv  preprint  arXiv:2402.00059,  2024.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b159",
+      "kind": "text",
+      "text": "He,  K.,  Zhang,  X.,  Ren,  S.,  and  Sun,  J.  Delving  deep  into  rectifiers:  Surpassing  human-level  performance  on  imagenet  classification.  In  Proceedings  of  the  IEEE  international  conference  on  computer  vision,  pp.  1026–1034,  2015.",
+      "section": "References",
+      "page": 9
+    },
+    {
+      "bid": "b160",
+      "kind": "text",
+      "text": "Hernandez,  D.,  Kaplan,  J.,  Henighan,  T.,  and  McCandlish,  S.  Scaling  laws  for  transfer.  arXiv  preprint  arXiv:2102.01293,  2021.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b161",
+      "kind": "text",
+      "text": "Hersbach,  H.,  Bell,  B.,  Berrisford,  P.,  Hirahara,  S.,  Hor´anyi,  A.,  Mu˜noz-Sabater,  J.,  Nicolas,  J.,  Peubey,  C.,  Radu,  R.,  Schepers,  D.,  et  al.  The  era5  global  reanalysis.  Quarterly  journal  of  the  royal  meteorological  society,  146(730):  1999–2049,  2020.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b162",
+      "kind": "text",
+      "text": "Hoffmann,  J.,  Borgeaud,  S.,  Mensch,  A.,  Buchatskaya,  E.,  Cai,  T.,  Rutherford,  E.,  de  Las  Casas,  D.,  Hendricks,  L.  A.,  Welbl,  J.,  Clark,  A.,  Hennigan,  T.,  Noland,  E.,  Millican,  K.,  van  den  Driessche,  G.,  Damoc,  B.,  Guy,  A.,  Osindero,  S.,  Simonyan,  K.,  Elsen,  E.,  Vinyals,  O.,  Rae,  J.  W.,  and  Sifre,  L.  Training  compute-optimal  large  language  models.  In  Proceedings  of  the  36th  International  Conference  on  Neural  Information  Processing  Systems.  Curran  Associates  Inc.,  2022.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b163",
+      "kind": "text",
+      "text": "Kaplan,  J.,  McCandlish,  S.,  Henighan,  T.,  Brown,  T.  B.,  Chess,  B.,  Child,  R.,  Gray,  S.,  Radford,  A.,  Wu,  J.,  and  Amodei,  D.  Scaling  laws  for  neural  language  models.  arXiv  preprint  arXiv:2001.08361,  2020.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b164",
+      "kind": "text",
+      "text": "Lam,  R.,  Sanchez-Gonzalez,  A.,  Willson,  M.,  Wirnsberger,  P.,  Fortunato,  M.,  Alet,  F.,  Ravuri,  S.,  Ewalds,  T.,  EatonRosen,  Z.,  Hu,  W.,  et  al.  Learning  skillful  medium-range  global  weather  forecasting.  Science,  382(6677):1416–  1421,  2023.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b165",
+      "kind": "text",
+      "text": "Lang,  S.,  Alexe,  M.,  Chantry,  M.,  Dramsch,  J.,  Pinault,  F.,  Raoult,  B.,  Clare,  M.  C.,  Lessig,  C.,  Maier-Gerber,  M.,  Magnusson,  L.,  et  al.  Aifs–ecmwf’s  data-driven  forecasting  system.  arXiv  preprint  arXiv:2406.01465,  2024.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b166",
+      "kind": "text",
+      "text": "Li,  M.,  Kudugunta,  S.,  and  Zettlemoyer,  L.  (mis)fitting  scaling  laws:  A  survey  of  scaling  law  fitting  techniques  in  deep  learning.  In  The  Thirteenth  International  Conference  on  Learning  Representations,  2025.  URL  https:  //openreview.net/forum?id=xI71dsS3o4.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b167",
+      "kind": "text",
+      "text": "Li,  Q.,  Han,  Z.,  and  Wu,  X.-M.  Deeper  insights  into  graph  convolutional  networks  for  semi-supervised  learning.  In  Proceedings  of  the  AAAI  conference  on  artificial  intelligence,  volume  32,  2018.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b168",
+      "kind": "text",
+      "text": "Lorenz,  E.  N.  The  predictability  of  a  flow  which  possesses  many  scales  of  motion.  Tellus,  21(3):289–307,  1969.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b169",
+      "kind": "text",
+      "text": "Neumann,  O.  and  Gros,  C.  Scaling  laws  for  a  multiagent  reinforcement  learning  model.  arXiv  preprint  arXiv:2210.00849,  2022.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b170",
+      "kind": "text",
+      "text": "Nguyen,  T.,  Shah,  R.,  Bansal,  H.,  Arcomano,  T.,  Maulik,  R.,  Kotamarthi,  V.,  Foster,  I.,  Madireddy,  S.,  and  Grover,  A.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b171",
+      "kind": "text",
+      "text": "Scaling  transformer  neural  networks  for  skillful  and  reliable  medium-range  weather  forecasting.  In  Globerson,  A.,  Mackey,  L.,  Belgrave,  D.,  Fan,  A.,  Paquet,  U.,  Tomczak,  J.,  and  Zhang,  C.  (eds.),  Advances  in  Neural  Information  Processing  Systems,  volume  37,  pp.  68740–68771.  Curran  Associates,  Inc.,  2024.  doi:  10.52202/079017-2196.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b172",
+      "kind": "text",
+      "text": "NVIDIA  Corporation.  NVIDIA  H100  Tensor  Core  GPU  datasheet,  2022.  URL  https://www.nvidia.com/  en-us/data-center/h100/.  Accessed:  2024-0520.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b173",
+      "kind": "text",
+      "text": "Ozdemir,  F.,  Cheng,  Y.,  Mohebi,  S.,  Lehmann,  F.,  Adamov,  S.,  Zhang,  Z.,  Trentini,  L.,  Grund,  D.,  Fuhrer,  O.,  Hoefler,  T.,  et  al.  Earth  system  foundation  model  (esfm):  A  unified  framework  for  heterogeneous  data  integration  and  forecasting.  arXiv  preprint  arXiv:2605.00850,  2026.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b174",
+      "kind": "text",
+      "text": "Pathak,  J.,  Subramanian,  S.,  Harrington,  P.,  Raja,  S.,  Chattopadhyay,  A.,  Mardani,  M.,  Kurth,  T.,  Hall,  D.,  Li,  Z.,  Azizzadenesheli,  K.,  et  al.  Fourcastnet:  A  global  data-driven  high-resolution  weather  model  using  adaptive  fourier  neural  operators.  arXiv  preprint  arXiv:2202.11214,  2022.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b175",
+      "kind": "text",
+      "text": "Price,  I.,  Sanchez-Gonzalez,  A.,  Alet,  F.,  Andersson,  T.  R.,  El-Kadi,  A.,  Masters,  D.,  Ewalds,  T.,  Stott,  J.,  Mohamed,  S.,  Battaglia,  P.,  et  al.  Gencast:  Diffusion-based  ensemble  forecasting  for  medium-range  weather.  arXiv  preprint  arXiv:2312.15796,  2023.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b176",
+      "kind": "text",
+      "text": "Radford,  A.,  Wu,  J.,  Child,  R.,  Luan,  D.,  Amodei,  D.,  and  Sutskever,  I.  Language  models  are  unsupervised  multitask  learners,  2019.  URL  https://cdn.openai.  com/better-language-models/language_  models_are_unsupervised_multitask_  learners.pdf.  OpenAI  blog.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b177",
+      "kind": "text",
+      "text": "Rasp,  S.,  Hoyer,  S.,  Merose,  A.,  Langmore,  I.,  Battaglia,  P.,  Russell,  T.,  Sanchez-Gonzalez,  A.,  Yang,  V.,  Carver,  R.,  Agrawal,  S.,  et  al.  Weatherbench  2:  A  benchmark  for  the  next  generation  of  data-driven  global  weather  models.  Journal  of  Advances  in  Modeling  Earth  Systems,  16(6):  e2023MS004019,  2024.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b178",
+      "kind": "text",
+      "text": "Villalobos,  P.  Scaling  laws  literature  review.  Published  online  at  epochai.org,  2023.  URL  https://epoch.ai/  blog/scaling-laws-literature-review.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b179",
+      "kind": "text",
+      "text": "Von  Oswald,  J.,  Niklasson,  E.,  Randazzo,  E.,  Sacramento,  J.,  Mordvintsev,  A.,  Zhmoginov,  A.,  and  Vladymyrov,  M.  Transformers  learn  in-context  by  gradient  descent.  In  International  Conference  on  Machine  Learning,  pp.  35151–35174.  PMLR,  2023.",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b180",
+      "kind": "text",
+      "text": "Wu,  F.,  Souza,  A.,  Zhang,  T.,  Fifty,  C.,  Yu,  T.,  and  Weinberger,  K.  Simplifying  graph  convolutional  networks.  In",
+      "section": "References",
+      "page": 10
+    },
+    {
+      "bid": "b181",
+      "kind": "text",
+      "text": "International  conference  on  machine  learning,  pp.  6861–  6871.  Pmlr,  2019.",
+      "section": "References",
+      "page": 11
+    },
+    {
+      "bid": "b182",
+      "kind": "text",
+      "text": "Yang,  G.,  Hu,  E.,  Babuschkin,  I.,  Sidor,  S.,  Liu,  X.,  Farhi,  D.,  Ryder,  N.,  Pachocki,  J.,  Chen,  W.,  and  Gao,  J.  Tuning  large  neural  networks  via  zero-shot  hyperparameter  transfer.  In  Ranzato,  M.,  Beygelzimer,  A.,  Dauphin,  Y.,  Liang,  P.,  and  Vaughan,  J.  W.  (eds.),  Advances  in  Neural  Information  Processing  Systems,  volume  34,  pp.  17084–17097.  Curran  Associates,  Inc.,  2021.",
+      "section": "References",
+      "page": 11
+    },
+    {
+      "bid": "b183",
+      "kind": "text",
+      "text": "Zhai,  X.,  Kolesnikov,  A.,  Houlsby,  N.,  and  Beyer,  L.  Scaling  vision  transformers.  In  Proceedings  of  the  IEEE/CVF  conference  on  computer  vision  and  pattern  recognition,  pp.  12104–12113,  2022.",
+      "section": "References",
+      "page": 11
+    },
+    {
+      "bid": "b184",
+      "kind": "text",
+      "text": "Zhang,  F.,  Sun,  Y.  Q.,  Magnusson,  L.,  Buizza,  R.,  Lin,  S.-J.,  Chen,  J.-H.,  and  Emanuel,  K.  What  is  the  predictability  limit  of  midlatitude  weather?  Journal  of  the  Atmospheric  Sciences,  76(4):1077–1091,  2019.",
+      "section": "References",
+      "page": 11
+    },
+    {
+      "bid": "b185",
+      "kind": "heading",
+      "text": "A.  Training  Implementation",
+      "section": "A. Training Implementation",
+      "page": 12
+    },
+    {
+      "bid": "b186",
+      "kind": "text",
+      "text": "All  models  in  this  work  are  implemented  with  PyTorch  or  JAX  backends.  To  ensure  reproducibility,  we  containerize  the  environment  setup  with  Dockerfiles  specifying  CUDA,  NCCL,  and  model-specific  dependencies.  For  GraphCast,  we  adopt  the  official  JAX  implementation  from  Google  DeepMind2,  but  find  that  significant  debugging  and  reimplementation  of  the  training  pipeline  are  required.  In  particular,  we  replace  the  Colab-based  demonstration  with  a  full  Python  script,  add  explicit  gradient  all-reduce,  checkpointing  with  optimizer  state,  and  support  for  multi-node  training.  Aurora  is  based  on  the  official  Microsoft  implementation3,  but  we  use  a  re-implementation4  of  the  training  loop  in  PyTorch  Lightning  and  a  new  stateful  dataloader  to  enable  flexible  checkpointing  and  reliable  resumption  (Ozdemir  et  al.,  2026).  Pangu  relies  on  a  PyTorch  reimplementation5,  with  its  earlier  pseudo-code  version  (Bi  et  al.,  2023)6  consulted  but  not  sufficient  for  reproducibility.  To  ensure  experimental  consistency,  we  use  the  same  stateful  dataloader  as  Aurora  that  supports  mid-epoch  resumption,  alongside  modifications  for  distributed  training.  SFNO  is  reproduced  using  NVIDIA’s  Makani  repository7;  although  the  base  implementation  is  stable,  we  re-implement  its  dataloader  in  PyTorch  to  ensure  statefulness  and  consistency  with  the  other  models.  AIFS  is  provided  in  Anemoi  package8  from  ECMWF.",
+      "section": "A. Training Implementation",
+      "page": 12
+    },
+    {
+      "bid": "b187",
+      "kind": "text",
+      "text": "We  developed  a  unified  data  pipeline  across  all  models  using  ERA5  reanalysis  data  in  Zarr  format.  Following  WeatherBench  (Rasp  et  al.,  2024)  conventions,  we  use  a  6-hour  timestep  and  restrict  the  training  set  to  the  0,  6,  12,  and  18  UTC  hours  of  each  day.  This  choice  balances  temporal  coverage  with  computational  feasibility  while  ensuring  comparability  across  models.",
+      "section": "A. Training Implementation",
+      "page": 12
+    },
+    {
+      "bid": "b188",
+      "kind": "text",
+      "text": "Checkpointing  is  implemented  in  all  models  to  save  both  parameters  and  optimizer  states  at  regular  intervals.  All  PyTorchbased  models  (Aurora,  AIFS,  Pangu,  SFNO)  require  custom  stateful  dataloaders  or  saving  the  index  of  used  data  batches  to  support  reliable  checkpointing,  while  GraphCast’s  JAX  pipeline  demands  a  full  reimplementation  of  training  to  achieve  consistent  multi-node  behavior.",
+      "section": "A. Training Implementation",
+      "page": 12
+    },
+    {
+      "bid": "b189",
+      "kind": "text",
+      "text": "To  explore  scaling  behavior,  models  are  modified  in  width  and  depth,  while  holding  other  factors  constant.  For  GraphCast,  we  vary  latent  size  and  message-passing  steps.  For  Aurora,  we  systematically  adjust  width  and  depth  for  every  layer  in  the  encoder  and  decoder  of  the  Swin  Transformer  backbone.  For  Pangu,  we  modify  width  and  depth  within  the  constraints  of  the  official  implementation,  which  splits  surface  and  upper-air  variables.  For  SFNO,  we  change  the  embedding  dimension  and  number  of  operator  layers.  For  AIFS,  we  vary  the  latent  size  as  width,  and  the  number  of  transformer  blocks  in  the  Transformer  backbone  as  depth.",
+      "section": "A. Training Implementation",
+      "page": 12
+    },
+    {
+      "bid": "b190",
+      "kind": "heading",
+      "text": "B.  Training  Configuration  and  Hyperparameter  Tuning",
+      "section": "B. Training Configuration and Hyperparameter Tuning",
+      "page": 12
+    },
+    {
+      "bid": "b191",
+      "kind": "text",
+      "text": "To  ensure  transparency  and  reproducibility,  we  provide  full  details  regarding  our  training  configurations  and  hyperparameter  sweeps.  All  models  were  trained  using  Distributed  Data  Parallel  (DDP)  with  either  Adam  or  AdamW  optimizers.",
+      "section": "B. Training Configuration and Hyperparameter Tuning",
+      "page": 12
+    },
+    {
+      "bid": "b192",
+      "kind": "heading",
+      "text": "B.1.  Training  Configuration  Summary",
+      "section": "B.1. Training Configuration Summary",
+      "page": 12
+    },
+    {
+      "bid": "b193",
+      "kind": "text",
+      "text": "Table  3  summarizes  the  final  hyperparameter  configurations  used  for  our  experiments.",
+      "section": "B.1. Training Configuration Summary",
+      "page": 12
+    },
+    {
+      "bid": "b194",
+      "kind": "text",
+      "text": "Regarding  model  weights,  we  utilize  default  initialization  strategies,  which  vary  by  models:  SFNO  uses  a  custom  scaled  normal  approach,  while  AIFS  and  GraphCast  rely  on  their  respective  framework  defaults  (PyTorch  and  JAX/Haiku).  Pangu  applies  a  uniform  truncated  normal  initialization,  and  Aurora  utilizes  a  mixed  strategy  of  Kaiming  (He  et  al.,  2015)  and  Xavier  (Glorot  &  Bengio,  2010)  uniform  distributions,  depending  on  the  layer  type.",
+      "section": "B.1. Training Configuration Summary",
+      "page": 12
+    },
+    {
+      "bid": "b195",
+      "kind": "heading",
+      "text": "B.2.  Hyperparameter  Sweep  Details",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 12
+    },
+    {
+      "bid": "b196",
+      "kind": "text",
+      "text": "We  conducted  targeted  hyperparameter  sweeps  for  each  weather  model  as  follows:",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 12
+    },
+    {
+      "bid": "b197",
+      "kind": "text",
+      "text": "2https://github.com/google-deepmind/graphcast  3https://github.com/microsoft/aurora  4https://github.com/swiss-ai/ESFM  5https://github.com/zhaoshan2/pangu-pytorch  6https://github.com/198808xc/Pangu-Weather  7https://github.com/NVIDIA/makani  8https://github.com/ecmwf/anemoi-core",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 12
+    },
+    {
+      "bid": "b198",
+      "kind": "table",
+      "text": "                   Table 3. Training configurations for all models.\n\nModel       Optimizer   Learning rate         Betas        Parallelization   Batch size\n                                  −4\nAurora       AdamW         5 × 10          (0.9, 0.999)          DDP            16\nGraphCast     Adam         1 × 10−4        (0.9, 0.999)          DDP            16\nPangu         Adam         5 × 10−4        (0.9, 0.999)          DDP             4\nSFNO         AdamW         1 × 10−4         (0.9, 0.95)          DDP            16\nAIFS         AdamW         1 × 10−4         (0.9, 0.95)          DDP            16",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13,
+      "label": "Table 3"
+    },
+    {
+      "bid": "b199",
+      "kind": "text",
+      "text": "•  Aurora:  We  swept  learning  rates  of  3  ×  10−6,  1.2  ×  10−5,  3  ×  10−5,  1  ×  10−4,  and  5  ×  10−4,  as  well  as  batch  sizes  of  16  and  32  (at  5  ×  10−4),  evaluated  over  one  6-hour  rollout  step  for  more  than  3000  steps.  By  following  the  original  paper  for  settings  such  as  linear  warmup  and  patch  size  of  4  for  Swin  Transformer,  5  ×  10−4  provided  a  balance  between  the  rate  of  loss  reduction  and  training  stability.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b200",
+      "kind": "text",
+      "text": "•  AIFS:  Following  the  original  scaling  rules,  we  used  a  local  learning  rate  of  6.25  ×  10−6,  yielding  an  effective  learning  rate  of  1  ×  10−4  for  a  batch  size  of  16.  We  additionally  evaluated  Maximal  Update  Parametrization  (µP)  (Yang  et  al.,  2021)  on  the  largest  model  (width  1024)  with  an  adjusted  rate  of  0.707  ×  10−4  over  more  than  3000  training  steps  (corresponding  to  over  40  TB  of  dataset  size),  but  observed  consistently  degraded  validation  loss  curves.  Furthermore,  the  1  ×  10−4  effective  rate  caused  loss  spikes  on  the  largest  model,  confirming  we  were  operating  near  the  maximum  stable  boundary.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b201",
+      "kind": "text",
+      "text": "•  GraphCast:  While  the  original  paper  utilized  1  ×  10−3,  we  swept  1  ×  10−4,  3  ×  10−4,  and  1  ×  10−3  for  our  batch  size  of  16.  Rates  of  1  ×  10−3  and  3  ×  10−4  were  unstable  and  diverged  early  (between  1000–2000  steps);  consequently,  we  scaled  down  to  1  ×  10−4,  which  stabilized  the  loss  curve.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b202",
+      "kind": "text",
+      "text": "•  Pangu:  We  tested  the  learning  rate  of  5  ×  10−4  specified  from  the  original  paper  for  a  batch  size  of  4.  Under  this  configuration,  the  validation  loss  exhibited  a  steady  downward  trend  throughout  the  training  process,  rendering  further  hyperparameter  ablations  unnecessary.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b203",
+      "kind": "text",
+      "text": "•  SFNO:  We  swept  a  range  of  learning  rates  of  1  ×  10−5,  1  ×  10−4,  and  the  original  paper’s  1  ×  10−3  for  a  batch  size  of  16.  The  original  1  ×  10−3  proved  unstable  for  our  setup,  while  1  ×  10−4  provided  the  best  downward  trend  without  instability.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b204",
+      "kind": "text",
+      "text": "Finally,  we  note  that  exhaustive  hyperparameter  grid  searches  are  computationally  prohibitive  at  this  scale.  Moreover,  we  observed  that  training  these  weather  models  is  sensitive  to  the  learning  rate.  Excessive  rates  resulted  in  validation  loss  divergence  even  when  training  loss  remained  stable.  Furthermore,  tuning  heuristics  derived  for  Large  Language  Models  (such  as  µP)  do  not  directly  transfer,  as  fitting  continuous  weather  data  differs  from  predicting  discrete  text  tokens.  Compounding  this,  each  weather  model  exhibits  different  hyperparameter  preferences,  requiring  configurations  tailored  to  their  original  papers.  Nevertheless,  our  empirical  tuning  achieved  stable  training  dynamics  with  a  consistently  decreasing  validation  loss  across  the  evaluated  models.",
+      "section": "B.2. Hyperparameter Sweep Details",
+      "page": 13
+    },
+    {
+      "bid": "b205",
+      "kind": "heading",
+      "text": "C.  Compute  Accounting",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b206",
+      "kind": "text",
+      "text": "Training  compute  is  calculated  as:",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b207",
+      "kind": "text",
+      "text": "C(model)  =  FLOPs/steptrain(model)  ×  #steps,",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b208",
+      "kind": "text",
+      "text": "For  GraphCast,  at  multi-mesh  level  ℓ,  let  the  grid  have  Ng  nodes,  the  mesh  Nm(ℓ)  nodes,  and  the  multilevel  structure  Em(ℓ)  edges.  Let  the  model  width  be  W,  and  let  there  be  S  message  passing  steps,  which  is  the  depth  in  model  shape.",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b209",
+      "kind": "text",
+      "text": "Grid→Mesh  projection  applies  linear  maps  to  grid  nodes,  mesh  nodes,  and  edges.  Each  linear  map  has  terms  linear  and  quadratic  in  W,  and  multiplies  with  the  number  of  elements.  With  multiply-add  counted  as  2  FLOPs:",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b210",
+      "kind": "text",
+      "text": "FLOPsfwd  G2M  =  2  h  (4W  +  2W  2)Ng  +  (4W  +  3W  2)Nm(ℓ)  +  (4W  +  4W  2)Em(ℓ)  i  .",
+      "section": "C. Compute Accounting",
+      "page": 13
+    },
+    {
+      "bid": "b211",
+      "kind": "text",
+      "text": "The  mesh  GNN  repeats  S  message  passing  steps  ,  each  updating  nodes  and  edges  with  parameters  scaling  linearly  and  quadratically  in  W:  FLOPsfwd  Mesh  =  2S  h  (4W  +  3W  2)Nm(ℓ)  +  (4W  +  4W  2)Em(ℓ)  i  .",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b212",
+      "kind": "text",
+      "text": "Mesh→Grid  projection  reverses  the  process:",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b213",
+      "kind": "text",
+      "text": "FLOPsfwd  M2G  =  2  h  (4W  +  2W  2)Nm(ℓ)  +  (4W  +  3W  2)Ng  +  (12W  +  4W  2)Em(ℓ)  i  .",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b214",
+      "kind": "text",
+      "text": "The  total  forward  FLOPs  are  the  sum  of  these  three  terms;  training  FLOPs  are  three  times  this.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b215",
+      "kind": "text",
+      "text": "For  Aurora,  let  the  spatial  grid  be  H  ×  L,  patch  size  p,  and  effective  channel  count  C.  The  token  count  before  windowing  is",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b216",
+      "kind": "text",
+      "text": "n  =  C  ·  (H/p)  ·  (L/p).",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b217",
+      "kind": "text",
+      "text": "Each  Swin  block  has  window  size  w,  number  of  windows  nw  =  ⌈n/w⌉,  model  width  W,  and  h  heads  with  per-head  width  W/h.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b218",
+      "kind": "text",
+      "text": "Self-attention  consists  of  QKV  projection,  query–key  multiplication,  softmax,  attention–value  multiplication,  and  output  projection:  FLOPsfwd  attn  =  2nW(3W)  +  2nwh  (w  W",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b219",
+      "kind": "text",
+      "text": "h  w)  +  5nwhw2  +  2nwh  (w2  W",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b220",
+      "kind": "text",
+      "text": "h  )  +  2nW  2.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b221",
+      "kind": "text",
+      "text": "The  MLP  expands  hidden  size  by  a  factor  r  =  4:",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b222",
+      "kind": "text",
+      "text": "FLOPsfwd  mlp  =  2nW(rW)  +  6n(rW)  +  2n(rW)W.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b223",
+      "kind": "text",
+      "text": "Two  LayerNorms  per  block  contribute  FLOPsfwd  norm  =  10nW.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b224",
+      "kind": "text",
+      "text": "Stage  transitions  and  patch  embedding/recovery  use",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b225",
+      "kind": "text",
+      "text": "FLOPsfwd  proj  =  2nstageWinWout  +  5nstageWin.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b226",
+      "kind": "text",
+      "text": "Summing  across  encoder,  backbone,  and  decoder  depths  yields  forward  FLOPs;  training  FLOPs  are  three  times  forward.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b227",
+      "kind": "text",
+      "text": "For  Pangu,  a  four-stage  Swin  Transformer,  stage  s  has  ns  tokens,  model  width  Ws,  and  hs  heads  with  head  width  Ws/hs.  The  spatial  grid  at  input  is  H  ×  L,  with  downsampling  and  upsampling  stages  reducing  and  restoring  token  counts.  With  window  size  w,  one  block  in  stage  s  has  attention",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b228",
+      "kind": "text",
+      "text": "hs  w)  +  5⌈ns/w⌉hsw2  +  2⌈ns/w⌉hs(w2  Ws",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b229",
+      "kind": "text",
+      "text": "FLOPsfwd  attn,s  =  2nsWs(3Ws)  +  2⌈ns/w⌉hs(w  Ws",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b230",
+      "kind": "text",
+      "text": "hs  )  +  2nsW  2  s  ,",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b231",
+      "kind": "text",
+      "text": "MLP  FLOPsfwd  mlp,s  =  2nsWs(4Ws)  +  6ns(4Ws)  +  2ns(4Ws)Ws,",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b232",
+      "kind": "text",
+      "text": "and  normalization  FLOPsfwd  norm,s  =  10nsWs.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b233",
+      "kind": "text",
+      "text": "Transitions  between  stages  (down  or  up)  are  linear  projections:",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b234",
+      "kind": "text",
+      "text": "FLOPsfwd  proj  =  2ninWinWout  +  5ninWin.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b235",
+      "kind": "text",
+      "text": "Patch  embedding  and  recovery  follow  the  same  form.  Summing  across  the  four  stages  and  two  transitions  gives  forward  FLOPs;  training  FLOPs  are  three  times  forward.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b236",
+      "kind": "text",
+      "text": "For  SFNO,  the  encoder  maps  C  channels  to  width  W  with  Conv–GELU–Conv:",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b237",
+      "kind": "text",
+      "text": "FLOPsfwd  enc  =  2CWHhiWhi  +  6WHhiWhi  +  2W  2HhiWhi.",
+      "section": "C. Compute Accounting",
+      "page": 14
+    },
+    {
+      "bid": "b238",
+      "kind": "text",
+      "text": "A  Fourier  block  at  low  resolution  applies  normalization,  spherical  transforms,  spectral  multiplication,  and  an  MLP.  With  constant  α  for  transform  complexity:",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b239",
+      "kind": "text",
+      "text": "FLOPsfwd  block  =  5WHloWlo  +  αWHloWlo  log2  max(Hlo,  Wlo)",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b240",
+      "kind": "text",
+      "text": "+W  2ℓmaxmmax  +  αWHloWlo  log2  max(Hlo,  Wlo)",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b241",
+      "kind": "text",
+      "text": "+  \u0000  2W(2W)HloWlo  +  6(2W)HloWlo  +  2(2W)WHloWlo  \u0001  .",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b242",
+      "kind": "text",
+      "text": "The  decoder  maps  back  to  C  channels:",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b243",
+      "kind": "text",
+      "text": "FLOPsfwd  dec  =  2W  2HhiWhi  +  6WHhiWhi  +  2WCHhiWhi.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b244",
+      "kind": "text",
+      "text": "If  a  skip  is  used,  add  2C2HhiWhi.  Summing  encoder,  blocks,  and  decoder  gives  forward  FLOPs;  training  FLOPs  are  three  times  forward.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b245",
+      "kind": "text",
+      "text": "For  AIFS,  let  the  data  grid  have  Ng  nodes  and  the  hidden  (reduced)  graph  have  Nh  nodes.  Let  Eenc  denote  encoder  edges  (grid→hidden)  and  Edec  decoder  edges  (hidden→grid).  Let  W  be  the  model  width,  D  the  processor  depth  (number  of  transformer  layers),  and  r  =  4  the  MLP  expansion  ratio.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b246",
+      "kind": "text",
+      "text": "The  encoder  projects  grid  nodes  to  hidden  nodes  via  graph  attention.  Node  embeddings  transform  input  channels  C  to  width  W,  and  edge  features  of  dimension  de  are  projected  similarly:",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b247",
+      "kind": "text",
+      "text": "FLOPsfwd  enc  =  2  h  CWNg  +  12WNh  +  deWEenc  +  4W  2Ng  +  3W  2Nh  +  WEenc  +  2rW  2Nh  i  .",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b248",
+      "kind": "text",
+      "text": "The  processor  applies  D  transformer  layers  on  the  hidden  graph.  Each  layer  performs  self-attention  (Q,  K,  V  projections  without  bias,  output  projection  with  bias)  and  an  MLP:",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b249",
+      "kind": "text",
+      "text": "FLOPsfwd  proc  =  2D  h  4W  2Nh  +  W  N  2  h  16  +  2rW  2Nh  +  4WNh  i  ,",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b250",
+      "kind": "text",
+      "text": "where  the  attention  term  uses  a  sparsity  factor  reflecting  the  graph  structure.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b251",
+      "kind": "text",
+      "text": "The  decoder  projects  hidden  nodes  back  to  grid  nodes,  mirroring  the  encoder  but  with  reversed  edge  direction:",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b252",
+      "kind": "text",
+      "text": "FLOPsfwd  dec  =  2  h  CWNg  +  deWEdec  +  2W  2Nh  +  3W  2Ng  +  WEdec  +  2rW  2Ng  +  CoutWNg  i  .",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b253",
+      "kind": "text",
+      "text": "The  total  forward  FLOPs  are  FLOPsfwd  AIFS  =  FLOPsfwd  enc  +  FLOPsfwd  proc  +  FLOPsfwd  dec  ;",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b254",
+      "kind": "text",
+      "text": "training  FLOPs  are  three  times  forward.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b255",
+      "kind": "text",
+      "text": "For  AIFS,  the  dominant  compute  lies  in  the  decoder  due  to  the  asymmetric  graph  structure:  Ng  ≫Nh  (e.g.,  542,080  vs.  10,944),  meaning  decoder  operations  on  grid  nodes  far  exceed  processor  operations  on  hidden  nodes.  This  contrasts  with  GraphCast,  where  mesh  processing  dominates.  The  encoder/decoder  scale  as  O(W  2)  independent  of  depth,  while  the  processor  scales  as  O(DW  2)  but  on  the  much  smaller  hidden  graph.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b256",
+      "kind": "text",
+      "text": "Across  models,  the  dominant  FLOP  contributions  come  from  different  operators.  GraphCast  is  driven  mainly  by  grid–mesh  projections  and  repeated  message  passing  on  mesh  edges  and  nodes.  AIFS  concentrates  compute  in  its  decoder,  where  hidden-to-grid  message  passing  operates  on  the  full  grid  resolution;  the  processor’s  transformer  layers  act  on  a  reduced  hidden  graph  and  contribute  less  despite  scaling  with  depth.  Aurora  is  dominated  by  windowed  self-attention  and  large  MLPs  in  its  Perceiver–Swin  backbone.  Pangu  concentrates  compute  in  its  four-stage  Swin  blocks,  with  additional  cost  from  down-  and  up-sampling  projections  at  stage  transitions.  SFNO  is  characterized  by  the  cost  of  spherical  harmonic  transforms  and  spectral  multiplications  inside  Fourier  blocks.  Thus,  each  model’s  compute  profile  reflects  its  core  inductive  bias—graph  structure,  local  attention,  hierarchical  features,  or  spectral  representation.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b257",
+      "kind": "text",
+      "text": "For  all  models,  the  training  FLOPs  are  approximately  three  times  the  forward  FLOPs,  reflecting  the  cost  of  both  forward  and  backward  passes.  The  factor  of  three  arises  because  each  operator  must  backpropagate  both  parameter  gradients  and  input  gradients,  which  requires  two  matrix  multiplications  of  the  same  order  as  the  forward  pass  plus  elementwise  derivatives.  Throughout,  C  denotes  the  effective  number  of  input  channels,  treating  prognostic  variables,  static  fields,  and  forcings  uniformly.  Despite  their  architectural  differences,  all  models  share  this  common  three-to-one  training-to-forward  compute  ratio.",
+      "section": "C. Compute Accounting",
+      "page": 15
+    },
+    {
+      "bid": "b258",
+      "kind": "heading",
+      "text": "D.  Unified  Validation  Loss",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b259",
+      "kind": "text",
+      "text": "For  consistent  evaluation,  we  implement  the  following  alignment  strategy  for  validation:",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b260",
+      "kind": "text",
+      "text": "1  |G0.25◦|",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b261",
+      "kind": "text",
+      "text": "LMSE  =  1  |Dbatch|",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b262",
+      "kind": "text",
+      "text": "j∈J  sj  wj  W  ai  \u0010  ˆxd0+τ  i,j  −xd0+τ  i,j  \u00112  ,  (1)",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b263",
+      "kind": "text",
+      "text": "X",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b264",
+      "kind": "text",
+      "text": "X",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b265",
+      "kind": "text",
+      "text": "X",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b266",
+      "kind": "text",
+      "text": "i∈G0.25◦",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b267",
+      "kind": "text",
+      "text": "d0∈Dbatch",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b268",
+      "kind": "text",
+      "text": "The  validation  loss  is  defined  in  Equation  (1),  where:",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b269",
+      "kind": "text",
+      "text": "•  Dbatch:  set  of  forecast  initial  times  in  the  mini-batch.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b270",
+      "kind": "text",
+      "text": "•  d0  ∈Dbatch:  forecast  initialization.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b271",
+      "kind": "text",
+      "text": "•  G0.25◦:  set  of  spatial  grid  cells  at  0.25◦resolution.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b272",
+      "kind": "text",
+      "text": "•  i  ∈G0.25◦:  spatial  grid  cell  index.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b273",
+      "kind": "text",
+      "text": "•  J:  set  of  atmospheric  variables  and  levels  (e.g.,  {z1000,  z850,  .  .  .  ,  2T,  MSL}).",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b274",
+      "kind": "text",
+      "text": "•  j  ∈J:  variable–level  index.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b275",
+      "kind": "text",
+      "text": "•  W  =  P",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b276",
+      "kind": "text",
+      "text": "j∈J  wj:  normalization  constant.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b277",
+      "kind": "text",
+      "text": "•  wj:  per-variable  loss  weight.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b278",
+      "kind": "text",
+      "text": "•  sj:  per-variable  inverse  variance  weight.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b279",
+      "kind": "text",
+      "text": "•  ai:  normalized  area  of  grid  cell  i  (mean  area  =  1).",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b280",
+      "kind": "text",
+      "text": "•  ˆxd0+τ  i,j  :  model  prediction  for  variable  j  at  grid  cell  i,  lead  time  τ,  initialized  from  d0.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b281",
+      "kind": "text",
+      "text": "•  xd0+τ  i,j  :  ground-truth  ERA5  value  for  the  same  quantity.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b282",
+      "kind": "text",
+      "text": "The  weights  used  in  our  unified  validation  loss  are  detailed  in  the  tables  below.",
+      "section": "D. Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b283",
+      "kind": "heading",
+      "text": "D.1.  Variable  Definitions",
+      "section": "D.1. Variable Definitions",
+      "page": 16
+    },
+    {
+      "bid": "b284",
+      "kind": "text",
+      "text": "Table  4  defines  the  variables  used  in  the  validation  loss  calculations,  including  their  type,  short  name,  and  physical  units.",
+      "section": "D.1. Variable Definitions",
+      "page": 16
+    },
+    {
+      "bid": "b285",
+      "kind": "table",
+      "text": "Table 4. Variable definitions. The dash line represents the pressure level measured in hPa.\n\n          Variable name                    Type          Short name       Unit\n          2m temperature                   Surface       2T               K\n          10m u-component of wind          Surface       10U              m/s\n          10m v-component of wind          Surface       10V              m/s\n          Mean sea level pressure          Surface       MSL              Pa\n          Temperature                      Upper-air     t—               K\n          Specific humidity                Upper-air     q—               kg/kg\n          Geopotential                     Upper-air     z—               m2 /s2\n          U-component of wind              Upper-air     u—               m/s\n          V-component of wind              Upper-air     v—               m/s",
+      "section": "D.1. Variable Definitions",
+      "page": 16,
+      "label": "Table 4"
+    },
+    {
+      "bid": "b286",
+      "kind": "heading",
+      "text": "D.2.  Loss  Weights  and  Inverse  Variance  Weights  of  the  Unified  Validation  Loss",
+      "section": "D.2. Loss Weights and Inverse Variance Weights of the Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b287",
+      "kind": "text",
+      "text": "Table  5  specifies  the  per-variable  loss  weight  wj  and  the  corresponding  inverse  variance  weight  sj  for  each  specific  atmospheric  level  or  surface  variable.",
+      "section": "D.2. Loss Weights and Inverse Variance Weights of the Unified Validation Loss",
+      "page": 16
+    },
+    {
+      "bid": "b288",
+      "kind": "table",
+      "text": "                  Table 5. Per-variable loss weights and inverse variance weights.\n\nName    Loss weights wj   Inv. var. weights sj      Name     Loss weights wj         Inv. var. weights sj\n                                          −3                                −2\n2T           1.0             2.4101 × 10            z300      4.9793 × 10              4.0072 × 10−8\n10U          0.1             3.7612 × 10−2          z400      6.6390 × 10−2            6.2134 × 10−8\n10V          0.1             4.8160 × 10−2          z500      8.2988 × 10−2            9.8700 × 10−8\nMSL          0.1             5.5049 × 10−7          z600      9.9585 × 10−2            1.5930 × 10−7\nt50     8.2988 × 10−3        6.3288 × 10−3          z700      1.1618 × 10−1            2.6508 × 10−7\nt100    1.6598 × 10−2        6.1954 × 10−3          z850      1.4108 × 10−1            5.8404 × 10−7\nt150    2.4896 × 10−2        1.9150 × 10−2          z925      1.5353 × 10−1            8.0029 × 10−7\nt200    3.3195 × 10−2        3.1566 × 10−2          z1000     1.6598 × 10−1            9.0848 × 10−7\nt250    4.1494 × 10−2        1.4019 × 10−2          u50       8.2988 × 10−3            5.7875 × 10−3\nt300    4.9793 × 10−2        7.9943 × 10−3          u100      1.6598 × 10−2            5.5060 × 10−3\nt400    6.6390 × 10−2        5.6908 × 10−3          u150      2.4896 × 10−2            3.8728 × 10−3\nt500    8.2988 × 10−2        5.4031 × 10−3          u200      3.3195 × 10−2            3.2865 × 10−3\nt600    9.9585 × 10−2        5.2438 × 10−3          u250      4.1494 × 10−2            3.1416 × 10−3\nt700    1.1618 × 10−1        4.9063 × 10−3          u300      4.9793 × 10−2            3.4961 × 10−3\nt850    1.4108 × 10−1        4.6419 × 10−3          u400      6.6390 × 10−2            5.1322 × 10−3\nt925    1.5353 × 10−1        4.2433 × 10−3          u500      8.2988 × 10−2            7.5347 × 10−3\nt1000   1.6598 × 10−1        3.3497 × 10−3          u600      9.9585 × 10−2            1.0323 × 10−2\nq50     8.2988 × 10−3        4.6903 × 1013          u700      1.1618 × 10−1            1.3126 × 10−2\nq100    1.6598 × 10−2        2.7761 × 1012          u850      1.4108 × 10−1            1.6636 × 10−2\nq150    2.4896 × 10−2        8.4827 × 1010          u925      1.5353 × 10−1            1.8020 × 10−2\nq200    3.3195 × 10−2         2.0286 × 109          u1000     1.6598 × 10−1            3.0160 × 10−2\nq250    4.1494 × 10−2         1.8466 × 108          v50       8.2988 × 10−3            1.1710 × 10−2\nq300    4.9793 × 10−2         3.3694 × 107          v100      1.6598 × 10−2            1.2089 × 10−2\nq400    6.6390 × 10−2         3.4378 × 106          v150      2.4896 × 10−2            8.8805 × 10−3\nq500    8.2988 × 10−2         8.3635 × 105          v200      3.3195 × 10−2            7.0547 × 10−3\nq600    9.9585 × 10−2         3.2642 × 105          v250      4.1494 × 10−2            5.7463 × 10−3\nq700    1.1618 × 10−1         1.6113 × 105          v300      4.9793 × 10−2            5.6876 × 10−3\nq850    1.4108 × 10−1         6.0214 × 104          v400      6.6390 × 10−2            7.6670 × 10−3\nq925    1.5353 × 10−1         3.9040 × 104          v500      8.2988 × 10−2            1.1186 × 10−2\nq1000   1.6598 × 10−1         2.9064 × 104          v600      9.9585 × 10−2            1.5738 × 10−2\nz50     8.2988 × 10−3        4.8672 × 10−8          v700      1.1618 × 10−1            2.0545 × 10−2\nz100    1.6598 × 10−2        3.9397 × 10−8          v850      1.4108 × 10−1            2.5170 × 10−2\nz150    2.4896 × 10−2        3.1077 × 10−8          v925      1.5353 × 10−1            2.4448 × 10−2\nz200    3.3195 × 10−2        3.0288 × 10−8          v1000     1.6598 × 10−1            3.8239 × 10−2\nz250    4.1494 × 10−2        3.3499 × 10−8",
+      "section": "D.2. Loss Weights and Inverse Variance Weights of the Unified Validation Loss",
+      "page": 17,
+      "label": "Table 5"
+    },
+    {
+      "bid": "b289",
+      "kind": "heading",
+      "text": "E.  Variable-specific  Loss  Analysis",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b290",
+      "kind": "text",
+      "text": "To  evaluate  how  scaling  trends  manifest  across  different  physical  fields,  we  analyze  loss  and  error  separately  for  each  variable.  This  approach  allows  us  to  assess  whether  improvements  from  increasing  model  capacity  are  uniform  across  variables  or  concentrated  in  specific  subsets  (e.g.,  large-scale  dynamics  versus  moisture  fields).  Variables  are  not  normalized,  so  comparisons  reflect  the  inherent  differences  in  scale  and  predictability  across  physical  quantities  rather  than  being  adjusted  to  equal  average  contributions.  This  choice  enhances  the  interpretability  of  per-variable  scaling  results,  as  they  indicate  which  variables  are  intrinsically  harder  to  predict  and  whether  scaling  benefits  are  distributed  evenly  across  fields.",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b291",
+      "kind": "text",
+      "text": "Following  the  weighting  strategy  used  in  GraphCast,  we  define:",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b292",
+      "kind": "text",
+      "text": "LMSE(j)  =  1  |Dbatch|",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b293",
+      "kind": "text",
+      "text": "1  |G0.25◦|",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b294",
+      "kind": "text",
+      "text": "i∈G0.25◦  ai  \u0010  ˆxd0  i,j  −xd0  i,j  \u00112  ,  (2)",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b295",
+      "kind": "text",
+      "text": "X",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b296",
+      "kind": "text",
+      "text": "X",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b297",
+      "kind": "text",
+      "text": "d0∈Dbatch",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b298",
+      "kind": "text",
+      "text": "where  j  indexes  the  variable  of  interest  and  ai  is  the  normalized  grid-cell  area.  This  procedure  enables  consistent  reporting  of  per-variable  RMSE,  which  are  subsequently  analyzed  in  Section  3.",
+      "section": "E. Variable-specific Loss Analysis",
+      "page": 17
+    },
+    {
+      "bid": "b299",
+      "kind": "heading",
+      "text": "F.  Probabilistic  Analysis  with  Ensemble  Forecasting",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b300",
+      "kind": "text",
+      "text": "Weather  prediction  is  inherently  chaotic,  with  small  perturbations  in  initial  conditions  potentially  leading  to  widely  diverging  trajectories.  To  capture  this  uncertainty,  we  adopt  an  ensemble  forecasting  framework  where  multiple  realizations  are  generated  by  perturbing  the  initial  state  or  through  stochastic  model  components.  The  resulting  ensemble  distribution  provides  a  measure  of  forecast  uncertainty  and  enables  probabilistic  skill  evaluation.",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b301",
+      "kind": "text",
+      "text": "A  widely  used  metric  in  this  context  is  the  Continuous  Ranked  Probability  Score  (CRPS),  which  compares  the  forecast  cumulative  distribution  function  (CDF)  F  with  the  observation  x.  Formally,  CRPS  is  defined  as",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b302",
+      "kind": "text",
+      "text": "CRPS(F,  x)  =  Z  ∞",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b303",
+      "kind": "text",
+      "text": "−∞  [F(y)  −1{y  ≥x}]2  dy,  (3)",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b304",
+      "kind": "text",
+      "text": "where  1{·}  is  the  indicator  function.  For  a  finite  ensemble  {x1,  .  .  .  ,  xN}  of  size  N,  CRPS  can  be  approximated  by",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b305",
+      "kind": "text",
+      "text": "N  X",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b306",
+      "kind": "text",
+      "text": "N  X",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b307",
+      "kind": "text",
+      "text": "N  X",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b308",
+      "kind": "text",
+      "text": "CRPS(x1,  .  .  .  ,  xN;  x)  =  1",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b309",
+      "kind": "text",
+      "text": "i=1  |xi  −x|  −  1  2N  2",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b310",
+      "kind": "text",
+      "text": "j=1  |xi  −xj|.  (4)",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b311",
+      "kind": "text",
+      "text": "N",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b312",
+      "kind": "text",
+      "text": "i=1",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b313",
+      "kind": "text",
+      "text": "CRPS  rewards  forecasts  that  are  both  sharp  (low  spread)  and  well-calibrated  (ensemble  mean  close  to  the  observation),  reducing  to  the  mean  absolute  error  for  deterministic  single-member  forecasts.  In  our  experiments,  we  compute  CRPS  across  variables  for  ensembles  of  size  10  and  compare  with  larger  ensembles  to  evaluate  the  trade-off  between  computational  efficiency  and  probabilistic  accuracy.",
+      "section": "F. Probabilistic Analysis with Ensemble Forecasting",
+      "page": 18
+    },
+    {
+      "bid": "b314",
+      "kind": "heading",
+      "text": "F.1.  Evaluation  Metrics  Comparison:  MSE  and  CRPS",
+      "section": "F.1. Evaluation Metrics Comparison: MSE and CRPS",
+      "page": 18
+    },
+    {
+      "bid": "b315",
+      "kind": "text",
+      "text": "We  compare  MSE  and  CRPS  across  our  scaling  experiments.  While  CRPS  curves  show  slight  deviations  from  RMSE  trends,  they  generally  follow  the  same  scaling  relationships.  CRPS  computed  with  10  ensemble  members  performs  only  2–5%  worse  than  with  50  members,  suggesting  diminishing  returns  from  larger  ensemble  sizes  in  evaluation.  For  surface  variables  such  as  2m  temperature  and  10m  wind,  the  differences  between  ensemble  sizes  remain  well  below  0.05  K  or  0.05  m/s,  reinforcing  the  robustness  of  the  scaling  conclusions.  Experiments  with  GraphCast  (Figure  7)  further  show  that  once  the  MSE  loss  converges,  CRPS  begins  to  degrade  slightly,  likely  reflecting  mild  overfitting  of  deterministic  skill  relative  to  probabilistic  calibration.  These  results  indicate  that  CRPS  scaling  mirrors  RMSE  scaling  closely,  and  that  smaller  ensembles  are  sufficient  for  reliable  evaluation  in  practice.",
+      "section": "F.1. Evaluation Metrics Comparison: MSE and CRPS",
+      "page": 18
+    },
+    {
+      "bid": "b316",
+      "kind": "heading",
+      "text": "G.  Supplementary  Tables  for  Model  Specifications  in  Results",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 18
+    },
+    {
+      "bid": "b317",
+      "kind": "table",
+      "text": "Table 6. Model specifications for data-scaling analysis. The first row for each model is transparent. For depth in tuple, it means the\nnumber of layers in different components of the Encoder. The Decoders have the same numbers in a reversed order. For simplicity, we\nomit them here.\n\n                                          Model          Width       Depth      Size (M)\n                                                           256      (3, 5, 4)     162.4\n                                          Aurora\n                                                           384      (3, 5, 4)     364.7\n                                                           512          8          19.4\n                                          GraphCast\n                                                           512         16          34.2\n                                                           384          8         289.4\n                                          SFNO\n                                                           512          8         514.5\n                                                           288        (3,9)       458.6\n                                          Pangu\n                                                           480       (4,12)       797.8\n                                                           256         16          37.5\n                                          AIFS\n                                                           512         16          80.6",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 18,
+      "label": "Table 6"
+    },
+    {
+      "bid": "b318",
+      "kind": "text",
+      "text": "CRPS  of  2m  Temperature  (2T)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b319",
+      "kind": "text",
+      "text": "a  b  c  ENS  Baseline  (0.43)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b320",
+      "kind": "text",
+      "text": "1.2",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b321",
+      "kind": "text",
+      "text": "1.0",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b322",
+      "kind": "text",
+      "text": "CRPS  (K)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b323",
+      "kind": "text",
+      "text": "0.8",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b324",
+      "kind": "text",
+      "text": "0.6",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b325",
+      "kind": "text",
+      "text": "0.4",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b326",
+      "kind": "text",
+      "text": "5  10  15  20  25  30  Training  Data  in  TB",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b327",
+      "kind": "text",
+      "text": "CRPS  of  500hPa  Temperature  (t500)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b328",
+      "kind": "text",
+      "text": "0.9",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b329",
+      "kind": "text",
+      "text": "a  b  c  ENS  Baseline  (0.2)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b330",
+      "kind": "text",
+      "text": "0.8",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b331",
+      "kind": "text",
+      "text": "0.7",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b332",
+      "kind": "text",
+      "text": "0.6",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b333",
+      "kind": "text",
+      "text": "CRPS  (K)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b334",
+      "kind": "text",
+      "text": "0.5",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b335",
+      "kind": "text",
+      "text": "0.4",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b336",
+      "kind": "text",
+      "text": "0.3",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b337",
+      "kind": "text",
+      "text": "0.2",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b338",
+      "kind": "text",
+      "text": "5  10  15  20  25  30  Training  Data  in  TB",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b339",
+      "kind": "text",
+      "text": "CRPS  of  10m  U  Wind  component  (u10)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b340",
+      "kind": "text",
+      "text": "1.6",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b341",
+      "kind": "text",
+      "text": "a  b  c  ENS  Baseline  (0.36)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b342",
+      "kind": "text",
+      "text": "1.4",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b343",
+      "kind": "text",
+      "text": "1.2",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b344",
+      "kind": "text",
+      "text": "CRPS  (m/s)",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b345",
+      "kind": "text",
+      "text": "1.0",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b346",
+      "kind": "text",
+      "text": "0.8",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b347",
+      "kind": "text",
+      "text": "0.6",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b348",
+      "kind": "text",
+      "text": "0.4",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b349",
+      "kind": "text",
+      "text": "5  10  15  20  25  30  Training  Data  in  TB",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19
+    },
+    {
+      "bid": "b350",
+      "kind": "caption",
+      "text": "Figure  7.  CRPS  comparison  for  2m  temperature  (2T),  temperature  at  500  hPa  (t500),  and  10  m  u-velocity  of  wind  (u10)  using  10  ensemble  members.  Results  with  10  ensembles  are  within  2–5%  of  those  obtained  with  50  members,  indicating  minimal  loss  of  accuracy  and  supporting  the  efficiency  of  reduced  ensemble  sizes.  Model  specifications  are  provided  in  Table  8.",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19,
+      "label": "Figure 7"
+    },
+    {
+      "bid": "b351",
+      "kind": "table",
+      "text": "Table 7. Model specifications for different shapes of same sizes. For depth in tuple, it means the number of layers in different\ncomponents of the Encoder. The Decoders have the same numbers in a reversed order. For simplicity, we omit them here.\n\n                                       Model         Width        Depth        Size (M)\n                                                      128      (12, 20, 16)     155.2\n                                       Aurora\n                                                      256        (3, 5, 4)      162.4\n                                                      128           12            1.7\n                                       GraphCast\n                                                      256            1            1.6\n                                                      256            8          128.6\n                                       SFNO\n                                                      512            2          129.1\n                                                      240         (2, 6)        290.0\n                                       Pangu\n                                                      288         (2, 6)        306.3\n                                                      128           16           26.7\n                                       AIFS\n                                                      256            4           28.0",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 19,
+      "label": "Table 7"
+    },
+    {
+      "bid": "b352",
+      "kind": "table",
+      "text": "Table 8. Model shapes and sizes for CRPS experiments.\n\n       Model    Width     Depth     Size (M)\n       a          128        4         0.8\n       b          256        8         4.9\n       c          512       16        34.2",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 20,
+      "label": "Table 8"
+    },
+    {
+      "bid": "b353",
+      "kind": "table",
+      "text": "Table 9. Model specifications for variable-specific power law analysis. For depth in tuple, it means the number of layers in different\ncomponents of the Encoder. The Decoders have the same numbers in a reversed order. For simplicity, we omit them here.\n\n                                     Model          Label      Width       Depth      Size (M)\n                                                    Narrow       128      (3, 5, 4)     40.8\n                                     Aurora\n                                                     Wide        384      (3, 5, 4)     364.7\n                                                    Narrow       128         16          2.1\n                                     GraphCast\n                                                     Wide        512         16          34.2\n                                                    Narrow        96       (2, 6)       258.8\n                                     Pangu\n                                                     Wide        480       (3, 9)       599.4\n                                                    Narrow       128          8         32.2\n                                     SFNO\n                                                     Wide        384          8         289.4\n                                                    Narrow       256         16         37.5\n                                     AIFS\n                                                     Wide        512          8          55.4",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 20,
+      "label": "Table 9"
+    },
+    {
+      "bid": "b354",
+      "kind": "table",
+      "text": "Table 10. Model specifications for all models presented in this work. For depth in tuple, it means the number of layers in different\ncomponents of the Encoder. The Decoders have the same numbers in a reversed order. For simplicity, we omit them here.\n\n                                                                               Model     Width     Depth     Size (M)\n                                                                                           96       (2, 6)     258.8\n                                                                                          192       (2, 6)     276.7\n   Model        Width        Depth       Size (M)                                         240       (2, 6)     290.0\n                                                                               Pangu\n                                                                                          288       (2, 6)     306.3\n                  64        (3, 5, 4)     10.3\n                                                                                          288       (3, 9)     458.6\n                  128       (1, 1, 1)      11.9\n                                                                                          480       (3, 9)     599.4\n                  64       (6, 10, 8)      19.9\n                                                                                          480      (4, 12)     797.8\n                  128       (1, 2, 2)      20.6\n                                                                                          128         1          4.1\n                  128       (3, 5, 4)      40.8\n                                                                                          128         2          8.1\n                  128      (6, 10, 8)      78.9\n                                                                                          128         4         16.1\n                  384       (1, 1, 1)     105.0\n                                                                                          256         1         16.2\n   Aurora         64      (48, 80, 64)    153.7\n                                                                                          128         8         32.2\n                  128     (12, 20, 16)    155.2\n                                                                                          256         2         32.3\n                  256       (3, 5, 4)     162.4\n                                                                                          384         1         36.5\n                  192      (6, 10, 8)     177.2\n                                                                                          256         4         64.4\n                  384       (1, 2, 2)     182.4                                SFNO\n                                                                                          512         1         64.9\n                  384       (1, 3, 2)     204.1\n                                                                                          384         2         72.6\n                  128     (24, 40, 32)    307.6\n                                                                                          256         8        128.6\n                  384       (3, 5, 4)     364.7\n                                                                                          512         2        129.1\n                  128           1           0.4\n                                                                                          384         4        144.9\n                  128           2           0.5\n                                                                                          512         4        257.5\n                  128           4           0.8\n                                                                                          384         8        289.4\n                  128           8           1.2\n                                                                                          512         8        514.5\n                  256           1           1.6\n                                                                                           64          4        23.4\n                  128          12           1.7\n                                                                                           64          8        23.6\n                  256           2           2.1\n                                                                                           64         16        24.0\n   GraphCast      128          16           2.1\n                                                                                          128         4        24.3\n                  256           4           3.0\n                                                                                          128         8        25.1\n                  256           8           4.9\n                                                                                          128        16        26.7\n                  512           1           6.6\n                                                                                          256         4        28.0\n                  512           2           8.4\n                                                                               AIFS       256         8        31.2\n                  256          16           8.6\n                                                                                          256        16        37.5\n                  512           4          12.1\n                                                                                          512         4        42.8\n                  512           8          19.4\n                                                                                          512         8        55.4\n                  512          16          34.2\n                                                                                          512        16        80.6\n                                                                                          1024         4       101.0\n                                                                                          1024         8       151.0\n                                                                                          1024        16       252.0",
+      "section": "G. Supplementary Tables for Model Specifications in Results",
+      "page": 21,
+      "label": "Table 10"
+    }
+  ]
+}

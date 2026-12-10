@@ -270,7 +270,7 @@
               <div class="card-title"><span>Распределение классов (n = 18)</span><span class="pill">4 / 4 класса</span></div>
               <ul>
                 <li><span class="pill pill-allow">warranted</span> — <strong>15/18 (83.3%)</strong>: числа, сравнения, абляции, ограничения.</li>
-                <li><span class="pill pill-ask">overclaimed</span> — <strong>1/18</strong> (<code>HAWK-06</code>: MemoRAG уступает vanilla RAG на Level-2).</li>
+                <li><span class="pill pill-ask">overclaimed</span> — <strong>1/18</strong> (<code>HAWK-06</code>: у MemoRAG разреженный поиск выше плотного и гибридного на Level-2).</li>
                 <li><span class="pill pill-deny">contradicted</span> — <strong>1/18</strong> (<code>lada_06</code>: прямое опровержение в Table 4, <code>b284</code>).</li>
                 <li><span class="pill">insufficient</span> — <strong>1/18</strong> (<code>HAWK-05</code>: Table 2 даёт QPS, а claim — latency).</li>
               </ul>
@@ -363,9 +363,9 @@
         part: 'results',
         speaker: 'Результаты · Количественное сравнение',
         eyebrow: 'Часть 3 · Итоговые метрики и 2 абляции (n = 18)',
-        title: 'Гибридный агент обошёл baseline на всех 3 статьях (+22.2 п.п. Acc, −38% времени)',
+        title: 'Гибридный агент обошёл baseline на всех 3 статьях (+22.2 п.п. Accuracy)',
         footer: 'OUTPUTS/SCORE_*.JSON · QWEN2.5:3B · HOLD-OUT SLGWM_P03',
-        notes: '50 секунд. Разбираем главную таблицу на 18 claims: Baseline 38.9% Acc / 0.292 EvF1 -> Полный агент 61.1% Acc / 0.465 EvF1 (+17.3 п.п. EvF1, Macro-F1 удвоился 0.199 -> 0.388). Две абляции доказывают вклад обоих модулей: замена hybrid на TF-IDF роняет точность до 27.8% (R@12 82.4% -> 70.1%), а отключение self-check роняет Evidence Precision с 0.412 до 0.335. На hold-out статье SLGWM_P03 агент сохранил отрыв: 4/6 vs 3/6 и EvF1 0.583 vs 0.368! Время ручной проверки сократилось на 38% (3.67 -> 2.26 мин).',
+        notes: '50 секунд. Разбираем главную таблицу на 18 claims: Baseline 38.9% Acc / 0.292 EvF1 -> Полный агент 61.1% Acc / 0.465 EvF1 (+17.4 п.п. EvF1, Macro-F1 удвоился 0.199 -> 0.388). Две абляции доказывают вклад обоих модулей: замена hybrid на TF-IDF роняет точность до 27.8% (R@12 82.4% -> 70.1%), а отключение self-check роняет Evidence Precision с 0.412 до 0.335. На hold-out статье SLGWM_P03 агент сохранил отрыв: 4/6 vs 3/6 и EvF1 0.583 vs 0.368! Поля human_minutes дают расчётную разницу 38% (3.67 -> 2.26 мин). Источник оценок времени требует подтверждения участников.',
         html: `
           <div class="card">
             <table class="deck-tbl">
@@ -376,7 +376,7 @@
                 <tr><td><strong>Baseline</strong> (1 проход, <code>tfidf_top16</code>)</td><td>7/18 (38.9%)</td><td>0.199</td><td>0.255 / 0.497 / 0.292</td><td>—</td><td>3.67 мин</td></tr>
                 <tr><td><strong>Абляция 1:</strong> Agent с TF-IDF retrieval</td><td>5/18 (27.8%)</td><td>0.179</td><td>0.383 / 0.469 / 0.393</td><td>0.604 / 0.701</td><td>—</td></tr>
                 <tr><td><strong>Абляция 2:</strong> Hybrid Agent без Self-check</td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td>0.335 / <strong>0.620</strong> / 0.403</td><td><strong>0.727 / 0.824</strong></td><td>—</td></tr>
-                <tr class="row-hl"><td><strong>Полный Hybrid Agent (BM25 + emb + Self-check)</strong></td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td><strong>0.412</strong> / 0.579 / <strong>0.465</strong></td><td><strong>0.727 / 0.824</strong></td><td><strong>2.26 мин (−38%)</strong></td></tr>
+                <tr class="row-hl"><td><strong>Полный Hybrid Agent (BM25 + emb + Self-check)</strong></td><td><strong>11/18 (61.1%)</strong></td><td><strong>0.388</strong></td><td><strong>0.412</strong> / 0.579 / <strong>0.465</strong></td><td><strong>0.727 / 0.824</strong></td><td><strong>2.26 мин*</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -385,7 +385,7 @@
             <div class="card"><div class="card-title"><span><code>LADA_P01</code> (dev)</span><span class="pill">R@12: 69.4%</span></div><p>Acc: <strong>66.7%</strong> vs 33.3% · EvF1: <strong>0.544</strong> vs 0.392. 0 сломанных вердиктов после калибровки.</p></div>
             <div class="card card-accent"><div class="card-title"><span><code>SLGWM_P03</code> (hold-out)</span><span class="pill pill-allow">R@12: 88.9%</span></div><p>Acc: <strong>66.7%</strong> vs 50.0% · EvF1: <strong>0.583</strong> vs 0.368. Отрыв подтверждён на «невидимой» статье.</p></div>
           </div>
-        `
+        <p style="font-size:11px;margin:3px 0">* Время рассчитано по заполненным human_minutes. Источник оценок уточняется у участников.</p>`
       },
       {
         part: 'results',
@@ -445,7 +445,7 @@
             <div class="card">
               <div class="card-title">Главные выводы и ограничения</div>
               <ul>
-                <li><strong>Агент доказал пользу:</strong> +22.2 п.п. Accuracy, +17.3 п.п. EvF1, <strong>−38%</strong> времени проверки; отрыв сохранился на hold-out <code>SLGWM_P03</code>.</li>
+                <li><strong>Агент доказал пользу:</strong> +22.2 п.п. Accuracy, +17.4 п.п. EvF1, расчётная разница времени <strong>38%*</strong>; отрыв сохранился на hold-out <code>SLGWM_P03</code>.</li>
                 <li><strong>Абляции:</strong> гибридный поиск дал основной прирост точности (R@12 <code>70.1% → 82.4%</code>), а откалиброванный <code>self-check</code> — +7.7 п.п. Precision при 0 сломанных вердиктов.</li>
                 <li><strong>Ограничения:</strong> n = 18 (15 <code>warranted</code>), нет парсинга графиков, чувствительность 3B к форматированию таблиц.</li>
               </ul>

@@ -241,7 +241,7 @@
               <tbody>
                 <tr><td><code>HAWK</code></td><td><strong>HawkBench</strong> (NeurIPS 2025, <code>doi:10.52202/085713-2087</code>)</td><td>104 блока</td><td>Табл. 1–2, 5; рис. 3–5</td><td>Dev (Альфина)</td></tr>
                 <tr><td><code>LADA_P01</code></td><td><strong>Beyond Aggregate Drift</strong> (ICLR 2027 review, 55 стр.)</td><td>363 блока</td><td>7 таблиц, 20 подписей, 3 алг.</td><td>Dev (Дмитрий)</td></tr>
-                <tr class="row-hl"><td><code>SLGWM_P03</code></td><td><strong>Scaling Laws of Global Weather Models</strong> (<code>arXiv:2602.22962v2</code>, 21 стр.)</td><td>354 блока</td><td>10 таблиц, Fig. 1–7</td><td><span class="pill pill-allow">Hold-out</span> (Никита Ельхин)</td></tr>
+                <tr class="row-hl"><td><code>SLGWM_P03</code></td><td><strong>Scaling Laws of Global Weather Models</strong> (<code>arXiv:2602.22962v2</code>, 21 стр.)</td><td>354 блока</td><td>10 таблиц, Fig. 1–7</td><td><span class="pill pill-allow">Hold-out</span> (Никита Елхин)</td></tr>
               </tbody>
             </table>
           </div>
@@ -263,7 +263,7 @@
         eyebrow: 'Часть 1 · 18 реальных claims и согласование',
         title: 'Все 4 класса вердиктов и реальное разрешение споров при кросс-ревью',
         footer: 'INPUTS.JSONL · MANUAL.JSONL · REVIEWS.JSONL · FINAL_ANNOTATIONS.JSONL',
-        notes: '40 секунд. Показываем состав 18 реальных утверждений: представлены все 4 вердикта (15 warranted, 1 overclaimed HAWK-06, 1 contradicted lada_06, 1 insufficient HAWK-05). Подчёркиваем ценность кругового кросс-ревью (6 + 6 + 6): Альфина оспорила вердикт Дмитрия по lada_06 (нашла прямой контрпример -0.039 в Table 4 b284 -> contradicted), Дмитрий проверил SLGWM_P03 по PDF, Никита Ельхин проверил HAWK-01..06 (включая склеенную подпись Fig. 4 в b044).',
+        notes: '40 секунд. Показываем состав 18 реальных утверждений: представлены все 4 вердикта (15 warranted, 1 overclaimed HAWK-06, 1 contradicted lada_06, 1 insufficient HAWK-05). Подчёркиваем ценность кругового кросс-ревью (6 + 6 + 6): Альфина оспорила вердикт Дмитрия по lada_06 (нашла прямой контрпример -0.039 в Table 4 b284 -> contradicted), Дмитрий проверил SLGWM_P03 по PDF, Никита Елхин проверил HAWK-01..06 (включая склеенную подпись Fig. 4 в b044).',
         html: `
           <div class="grid-2">
             <div class="card">
@@ -353,7 +353,7 @@
               <ul>
                 <li><strong>Альфина Ямаева (<code>alfinay</code>):</strong> базовый пайплайн <code>run.py</code> / <code>src/*</code>, корпус <code>HAWK</code> + 6 claims, кросс-ревью <code>LADA_P01</code> (спор по <code>lada_06</code>), координация сдачи.</li>
                 <li><strong>Дмитрий Вишован (<code>dmitrii_vishovan</code>):</strong> 4-этапный гибридный агент (<code>claim_analysis</code>, BM25+emb, <code>self_check</code>), парсер PDF, валидаторы, <code>score.py</code>, тесты <code>pytest</code>, корпус <code>LADA_P01</code>, кросс-ревью <code>SLGWM_P03</code>, единый прогон <code>qwen2.5:3b</code>.</li>
-                <li><strong>Никита Ельхин (<code>nikita_elkhin</code>):</strong> корпус <code>SLGWM_P03</code> (21 стр., 10 табл., hold-out), 6 claims, 12 вариантов устойчивости и кросс-ревью <code>HAWK</code>.</li>
+                <li><strong>Никита Елхин (<code>nikita_elkhin</code>):</strong> корпус <code>SLGWM_P03</code> (21 стр., 10 табл., hold-out), 6 claims, 12 вариантов устойчивости и кросс-ревью <code>HAWK</code>.</li>
               </ul>
             </div>
           </div>

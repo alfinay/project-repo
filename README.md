@@ -2,7 +2,7 @@
 
 Исследовательский проект: **«От научной статьи к проверенной разметке с помощью LLM-агента»**.
 
-Команда **NikADim** (3 участника: Альфина Ямаева, Дмитрий Вишован, Никита Ельхин) реализует и сравнивает три способа проверки научных утверждений по полному тексту 3 научных статей (18 claims):
+Команда **NikADim** (3 участника: Альфина Ямаева, Дмитрий Вишован, Никита Елхин) реализует и сравнивает три способа проверки научных утверждений по полному тексту 3 научных статей (18 claims):
 1. Независимая ручная разметка (`manual.jsonl`) + перекрёстная проверка (`reviews.jsonl`) → согласованный эталон (`final_annotations.jsonl`).
 2. Однопроходный LLM-baseline (`llm_raw.jsonl` → `llm_corrected.jsonl`).
 3. Многошаговый Python-агент (`agent_raw.jsonl` → `agent_corrected.jsonl`): **Claim Analysis → Hybrid Retrieval (BM25 + `nomic-embed-text`) → Verification → Programmatic + LLM Self-check (с повторным retrieval)**.
@@ -13,7 +13,7 @@
 | :--- | :--- | :---: | :---: | :--- |
 | `HAWK` | *HawkBench: Investigating Resilience of RAG Methods on Stratified Information-Seeking Tasks* (NeurIPS 2025) | 104 | `HAWK-01`–`HAWK-06` | Основная (Альфина) |
 | `LADA_P01` | *Beyond Aggregate Drift: Optimal Client-Specific Windows in Federated Learning* (ICLR 2027 under review) | 363 | `lada_01`–`lada_06` | Основная (Дмитрий) |
-| `SLGWM_P03` | *Scaling Laws of Global Weather Models* (ICML 2026 / arXiv:2602.22962v2) | 354 | `slgwm_01`–`slgwm_06` | Основная + **hold-out контроль** (Никита Ельхин) |
+| `SLGWM_P03` | *Scaling Laws of Global Weather Models* (ICML 2026 / arXiv:2602.22962v2) | 354 | `slgwm_01`–`slgwm_06` | Основная + **hold-out контроль** (Никита Елхин) |
 | `CROWD_P01` | *Asking the Crowd the Right Question: Bias-Cancelling Weights for Federated Learning* (ICLR 2027 under review) | 355 | — | Доп. подготовленный корпус |
 
 ## Установка и воспроизведение (Ollama `qwen2.5:3b`)

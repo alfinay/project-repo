@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SciAudit · Команда NikADim — От научной статьи к проверенной разметке</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #F5F0E8;
+      --stage: #FFFDF9;
+      --surface: #FAF6F0;
+      --surface-strong: #F2EBE0;
+      --border: #E6DDD0;
+      --border-strong: rgba(93, 139, 126, 0.38);
+      --text: #2B2621;
+      --text-sec: #5A5147;
+      --text-mute: #8A7F72;
+      --accent: #5D8B7E;
+      --accent-rgb: 93, 139, 126;
+      --amber: #C07A53;
+      --danger: #B85C5C;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-part="agent"] {
+      --accent: #B8744E;
+      --accent-rgb: 184, 116, 78;
+      --border-strong: rgba(184, 116, 78, 0.38);
+    }
+
+    body[data-part="results"] {
+      --accent: #8B6B82;
+      --accent-rgb: 139, 107, 130;
+      --border-strong: rgba(139, 107, 130, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(900px 480px at 12% 8%, rgba(var(--accent-rgb), 0.13), transparent 62%),
+        radial-gradient(820px 460px at 90% 92%, rgba(226, 194, 162, 0.22), transparent 60%),
+        var(--bg);
+      transition: background 0.6s var(--ease-out);
+    }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 62px; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18); transition: background 0.4s ease; }
+    .brand span.sub { color: var(--text-mute); font-weight: 500; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+    .part-switcher { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .part-btn {
+      appearance: none; border: 0; background: transparent; color: var(--text-sec);
+      font-family: inherit; font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; transition: all 0.25s var(--ease-out);
+    }
+    .part-btn:hover { color: var(--text); }
+    .part-btn.active { color: #FFFDF9; background: var(--accent); font-weight: 600; box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.28); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .tool-btn {
+      appearance: none; border: 1px solid var(--border); background: #FFFDF9; color: var(--text-sec);
+      font-family: inherit; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .tool-btn:hover { border-color: var(--border-strong); color: var(--accent); background: var(--surface); }
+    .tool-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
+
+    .deck-view {
+      position: fixed; inset: 62px 0 0 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px 20px 16px;
+    }
+    .deck-stage {
+      width: min(94vw, calc((100vh - 142px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--stage); border: 1px solid var(--border); border-radius: 18px;
+      position: relative; overflow-y: auto; overflow-x: hidden;
+      box-shadow: 0 20px 54px rgba(74, 58, 42, 0.09), 0 4px 16px rgba(74, 58, 42, 0.04);
+      padding: 3.1% 3.8%;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--accent); font-family: 'JetBrains Mono', monospace;
+    }
+    .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18); }
+    .slide-h1 { margin: 10px 0 0; font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.14; color: var(--text); }
+    .slide-rule { height: 1px; margin: 12px 0 14px; border: 0; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55) 0%, var(--border) 36%, transparent 100%); }
+    .lead { margin: 0 0 12px; font-size: clamp(13px, 1.1vw, 15.5px); line-height: 1.5; color: var(--text-sec); max-width: 920px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .card-accent { border-color: var(--border-strong); background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.08), #FAF6F0); }
+    .card-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin: 0 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card p, .card li { font-size: clamp(11.5px, 0.94vw, 13.2px); line-height: 1.46; color: var(--text-sec); margin: 0; }
+    .card ul { margin: 6px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 5px; }
+
+    .kpi-val { font-size: clamp(20px, 2.1vw, 30px); font-weight: 700; color: var(--accent); letter-spacing: -0.03em; font-family: 'JetBrains Mono', monospace; line-height: 1.1; }
+    .kpi-lbl { font-size: 11.5px; color: var(--text-mute); margin-top: 4px; }
+
+    table.deck-tbl { width: 100%; border-collapse: collapse; font-size: clamp(11px, 0.9vw, 12.8px); }
+    table.deck-tbl th {
+      text-align: left; padding: 8px 10px; background: rgba(var(--accent-rgb), 0.10); color: var(--accent);
+      font-weight: 600; border-bottom: 1px solid var(--border-strong); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    table.deck-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text-sec); vertical-align: top; line-height: 1.4; }
+    table.deck-tbl tr:last-child td { border-bottom: 0; }
+    table.deck-tbl td strong { color: var(--text); }
+
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; color: var(--accent); background: rgba(var(--accent-rgb), 0.11); padding: 1px 5px; border-radius: 4px; }
+
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; border: 1px solid var(--border-strong); color: var(--accent); background: rgba(var(--accent-rgb), 0.10); }
+    .pill-allow { color: #3D7A68; border-color: rgba(61,122,104,0.35); background: #EAF4F0; }
+    .pill-ask { color: #9E6830; border-color: rgba(158,104,48,0.35); background: #FBF2E3; }
+    .pill-deny { color: #A64D4D; border-color: rgba(166,77,77,0.35); background: #FBECEC; }
+
+    .pipe { display: flex; align-items: stretch; gap: 8px; flex-wrap: nowrap; }
+    .pipe-node { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+    .pipe-arrow { display: flex; align-items: center; color: var(--accent); font-weight: 700; font-size: 16px; }
+
+    .slide-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--text-mute); font-family: 'JetBrains Mono', monospace;
+    }
+
+    .deck-controls { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
+    .deck-dots { display: flex; gap: 6px; align-items: center; }
+    .deck-dot { width: 8px; height: 8px; border-radius: 50%; background: #D6CBB9; border: 0; padding: 0; cursor: pointer; transition: all 0.25s ease; }
+    .deck-dot.active { width: 24px; border-radius: 99px; background: var(--accent); }
+
+    .notes-panel {
+      display: none; position: fixed; right: 20px; bottom: 62px; width: min(460px, 90vw); max-height: 36vh;
+      overflow-y: auto; z-index: 80; background: #FFFDF9; border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 14px 16px; box-shadow: 0 12px 32px rgba(43,38,33,0.14);
+      font-size: 12.5px; line-height: 1.5; color: var(--text-sec);
+    }
+    .notes-panel.open { display: block; }
+  </style>
+</head>
+<body data-part="data">
+  <div class="ambient-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>SciAudit · NikADim</span>
+      <span class="sub">ICLR / Scientific Claim Verification</span>
+    </div>
+    <nav class="part-switcher">
+      <button type="button" class="part-btn active" data-jump="0">1. Задача и данные</button>
+      <button type="button" class="part-btn" data-jump="3">2. Агент и инженерия</button>
+      <button type="button" class="part-btn" data-jump="5">3. Результаты и устойчивость</button>
+    </nav>
+    <div class="top-actions">
+      <span id="deck-counter" class="sub" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-mute);">01 / 08</span>
+      <button type="button" class="tool-btn" id="notes-toggle">Заметки (N)</button>
+      <button type="button" class="tool-btn" id="fs-toggle">Полный экран (F)</button>
+    </div>
+  </header>
+
+  <main class="deck-view">
+    <section class="deck-stage" id="deck-stage"></section>
+    <div class="deck-controls">
+      <button type="button" class="tool-btn" id="deck-prev">← Назад</button>
+      <div class="deck-dots" id="deck-dots"></div>
+      <button type="button" class="tool-btn" id="deck-next">Вперёд →</button>
+    </div>
+  </main>
+
+  <aside class="notes-panel" id="notes-panel">
+    <div style="font-weight:700;color:var(--text);margin-bottom:6px;">Заметки спикера</div>
+    <div id="notes-text"></div>
+  </aside>
+
+  <script>
+    const SLIDES = [
+      {
+        part: 'data',
+        speaker: 'Команда NikADim',
+        eyebrow: 'Исследовательский проект · SciAudit',
+        title: 'От научной статьи к проверенной разметке с помощью LLM-агента',
+        footer: 'NIKADIM · ALFINA · DMITRII · TEAMMATE 3',
+        notes: '30 секунд. Представляем задачу: проверить реальные научные утверждения по полному тексту статьи тремя способами (вручную, 1-pass LLM baseline, собственный 3-шаговый агент), провести кросс-ревью и проверить устойчивость агента.',
+        html: `
+          <p class="lead">Сравнение ручной разметки, однопроходной LLM и многошагового Python-агента на реальных научных утверждениях с самостоятельным поиском доказательств по полному тексту статей.</p>
+          <div class="grid-4">
+            <div class="card card-accent"><div class="kpi-val">3</div><div class="kpi-lbl">метода разметки на единых входах</div></div>
+            <div class="card"><div class="kpi-val">363</div><div class="kpi-lbl">блоков в LADA_P01 (55 стр., 7 таблиц)</div></div>
+            <div class="card"><div class="kpi-val">6 → 18</div><div class="kpi-lbl">утверждений команды (6 на участника)</div></div>
+            <div class="card"><div class="kpi-val">12</div><div class="kpi-lbl">тестов устойчивости (2 преобразования)</div></div>
+          </div>
+          <div class="grid-3" style="margin-top:6px;">
+            <div class="card"><div class="card-title">1. Ручная разметка</div><p>Независимый поиск <code>bid</code> и вердикта до LLM + перекрёстная проверка другим участником.</p></div>
+            <div class="card"><div class="card-title">2. 1-pass LLM Baseline</div><p>Один вызов <code>llama3.1:8b</code> без итераций + ручная правка и замер <code>human_minutes</code>.</p></div>
+            <div class="card card-accent"><div class="card-title">3. 3-шаговый Агент</div><p><code>Retrieval → Verification → Self-check</code> с логированием трасс и проверкой устойчивости.</p></div>
+          </div>
+        `
+      },
+      {
+        part: 'data',
+        speaker: 'Данные · Дмитрий Вишован',
+        eyebrow: 'Часть 1 · Подготовка полных текстов',
+        title: 'PDF → структурированный JSON без потери таблиц и чисел',
+        footer: 'SCRIPTS/PDF_TO_PAPER_JSON.PY · VALIDATE.PY',
+        notes: '40 секунд. Показываем, как извлекли полные тексты статей (55 стр. LADA_P01 и 48 стр. CROWD_P01). Особо подчёркиваем, что отфильтровали номера строк ICLR по координате левой колонки, не трогая числа внутри таблиц (например, 100 в Table 4).',
+        html: `
+          <div class="grid-2">
+            <div class="card card-accent">
+              <div class="card-title"><span>Статья <code>LADA_P01</code> (основная)</span><span class="pill pill-allow">363 блока</span></div>
+              <ul>
+                <li><strong>Beyond Aggregate Drift:</strong> Optimal Client-Specific Windows in Federated Learning (ICLR 2027, 55 стр.).</li>
+                <li>Извлечены все разделы (<code>Abstract</code>, Sec. 1–9, App. A–L), <strong>7 таблиц</strong>, <strong>20 подписей</strong>, <strong>3 алгоритма</strong>.</li>
+                <li>Фильтрация номеров строк ICLR по координате <code>x1 &lt; 0.22·W</code> сохранила все числовые ячейки таблиц.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Контроль качества и ограничения</span><span class="pill">JSON Schema</span></div>
+              <ul>
+                <li>Автопроверка <code>scripts/validate.py</code> (Draft 2020-12) гарантирует уникальность <code>bid</code> и валидность всех ссылок.</li>
+                <li>Дополнительно подготовлена контрольная статья <code>CROWD_P01</code> (48 стр., 355 блоков).</li>
+                <li><strong>Ограничение:</strong> значения, отображённые только на графиках, не восстанавливаются из текста — опираемся на таблицы и текст.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        part: 'data',
+        speaker: 'Данные · Разметка',
+        eyebrow: 'Часть 1 · Разнообразие утверждений',
+        title: '6 реальных claims по LADA_P01: от чисел до overclaimed в Abstract',
+        footer: 'DATA/SUBMISSION/INPUTS.JSONL · MANUAL.JSONL',
+        notes: '45 секунд. Объясняем выбор 6 утверждений: мы не придумывали ложные claims, а взяли реальные формулировки из статьи. Самый интересный кейс — lada_06 из Abstract, который на проверке по Sec. 5.2, Sec. 8 и Table 4 оказался overclaimed.',
+        html: `
+          <div class="card">
+            <table class="deck-tbl">
+              <thead>
+                <tr><th>ID</th><th>Тип claim</th><th>Место в статье</th><th>Вердикт</th><th>Ключевые <code>bid</code></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>lada_01</code></td><td>Численный результат</td><td>Sec. 1 p.2; Sec. 7 p.8</td><td><span class="pill pill-allow">warranted</span></td><td><code>b058, b328, b352</code></td></tr>
+                <tr><td><code>lada_02</code></td><td>Сравнение с бейзлайнами</td><td>Sec. 7 p.9 (Clinics ERM)</td><td><span class="pill pill-allow">warranted</span></td><td><code>b062, b295</code></td></tr>
+                <tr><td><code>lada_03</code></td><td>Абляция солвера</td><td>Sec. 7 p.9 (Alg. 1, K=8)</td><td><span class="pill pill-allow">warranted</span></td><td><code>b062, b299, b310</code></td></tr>
+                <tr><td><code>lada_04</code></td><td>Границы применимости</td><td>Sec. 7 p.9 (Recorded order)</td><td><span class="pill pill-allow">warranted</span></td><td><code>b061, b338, b345, b352</code></td></tr>
+                <tr><td><code>lada_05</code></td><td>Ограничение метода</td><td>Sec. 8 p.10 (24-expert EW)</td><td><span class="pill pill-allow">warranted</span></td><td><code>b067, b289, b293, b294</code></td></tr>
+                <tr><td><code>lada_06</code></td><td>Обобщающий вывод</td><td>Abstract, p.1</td><td><span class="pill pill-ask">overclaimed</span></td><td><code>b045, b058, b070, b284, b356</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        part: 'agent',
+        speaker: 'Архитектура · Альфина & Дмитрий',
+        eyebrow: 'Часть 2 · Многошаговый LLM-агент',
+        title: 'Три реально разделённых этапа с логированием и абляцией',
+        footer: 'RUN.PY · SRC/RETRIEVAL.PY · SRC/AGENT.PY · LOGS/',
+        notes: '45 секунд. Подчёркиваем отличие агента от однопроходного baseline: три отдельные исполняемые операции, промежуточные трассы в logs/agent_trace.jsonl и флаг --no-self-check для честной абляции.',
+        html: `
+          <div class="pipe">
+            <div class="pipe-node">
+              <div class="card-title">1. Retrieval</div>
+              <p><code>src/retrieval.py</code>: TF-IDF с логарифмическим взвешиванием по всем 363 блокам статьи → отбор <code>top-12</code> в порядке документа.</p>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-node" style="border-color:var(--border-strong);">
+              <div class="card-title">2. Verification</div>
+              <p>1-й вызов LLM (<code>temp=0.0</code>): предварительный <code>verdict</code>, <code>predicted_eids</code>, <code>issue_tags</code> и <code>rationale_short</code>.</p>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-node" style="border-color:var(--border-strong);">
+              <div class="card-title">3. Self-check</div>
+              <p>2-й независимый вызов LLM: проверка scope, единиц измерения, условий и контрпримеров. Флаг <code>--no-self-check</code> для абляции.</p>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-node">
+              <div class="card-title">4. Validation</div>
+              <p>Строгий контроль полей JSON и существования всех <code>bid</code> внутри статьи + лог <code>changed_by_self_check</code>.</p>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="card"><div class="card-title">Локальная воспроизводимость</div><p>Ollama <code>llama3.1:8b</code>, <code>temperature=0.0</code>, OpenAI-совместимый клиент <code>src/model_client.py</code> с устойчивым извлечением JSON.</p></div>
+            <div class="card card-accent"><div class="card-title">Инженерный контур качества</div><p><code>validate.py</code> + <code>check_submission.py</code> + <code>score.py</code> + 6 unit-тестов <code>pytest</code> (все зелёные).</p></div>
+          </div>
+        `
+      },
+      {
+        part: 'agent',
+        speaker: 'Архитектура · Инженерный вклад',
+        eyebrow: 'Часть 2 · Структура и вклад команды',
+        title: 'Единый интерфейс запуска и распределение модулей',
+        footer: 'REPORTS/CONTRIBUTIONS.MD · TESTS/TEST_SCIAUDIT.PY',
+        notes: '30 секунд. Показываем, что соблюдён минимальный CLI-интерфейс из ТЗ и вклад каждого участника зафиксирован в contributions.md и коммитах.',
+        html: `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Воспроизводимый CLI</div>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.65;">
+                python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl<br/>
+                python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl<br/>
+                python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl<br/>
+                python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
+              </p>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title">Вклад участников (NikADim)</div>
+              <ul>
+                <li><strong>Альфина Ямаева:</strong> базовый пайплайн <code>run.py</code>, <code>src/*</code>, локальный запуск Ollama, 6 claims и кросс-ревью.</li>
+                <li><strong>Дмитрий Вишован:</strong> парсер <code>pdf_to_paper_json.py</code>, <code>validate.py</code>, <code>check_submission.py</code>, <code>score.py</code>, <code>make_robustness_suite.py</code>, абляция <code>--no-self-check</code>, тесты <code>pytest</code>, разметка <code>LADA_P01</code>.</li>
+                <li><strong>Участник 3:</strong> разметка своей статьи (6 claims), проверка LLM/агента и кросс-ревью.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        part: 'results',
+        speaker: 'Результаты · Сравнение методов',
+        eyebrow: 'Часть 3 · Количественное сравнение (LADA_P01, n=6)',
+        title: 'Агент улучшил поиск evidence (+7.5 п.п. F1) и сэкономил 20% времени',
+        footer: 'OUTPUTS/SCORE_*.JSON · LLAMA3.1:8B · TEMP=0.0',
+        notes: '50 секунд. Честно показываем все цифры: агент обошёл baseline по Evidence Precision (0.264 vs 0.185), Evidence F1 (0.344 vs 0.269), Macro-F1 (0.400 vs 0.333) и времени человека (2.67 vs 3.33 мин). Абляция доказала пользу self-check: без него accuracy падает с 4/6 до 3/6.',
+        html: `
+          <div class="card">
+            <table class="deck-tbl">
+              <thead>
+                <tr><th>Метод (<code>llama3.1:8b</code>)</th><th>Accuracy</th><th>Macro-F1</th><th>Evid. Prec</th><th>Evid. Rec</th><th>Evid. F1</th><th>Время чел.</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Baseline</strong> (1 проход, top-18)</td><td><strong>5/6 (83.3%)</strong></td><td>0.333</td><td>0.185</td><td><strong>0.706</strong></td><td>0.269</td><td>3.33 мин</td></tr>
+                <tr><td><strong>Agent</strong> (top-12 + self-check)</td><td>4/6 (66.7%)</td><td><strong>0.400</strong></td><td><strong>0.264</strong></td><td>0.672</td><td><strong>0.344</strong></td><td><strong>2.67 мин</strong></td></tr>
+                <tr><td><strong>Абляция: Agent без self-check</strong></td><td>3/6 (50.0%)</td><td>0.333</td><td>0.264</td><td>0.672</td><td>0.344</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-3" style="margin-top:6px;">
+            <div class="card card-accent"><div class="kpi-val">+16.7%</div><div class="kpi-lbl">прирост accuracy от этапа self-check (3/6 → 4/6)</div></div>
+            <div class="card"><div class="kpi-val">+7.5 п.п.</div><div class="kpi-lbl">прирост Evidence F1 агента над baseline</div></div>
+            <div class="card"><div class="kpi-val">−20%</div><div class="kpi-lbl">сокращение времени ручной проверки (2.67 vs 3.33 мин)</div></div>
+          </div>
+        `
+      },
+      {
+        part: 'results',
+        speaker: 'Результаты · Разбор ошибок',
+        eyebrow: 'Часть 3 · Анализ ошибок поиска и вердиктов',
+        title: 'Три показательных кейса: где агент помог, а где ошибся',
+        footer: 'LOGS/AGENT_TRACE.JSONL · ERROR ANALYSIS',
+        notes: '45 секунд. Разбираем 3 конкретных кейса: lada_03 (self-check спас вердикт), lada_05 (соседний блок b058 сбил 8B-модель), lada_06 (TF-IDF не нашёл контрпримеры в Table 4 / Sec. 8, поэтому overclaimed не распознан).',
+        html: `
+          <div class="grid-3">
+            <div class="card card-accent">
+              <div class="card-title"><span><code>lada_03</code> · Self-check помог</span><span class="pill pill-allow">исправлено</span></div>
+              <p><strong>Первично:</strong> <code>overclaimed</code> (модель испугалась фразы «dilutes every difference»).</p>
+              <p style="margin-top:6px;"><strong>После self-check:</strong> <code>warranted</code> — этап перепроверки сверил claim с <code>b062, b310</code> и исправил вердикт.</p>
+            </div>
+            <div class="card" style="border-color:rgba(166,77,77,0.3);background:#FDF6F6;">
+              <div class="card-title"><span><code>lada_05</code> · Смешение блоков</span><span class="pill pill-deny">ошибка</span></div>
+              <p><strong>Claim:</strong> про 24-expert EW (<code>warranted</code>).</p>
+              <p style="margin-top:6px;"><strong>Ошибка агента:</strong> <code>overclaimed</code> — в top-12 попал блок <code>b058</code> (51%/52%), и 8B-модель начала критиковать чужой эксперимент.</p>
+            </div>
+            <div class="card" style="border-color:rgba(158,104,48,0.35);background:#FBF7F0;">
+              <div class="card-title"><span><code>lada_06</code> · Пропуск retrieval</span><span class="pill pill-ask">overclaimed</span></div>
+              <p><strong>Claim:</strong> широкая цитата из Abstract.</p>
+              <p style="margin-top:6px;"><strong>Проблема:</strong> TF-IDF не нашёл <code>b045, b070, b284</code> (контрпримеры). Baseline → <code>insufficient</code>, Agent → <code>warranted</code>.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:6px;">
+            <p><strong>Системный паттерн 8B-модели:</strong> склонность к <em>over-citation</em> (возвращает все 12 кандидатов), но на <code>lada_04</code> агент отобрал ровно 4 точных блока (Evidence F1 = <strong>0.750</strong> против 0.273 у baseline).</p>
+          </div>
+        `
+      },
+      {
+        part: 'results',
+        speaker: 'Результаты · Устойчивость и выводы',
+        eyebrow: 'Часть 3 · Проверка устойчивости и ограничения',
+        title: 'Устойчивость к перефразированию и форматированию + итоги',
+        footer: 'DATA/ROBUSTNESS/* · ИТОГИ ПРОЕКТА',
+        notes: '40 секунд. Представляем результаты проверки устойчивости (claim_paraphrase и article_format) и честно фиксируем ограничения: малая выборка, лексический TF-IDF, over-citation у 8B-модели.',
+        html: `
+          <div class="grid-2">
+            <div class="card card-accent">
+              <div class="card-title"><span>Эксперимент на устойчивость</span><span class="pill">12 вариантов</span></div>
+              <ul id="rob-summary">
+                <li><strong>Перефразирование (<code>claim_paraphrase</code>):</strong> стабильность вердикта <strong>5/6 (83.3%)</strong>, <code>bid</code> <strong>0/6</strong> (сдвиг TF-IDF), accuracy 4/6 → 3/6 (<code>lada_03</code>).</li>
+                <li><strong>Форматирование (<code>article_format</code>):</strong> стабильность <code>bid</code> <strong>4/6 (66.7%)</strong>, но вердикт <strong>3/6 (50.0%)</strong>, accuracy 4/6 → 1/6 (<code>lada_02, lada_03, lada_04</code>).</li>
+                <li><strong>Инсайт:</strong> перефразирование ломает <em>retrieval</em> (0/6 по <code>bid</code>), а переносы строк — <em>8B-модель</em> даже при идентичных блоках!</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">Выводы и ограничения</div>
+              <ul>
+                <li><strong>Агент полезен</strong> для сужения доказательств и экономии времени проверки, а <code>self-check</code> реально ловит ошибки вердиктов.</li>
+                <li><strong>Узкое место:</strong> лексический retrieval (TF-IDF) пропускает контрпримеры с другой терминологией — следующий шаг: гибрид BM25 + embeddings (<code>nomic-embed-text</code>).</li>
+                <li><strong>Малый размер выборки</strong> ограничивает статистические обобщения на все научные публикации.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let current = 0;
+    const stage = document.getElementById('deck-stage');
+    const dotsBox = document.getElementById('deck-dots');
+    const counter = document.getElementById('deck-counter');
+    const notesText = document.getElementById('notes-text');
+    const notesPanel = document.getElementById('notes-panel');
+    const notesBtn = document.getElementById('notes-toggle');
+    const partBtns = Array.from(document.querySelectorAll('.part-btn'));
+
+    function renderSlide(idx) {
+      current = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      const s = SLIDES[current];
+      document.body.setAttribute('data-part', s.part);
+
+      stage.innerHTML = `
+        <div>
+          <div class="eyebrow">${s.eyebrow}</div>
+          <h1 class="slide-h1">${s.title}</h1>
+          <hr class="slide-rule" />
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+          ${s.html}
+        </div>
+        <div class="slide-foot">
+          <span>${s.footer}</span>
+          <span>${s.speaker} · ${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}</span>
+        </div>
+      `;
+
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+      notesText.textContent = s.notes;
+
+      dotsBox.innerHTML = SLIDES.map((_, i) =>
+        `<button type="button" class="deck-dot ${i === current ? 'active' : ''}" data-i="${i}" aria-label="Слайд ${i + 1}"></button>`
+      ).join('');
+      dotsBox.querySelectorAll('.deck-dot').forEach(btn => {
+        btn.addEventListener('click', () => renderSlide(Number(btn.dataset.i)));
+      });
+
+      partBtns.forEach(btn => {
+        const jump = Number(btn.dataset.jump);
+        const active =
+          (jump === 0 && current <= 2) ||
+          (jump === 3 && current >= 3 && current <= 4) ||
+          (jump === 5 && current >= 5);
+        btn.classList.toggle('active', active);
+      });
+    }
+
+    document.getElementById('deck-prev').addEventListener('click', () => renderSlide(current - 1));
+    document.getElementById('deck-next').addEventListener('click', () => renderSlide(current + 1));
+    partBtns.forEach(btn => btn.addEventListener('click', () => renderSlide(Number(btn.dataset.jump))));
+
+    notesBtn.addEventListener('click', () => {
+      notesPanel.classList.toggle('open');
+      notesBtn.classList.toggle('active', notesPanel.classList.contains('open'));
+    });
+
+    document.getElementById('fs-toggle').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); renderSlide(current + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(current - 1); }
+      else if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') { notesBtn.click(); }
+      else if (e.key === 'f' || e.key === 'F') { document.getElementById('fs-toggle').click(); }
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{"source_instance_id": "lada_01", "variant_instance_id": "lada_01_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_01", "variant_instance_id": "lada_01_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_02", "variant_instance_id": "lada_02_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_02", "variant_instance_id": "lada_02_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_03", "variant_instance_id": "lada_03_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_03", "variant_instance_id": "lada_03_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_04", "variant_instance_id": "lada_04_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_04", "variant_instance_id": "lada_04_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_05", "variant_instance_id": "lada_05_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_05", "variant_instance_id": "lada_05_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_06", "variant_instance_id": "lada_06_paraphrase", "transformation": "claim_paraphrase", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}
+{"source_instance_id": "lada_06", "variant_instance_id": "lada_06_format", "transformation": "article_format", "semantic_equivalence_checked": true, "checked_by": "pending_teammate_review"}

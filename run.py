@@ -17,7 +17,7 @@ def write_jsonl(path, rows):
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
-def run(method, rows, article_root, call):
+def run(method, rows, article_root, call, enable_self_check=True):
     predictions, traces, papers = [], [], {}
     seen = set()
     for row in rows:
@@ -36,7 +36,7 @@ def run(method, rows, article_root, call):
             if method == "baseline":
                 prediction = baseline.predict(claim, papers[key], call)
             else:
-                prediction, trace = agent.predict(claim, papers[key], call)
+                prediction, trace = agent.predict(claim, papers[key], call, enable_self_check=enable_self_check)
                 traces.append({"instance_id": instance_id, **trace})
             predictions.append({"instance_id": instance_id, **prediction})
         except (ValueError, RuntimeError) as exc:
@@ -51,11 +51,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--article-root", type=Path, default=Path("."))
     parser.add_argument("--logs", type=Path, default=Path("logs/agent_trace.jsonl"))
+    parser.add_argument("--no-self-check", action="store_true", help="Disable self-check stage for ablation")
     args = parser.parse_args()
     rows = read_jsonl(args.input)
     if not rows:
         parser.error("Input JSONL contains no claims")
-    predictions, traces = run(args.method, rows, args.article_root, make_client())
+    predictions, traces = run(args.method, rows, args.article_root, make_client(), enable_self_check=not args.no_self_check)
     write_jsonl(args.output, predictions)
     if args.method == "agent":
         write_jsonl(args.logs, traces)
